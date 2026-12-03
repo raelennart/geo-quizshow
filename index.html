@@ -56,7 +56,7 @@ input,select,textarea{background:#0b0f2c;border:1px solid var(--line);border-rad
 .tm circle{fill:none;stroke-width:5}.tm .bg{stroke:#ffffff1a}.tm .fg{stroke:var(--acc);stroke-linecap:round;stroke-dasharray:138.2;transition:stroke-dashoffset .2s linear}.tm.low .fg{stroke:#ff4d61}.tm.pause b{color:var(--mute)}
 /* Top 100 */
 .board{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px;padding:12px;border-radius:20px;background:radial-gradient(70% 60% at 50% 45%,color-mix(in srgb,var(--acc) 9%,#141a42),#0f1435);border:1px solid color-mix(in srgb,var(--acc) 22%,var(--line));box-shadow:inset 0 1px 0 #ffffff10,0 20px 50px #0007;height:clamp(500px,66vh,800px)}
-.board::before{content:"TOP\A100";white-space:pre;position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:clamp(80px,14vw,210px)/.82 "Lilita One",Rubik;color:color-mix(in srgb,var(--acc) 9%,transparent);pointer-events:none}
+.board::before{content:attr(data-wm);white-space:pre;position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:clamp(80px,14vw,210px)/.82 "Lilita One",Rubik;color:color-mix(in srgb,var(--acc) 9%,transparent);pointer-events:none}
 .c{position:relative;display:flex;align-items:center;gap:7px;padding:0 8px 0 5px;border-radius:9px;background:#151c44b3;border:1px solid #1f2858;font-size:13px;overflow:hidden;min-width:0}
 .c .n{flex:none;min-width:24px;height:18px;padding:0 4px;border-radius:6px;display:grid;place-items:center;background:#ffffff0a;color:#6670ad;font-size:10.5px;font-weight:700}.c img{width:22px;height:16px;border-radius:3px;flex:none;object-fit:cover;box-shadow:0 1px 3px #0008}
 .c .t{display:flex;flex-direction:column;justify-content:center;min-width:0;flex:1;line-height:1.12}.c .t b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.c .t small{font-size:10.5px;font-weight:500;color:#ffffffb8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
@@ -93,10 +93,84 @@ input,select,textarea{background:#0b0f2c;border:1px solid var(--line);border-rad
 .bz .knob{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a8a,#e11d2e 55%,#8a0f1a);box-shadow:0 10px 0 #5c0a12,0 18px 30px #000a;display:grid;place-items:center;font:22px "Lilita One",Rubik;color:#fff}
 .bz .knob.lock{background:radial-gradient(circle at 35% 30%,#fff,var(--tc) 55%,#222);box-shadow:0 10px 0 #0008,0 0 40px var(--tc)}
 .bz small{color:var(--mute);font-size:13px}
+.board .c.z{border-color:#fff8;background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 38%,#1a2050),color-mix(in srgb,var(--acc) 16%,#121736));box-shadow:0 0 0 2px var(--acc),0 0 22px color-mix(in srgb,var(--acc) 55%,transparent);animation:zp 1.6s ease-in-out infinite}
+.board .c .zx{margin-left:auto;font:13px "Lilita One",Rubik;color:var(--acc);text-shadow:0 0 10px var(--acc)}
+@keyframes zp{50%{box-shadow:0 0 0 2px var(--acc),0 0 8px color-mix(in srgb,var(--acc) 30%,transparent)}}
+.board .c.dim:not(.f){opacity:.28;filter:grayscale(1)}.board .c.f.dim{opacity:.6}
+.board .c.lad{box-shadow:0 0 0 3px #fff,0 0 24px #fff8;opacity:1}
+.mbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 10px 8px 8px;margin-bottom:10px;border-radius:999px;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 22%,#141a42),#11163a);border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line));font-size:clamp(14px,1.4vw,18px)}
+.mbar b{color:var(--acc)}.mchip{padding:6px 14px;border-radius:999px;background:var(--acc);color:#1a1300;font:clamp(15px,1.5vw,19px) "Lilita One",Rubik;box-shadow:0 3px 0 #0005}.mbar .mx{margin-left:auto;padding-right:10px;color:var(--mute);font-weight:700}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.mc{position:relative;display:grid;gap:4px;align-content:start;padding:14px;border-radius:16px;background:#141a42;border:2px solid var(--line);cursor:pointer;transition:transform .15s,border-color .15s}
+.mc:hover{transform:translateY(-2px)}.mc input{position:absolute;opacity:0;pointer-events:none}.mc .mi{font-size:28px;line-height:1}.mc b{font:20px "Lilita One",Rubik}.mc small{color:var(--mute);font-size:13px;line-height:1.35}
+.mc.on{border-color:var(--acc);background:linear-gradient(170deg,color-mix(in srgb,var(--acc) 24%,#141a42),#141a42);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent)}
+/* Quiz Duell – Quizduell-Modus */
+.qd{display:grid;gap:14px;max-width:1120px;margin:0 auto;width:100%}
+.qd i[style*="--tc"]{flex:none;width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;font:15px "Lilita One",Rubik;font-style:normal;color:#fff;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--tc) 60%,#fff),var(--tc) 60%,color-mix(in srgb,var(--tc) 60%,#000));box-shadow:0 2px 0 #0006,0 0 0 2px #0a0e2a}
+.qd-pick{display:grid;gap:18px;justify-items:center;text-align:center;padding:clamp(14px,3vh,34px) 0 4px}
+.qd-rd{display:grid;justify-items:center;line-height:.9;font:clamp(64px,9vw,110px) "Lilita One",Rubik;background:linear-gradient(#fff,#9fc0ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 0 #0b1640) drop-shadow(0 0 30px #3e7bfa66)}
+.qd-rd span,.qd-rd small{font:700 15px Rubik;letter-spacing:.2em;text-transform:uppercase;color:#9fc0ff;-webkit-text-fill-color:#9fc0ff}
+.qd-pick h2{display:flex;gap:12px;align-items:center;margin:0;font-size:clamp(20px,2.4vw,30px)}
+.qd-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,22px);width:100%}
+.qc{position:relative;display:grid;justify-items:center;align-content:center;gap:8px;min-height:clamp(170px,26vh,260px);padding:22px 14px;border-radius:26px;border:2px solid color-mix(in srgb,var(--cc) 70%,#fff);color:#fff;
+  background:radial-gradient(120% 90% at 30% 10%,color-mix(in srgb,var(--cc) 85%,#fff) 0%,var(--cc) 35%,color-mix(in srgb,var(--cc) 45%,#0a0e2a) 100%);
+  box-shadow:0 10px 0 color-mix(in srgb,var(--cc) 40%,#05071a),0 24px 50px #0008,inset 0 2px 0 #ffffff55;transition:transform .18s,box-shadow .18s;animation:qcIn .5s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--i)*.09s)}
+.qc:not([disabled]):hover{transform:translateY(-8px) rotate(-1.5deg);box-shadow:0 18px 0 color-mix(in srgb,var(--cc) 40%,#05071a),0 30px 60px #000a,inset 0 2px 0 #ffffff55}
+.qc[disabled]{cursor:default;filter:saturate(.8)}
+.qc .ic{font-size:clamp(46px,6vw,72px);line-height:1;filter:drop-shadow(0 6px 6px #0006)}
+.qc b{font:clamp(22px,2.4vw,32px) "Lilita One",Rubik;text-shadow:0 3px 0 #0005}.qc small{font-size:14px;opacity:.9;max-width:24ch}
+@keyframes qcIn{from{opacity:0;transform:translateY(30px) scale(.9)}}
+.qd-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.qd-cat{display:inline-flex;align-items:center;gap:10px;padding:6px 18px 6px 6px;border-radius:999px;font:clamp(18px,1.8vw,22px) "Lilita One",Rubik;background:linear-gradient(90deg,var(--cc),color-mix(in srgb,var(--cc) 40%,#141a42));box-shadow:0 4px 0 #0005,inset 0 1px 0 #ffffff44}
+.qd-cat i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:20px;background:#0003}
+.qd-steps{display:flex;gap:6px;margin-left:auto}.qd-steps b{width:clamp(26px,3vw,42px);height:10px;border-radius:99px;background:#ffffff1c}.qd-steps b.on{background:var(--acc);box-shadow:0 0 12px var(--acc)}.qd-steps b.done{background:#ffffff70}
+.qd-lv{padding:5px 12px;border-radius:999px;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;background:#22c55e26;color:#5ee58f}.qd-lv.lv1{background:#f5b82e26;color:#ffd666}.qd-lv.lv2{background:#ef445226;color:#ff7a85}
+.qd-q{position:relative;display:grid;gap:14px;justify-items:center;text-align:center;padding:clamp(22px,3.4vh,40px) clamp(16px,3vw,40px);border-radius:28px;overflow:hidden;
+  background:radial-gradient(90% 120% at 50% 0%,#2a4bb8 0%,#18256a 45%,#0f1640 100%);border:1px solid #6b95ff66;box-shadow:0 24px 60px #0009,inset 0 1px 0 #ffffff26;animation:card .45s cubic-bezier(.2,1.3,.4,1)}
+.qd-q::before{content:"";position:absolute;inset:-40% -10% auto;height:120%;background:conic-gradient(from 180deg at 50% 100%,transparent 0 40%,#ffffff10 45% 55%,transparent 60%);pointer-events:none}
+.qd-no{position:relative;font:700 13px Rubik;letter-spacing:.2em;text-transform:uppercase;color:#9fc0ff}
+.qd-q h2{position:relative;margin:0;font:clamp(24px,3.1vw,42px)/1.12 "Lilita One",Rubik;text-wrap:balance;text-shadow:0 3px 0 #0007}
+.qd-media{position:relative;display:flex;justify-content:center}.qd-media img{height:clamp(96px,17vh,190px);width:auto;max-width:80vw;border-radius:10px;box-shadow:0 10px 30px #000b,0 0 0 3px #ffffff22}.qd-media svg{height:clamp(120px,22vh,230px);width:auto;fill:#fff;filter:drop-shadow(0 8px 20px #000a)}
+.qd-opts{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.2vw,14px)}
+.qo{position:relative;display:flex;align-items:center;gap:14px;min-height:clamp(62px,8.5vh,92px);padding:10px 16px 10px 10px;border-radius:20px;text-align:left;color:#fff;font:600 clamp(17px,1.8vw,24px) Rubik;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--oc) 34%,#1a2152),color-mix(in srgb,var(--oc) 14%,#121839));border:2px solid color-mix(in srgb,var(--oc) 65%,transparent);
+  box-shadow:0 6px 0 color-mix(in srgb,var(--oc) 45%,#05071a),0 12px 26px #0006;transition:transform .15s,filter .2s,opacity .2s;animation:qoIn .4s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(.15s + var(--i)*.07s)}
+.qo:not([disabled]):hover{transform:translateY(-3px);filter:brightness(1.15)}.qo:not([disabled]):active{transform:translateY(3px);box-shadow:0 2px 0 color-mix(in srgb,var(--oc) 45%,#05071a)}
+@keyframes qoIn{from{opacity:0;transform:translateY(16px)}}
+.qo .L{flex:none;width:clamp(38px,3.4vw,48px);aspect-ratio:1;border-radius:14px;display:grid;place-items:center;font:clamp(20px,2vw,26px) "Lilita One",Rubik;background:var(--oc);box-shadow:inset 0 -3px 0 #0003,0 2px 0 #0004}
+.qo .ot{display:flex;align-items:center;gap:10px;min-width:0}.qo .ot span{overflow-wrap:anywhere}
+.qo img.mini{width:38px;height:auto;border-radius:4px;box-shadow:0 2px 6px #0008;flex:none}
+.qd-opts.fo .qo{min-height:clamp(96px,15vh,150px)}.qo img.big{height:clamp(70px,11vh,112px);width:auto;max-width:60%;border-radius:8px;box-shadow:0 6px 18px #000a}.qd-opts.fo .qo .ot{flex:1;flex-direction:column;align-items:center;gap:6px;font-size:clamp(15px,1.4vw,18px)}
+.qo[disabled]{cursor:default}
+.qo.off{opacity:.45;filter:saturate(.5)}.qo.mine{box-shadow:0 0 0 3px #fff,0 6px 0 color-mix(in srgb,var(--oc) 45%,#05071a),0 0 30px color-mix(in srgb,var(--oc) 70%,transparent)}
+.qo.sent{filter:brightness(1.3)}
+.qo.ok{--oc:#22c55e;opacity:1;filter:none;box-shadow:0 0 0 3px #22c55e,0 6px 0 #0f5e2e,0 0 44px #22c55e88;animation:okPop .5s cubic-bezier(.2,1.6,.4,1) both}
+.qo.no{opacity:.42;filter:saturate(.35)}.qo.no.me{opacity:.75;box-shadow:0 0 0 3px #ef4452,0 6px 0 #5c0a12}
+@keyframes okPop{0%{transform:scale(.96)}60%{transform:scale(1.04)}100%{transform:none}}
+.qo .who2{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}.qo .who2 i{width:26px!important;height:26px!important;font-size:13px!important}
+.qo .ck{position:absolute;top:-12px;right:-10px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#22c55e;color:#fff;font:22px "Lilita One";box-shadow:0 4px 0 #0f5e2e,0 0 20px #22c55e}
+.qd-x{padding:12px 16px;border-radius:16px;background:#ffffff0d;border:1px solid var(--line);font-size:clamp(14px,1.3vw,17px);text-align:center}
+.qd-gain,.qd-st{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.gn,.st{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:999px;background:#141a42;border:1px solid var(--line);font-weight:600}
+.gn b{font:18px "Lilita One",Rubik;margin-left:4px}.gn.ok{border-color:#22c55e;background:#22c55e1f}.gn.ok b{color:#5ee58f}.gn.no b{color:#ff7a85}
+.st b{color:var(--mute)}.st.ok{border-color:color-mix(in srgb,var(--tc) 70%,transparent);background:color-mix(in srgb,var(--tc) 16%,#141a42)}.st.ok b{color:#5ee58f}.st.you{box-shadow:0 0 0 2px #fff4}
+.qd-en{display:grid;gap:8px;padding:14px;border-radius:18px;background:#0e1230;border:1px dashed var(--line)}
+.qd-enh{font-weight:700}.qd-enh small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.enr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.enn{min-width:90px;font-weight:600}
+.enb{width:46px;height:40px;border-radius:12px;font:20px "Lilita One",Rubik;background:color-mix(in srgb,var(--oc) 30%,#141a42);border:2px solid color-mix(in srgb,var(--oc) 70%,transparent)}.enb:hover{background:var(--oc)}
+.enok{color:#5ee58f;font-weight:700}.ghost.sm{min-height:32px;padding:4px 10px;font-size:13px}
+.qd-hist{display:grid;gap:6px;padding:12px 14px;border-radius:18px;background:#0e1230cc;border:1px solid var(--line)}
+.qd-hist .hr{display:grid;grid-template-columns:30px minmax(60px,140px) 1fr auto;align-items:center;gap:10px}
+.qd-hist .hn{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.qd-hist .hp{font:20px "Lilita One",Rubik;min-width:48px;text-align:right}
+.qd-hist .hd{display:flex;gap:8px;flex-wrap:wrap}.qd-hist .hg{display:flex;gap:3px;padding:3px;border-radius:8px}.qd-hist .hg.cur{background:#ffffff14}
+.qd-hist .hg b{width:14px;height:14px;border-radius:4px;background:#ffffff1a}.qd-hist .hg b.ok{background:#22c55e;box-shadow:0 0 8px #22c55e88}.qd-hist .hg b.no{background:#ef4452}
+@media(max-width:700px){.qd{gap:10px}.qd-q{padding:14px 12px;gap:8px;border-radius:20px}.qd-q h2{font-size:22px}.qd-no{display:none}.qd-media img{height:72px}.qd-media svg{height:110px}.qo{min-height:54px;font-size:17px;border-radius:16px}.qo .L{width:34px;border-radius:10px}.qd-cat{font-size:16px}.qd-opts.fo{grid-template-columns:1fr 1fr}.qd-opts.fo .qo{min-height:90px}.qo img.big{height:54px;max-width:90%}.qd-pick{padding-top:4px;gap:10px}.qd-rd{font-size:56px}
+  .qd-cards{grid-template-columns:1fr}.qc{min-height:120px;grid-template-columns:auto 1fr;justify-items:start;text-align:left;column-gap:14px}.qc .ic{grid-row:span 2;font-size:44px}
+  .qd-opts{grid-template-columns:1fr}.qd-steps{margin-left:0}.qd-hist .hr{grid-template-columns:30px 1fr auto}.qd-hist .hd{grid-column:1/-1}}
 /* Quiz Duell */
 .duell{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:8px;padding:14px;border-radius:18px;background:#0e1230;border:1px solid var(--line)}
-.dh{background:linear-gradient(#e0323f,#a61b28);border-radius:10px;padding:10px 6px;text-align:center;font-weight:800;font-size:clamp(11px,1.2vw,15px);text-transform:uppercase;display:grid;place-items:center;min-height:52px}
-.dt{background:linear-gradient(#3e7bfa,#2652c4);border-radius:10px;min-height:clamp(54px,8vh,92px);font:clamp(22px,2.6vw,38px) "Lilita One",Rubik;color:#fff;text-shadow:0 2px 0 #0006;box-shadow:inset 0 -4px 0 #0003}
+.dh{background:linear-gradient(#4f86ff,#2448b8);box-shadow:0 4px 0 #162c73,inset 0 1px 0 #ffffff44;border-radius:10px;padding:10px 6px;text-align:center;font-weight:800;font-size:clamp(11px,1.2vw,15px);text-transform:uppercase;display:grid;place-items:center;min-height:52px}
+.dt{background:radial-gradient(120% 100% at 50% 0%,#2a4bb8,#17235f);border:1px solid #5b8cff55;border-radius:14px;min-height:clamp(54px,8vh,92px);font:clamp(22px,2.6vw,38px) "Lilita One",Rubik;color:#ffd666;text-shadow:0 2px 0 #0006;box-shadow:inset 0 -4px 0 #0003}
 .dt:hover{background:linear-gradient(#5a8fff,#3164e0)}
 .dt.u{background:#151a3d;color:transparent;text-shadow:none;box-shadow:none;cursor:default;position:relative}
 .dt.u::after{content:attr(data-w);position:absolute;inset:0;display:grid;place-items:center;font:700 14px Rubik;color:var(--tc,#5a6299)}
@@ -228,7 +302,7 @@ const lev=(a,b)=>{if(Math.abs(a.length-b.length)>2)return 9;let p=[...Array(b.le
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=a=>a[Math.random()*a.length|0];
 const fmt=n=>n==null?'–':Math.round(n).toLocaleString('de-DE');
-const shortV=v=>{const m=String(v||'').match(/^([\d.]+)\s*(.*)$/);if(!m)return v||'';const n=+m[1].replace(/\./g,'');let u=m[2].replace('Einw./km²','pro km²').replace(/^Einw\.$/,'Einw.');if(u==='Einw.')u='';const d=(x,k)=>x.toLocaleString('de-DE',{maximumFractionDigits:k});
+const shortV=v=>{const m=String(v||'').match(/^([\d.]+(?:,\d+)?)\s*(.*)$/);if(!m)return v||'';const n=+m[1].replace(/\./g,'').replace(',','.');let u=m[2].replace('Einw./km²','pro km²').replace('$ pro Kopf','$/Kopf');if(u==='Einw.')u='';if(n<1000&&u)return n.toLocaleString('de-DE',{maximumFractionDigits:2})+' '+u;const d=(x,k)=>x.toLocaleString('de-DE',{maximumFractionDigits:k});
   if(u.startsWith('Mrd.'))return n>=1000?d(n/1000,1)+' Bio. $':d(n,0)+' Mrd. $';if(n>=1e9)return (d(n/1e9,2)+' Mrd. '+u).trim();if(n>=1e6)return (d(n/1e6,1)+' Mio. '+u).trim();return (d(n,0)+(u?' '+u:'')+(u?'':' Einw.')).trim()};
 const TEAMS=[{k:'r',n:'Team Rot',c:'#ef4452'},{k:'b',n:'Team Blau',c:'#3e7bfa'},{k:'g',n:'Team Grün',c:'#2fb36a'},{k:'y',n:'Team Gelb',c:'#f5b82e'},{k:'p',n:'Team Pink',c:'#e0569b'},{k:'t',n:'Team Türkis',c:'#14b8c4'},{k:'o',n:'Team Orange',c:'#f97316'},{k:'v',n:'Team Lila',c:'#9b6bff'}];
 const tcol=k=>(TEAMS.find(t=>t.k===k)||TEAMS[0]).c, tname=k=>(TEAMS.find(t=>t.k===k)||TEAMS[0]).n;
@@ -310,58 +384,101 @@ function countryByName(n){const k=norm(n);return k?D.countries.find(c=>keysOf(c.
 function listChoices(prefix){const base=prefix==='t'?D.lists.map((l,i)=>({key:'t'+i,title:l.title,sub:l.source})):D.lms.map((l,i)=>({key:'l'+i,title:l.title,sub:l.ids.length+' Antworten'}));
   return[...base,...custom.map(c=>({key:c.key,title:c.title,sub:c.items.length+' Einträge · eigene Liste',own:true}))]}
 
+const PLAYS={classic:{n:'Klassisch',i:'🎯',d:'Reihum eine Antwort. Falsch kostet ein Leben.'},
+  sprint:{n:'Sprint',i:'⚡',d:'Jeder hat allein Zeit und nennt so viele wie möglich. Falsch kostet nur Zeit.'},
+  ziel:{n:'Zielbereich',i:'🔦',d:'Ein Bereich leuchtet auf, z. B. Platz 31–40. Treffer darin zählen doppelt.'},
+  leiter:{n:'Leiter',i:'🪜',d:'Jede Antwort muss weiter unten stehen als die letzte. Sonst Leben weg und die Leiter startet neu.'}};
 function listGame(kind){const isTop=kind==='top';let cur=null,curKey=null;
-  const load=()=>{const s=g();if(curKey===s.sel[s.gi]&&cur)return cur;curKey=s.sel[s.gi];cur=getList(curKey);if(!cur)return null;
+  const load=()=>{const s=g();const ck=s.sel[s.gi]+'|'+(s.size||0);if(curKey===ck&&cur)return cur;curKey=ck;cur=getList(s.sel[s.gi]);if(!cur)return null;
+    if(isTop&&s.size&&cur.items.length>s.size)cur.items=cur.items.slice(0,s.size);
     const P=cur.items.map((it,i)=>({name:it.name,flag:it.flag,keys:it.keys,idx:i}));
     if(cur.countries){const have=new Set(cur.items.map(i=>i.flag));for(const c of D.countries)if(!have.has(c.id))P.push({name:c.de,flag:c.id,keys:keysOf(c.id),idx:-1})}
     cur.pool=P;return cur};
-  const pts=i=>isTop?(g().mode==='rank'?i+1:10):10;
-  const wrong=msg=>{const s=g(),pi=s.turn;if(!alive(pi))return;s.l[pi]--;beep('bad');shake();toast(`${msg?msg+' – ':''}${G.players[pi].n} verliert ein Leben${s.l[pi]===0?' und ist raus!':''}`,1);nextTurn();checkWin();render();restartT()};
+  const play=()=>isTop?(g().play||'classic'):'classic';
+  const bandW=()=>{const n=load().items.length;return n>=50?10:5};
+  const inBand=i=>{const s=g();return play()==='ziel'&&s.band!=null&&i>=s.band&&i<s.band+bandW()};
+  const newBand=()=>{const s=g();if(play()!=='ziel')return;const L=load(),w=bandW(),opts=[];for(let b=0;b<L.items.length;b+=w){for(let i=b;i<Math.min(b+w,L.items.length);i++)if(s.found[i]==null){opts.push(b);break}}
+    const o=opts.filter(b=>b!==s.band);s.band=o.length?pick(o):opts.length?opts[0]:null};
+  const ladderCheck=()=>{const s=g();if(play()!=='leiter')return;const L=load();let free=false;for(let i=s.lad+1;i<L.items.length;i++)if(s.found[i]==null){free=true;break}
+    if(!free&&s.lad>=0){s.lad=-1;setTimeout(()=>toast('Die Leiter ist unten angekommen – sie startet wieder bei Platz 1'),900)}};
+  const pts=i=>{const b=isTop?(g().mode==='rank'?i+1:10):10;return inBand(i)?b*2:b};
+  const turnMoved=()=>{newBand()};
+  const wrong=msg=>{const s=g(),pi=s.turn;if(!alive(pi))return;if(play()==='leiter')s.lad=-1;s.l[pi]--;beep('bad');shake();toast(`${msg?msg+' – ':''}${G.players[pi].n} verliert ein Leben${s.l[pi]===0?' und ist raus!':''}`,1);nextTurn();turnMoved();checkWin();render();restartT()};
   const checkWin=()=>{const s=g(),n=aliveN();if(!isTop&&G.players.length>1&&n===1&&!s.winner){const w=G.players.findIndex((p,i)=>alive(i));s.winner=1;award(w,50,1);setTimeout(()=>toast(`🏆 ${G.players[w].n} hält am längsten durch! +50`),1200)}
     if(n===0)setTimeout(()=>toast('Alle sind raus – jetzt auflösen!'),1500)};
-  const restartT=()=>{const s=g(),n=aliveN();if(s.timer&&!s.revealed&&n>0&&!(n===1&&G.players.length>1&&!isTop))timerStart(s.timer);else timerStart(0)};
+  const restartT=()=>{const s=g(),n=aliveN();if(play()==='sprint'){if(!s.go||s.revealed)timerStart(0);return}
+    if(s.timer&&!s.revealed&&n>0&&!(n===1&&G.players.length>1&&!isTop))timerStart(s.timer);else timerStart(0)};
+  const endSprint=why=>{const s=g();if(!s.go)return;snap();s.go=false;timerStart(0);const pi=s.turn;s.sd=(s.sd||0)+1;s.best=s.best||{};s.best[pi]=s.sc||0;
+    beep(why==='time'?'bad':'buzz');toast(`${why==='time'?'Zeit um! ':''}${G.players[pi].n} hat im Sprint ${s.sc||0} gefunden`);
+    if(s.sd>=G.players.length){s.revealed=true;setTimeout(()=>toast('Alle hatten ihren Sprint – Auflösung!'),1400)}else nextTurn();render()};
+  const cell=(it,i,cls,extra='')=>`<div class="c ${cls}" ${extra} title="${esc(it.name+(it.v?' – '+it.v:''))}"><span class="n">${i+1}</span>${flag(it.flag)}<span class="t"><b>${esc(it.name)}</b>${it.v?`<small>${esc(shortV(it.v))}</small>`:''}</span>`;
+  const modeBar=()=>{const s=g(),L=load(),p=play();if(!isTop||p==='classic'||s.revealed)return'';const nm=esc(G.players[s.turn]?.n||'');
+    if(p==='sprint')return`<div class="mbar"><span class="mchip">⚡ Sprint</span>${s.go?`<span><b>${nm}</b> sprintet · <b>${s.sc||0}</b> gefunden</span>`:`<span>Als Nächstes: <b>${nm}</b> – bereit?</span>`}<span class="mx">${(s.sd||0)+1}/${G.players.length}</span></div>`;
+    if(p==='ziel'&&s.band!=null){const w=bandW();return`<div class="mbar"><span class="mchip">🔦 Zielbereich</span><span>Platz <b>${s.band+1}–${Math.min(s.band+w,L.items.length)}</b> zählt doppelt</span></div>`}
+    if(p==='leiter')return`<div class="mbar"><span class="mchip">🪜 Leiter</span><span>${s.lad<0?'Die Leiter startet oben – jede Antwort ist erlaubt':`Nächste Antwort muss <b>unter Platz ${s.lad+1}</b> stehen`}</span></div>`;return''};
   return{
     name:isTop?'Top 100':'Last Man Standing',wm:isTop?'Top <b style="color:var(--acc)">100</b>':'Last Man<small>Standing</small>',input:true,
     pool:()=>load().pool,
-    setup(){const s0=store.get('setup-'+kind,{sel:isTop?['t0','t1','t2','t3']:['l0','l6','l13','l14'],lives:isTop?10:3,timer:isTop?0:20,mode:'rank'});const sel=new Set(s0.sel);
-      const draw=()=>{modal(`<div class="panel"><div><h2>${isTop?'Top 100':'Last Man Standing'} einrichten</h2><p class="note">${isTop?'Reihum Begriffe aus einer geheimen Top-Liste nennen. Treffer werden aufgedeckt, falsche Antworten kosten ein Leben.':'Reihum alle Antworten einer Kategorie nennen. Wer falsch liegt oder zu lange braucht, verliert ein Leben – der Letzte gewinnt.'} Jede gewählte Liste ist ein Spiel.</p></div>
+    lock:()=>play()==='sprint'&&!g().go,
+    setup(){const s0={sel:isTop?['t0','t1','t2','t3']:['l0','l6','l13','l14'],lives:isTop?10:3,timer:isTop?0:20,mode:'rank',play:'classic',size:100,...store.get('setup-'+kind,{})};const sel=new Set(s0.sel);let pl=s0.play;
+      const draw=()=>{modal(`<div class="panel"><div><h2>${isTop?'Top 100':'Last Man Standing'} einrichten</h2><p class="note">${isTop?'Begriffe aus einer geheimen Top-Liste nennen. Treffer werden aufgedeckt.':'Reihum alle Antworten einer Kategorie nennen. Wer falsch liegt oder zu lange braucht, verliert ein Leben – der Letzte gewinnt.'} Jede gewählte Liste ist ein Spiel.</p></div>
+        ${isTop?`<section><h3>Spielmodus</h3><div class="modes">${Object.entries(PLAYS).map(([k,m])=>`<label class="mc ${k===pl?'on':''}"><input type="radio" name="pl" value="${k}" ${k===pl?'checked':''}><span class="mi">${m.i}</span><b>${m.n}</b><small>${m.d}</small></label>`).join('')}</div></section>`:''}
         <section><h3>Listen</h3><div class="lists">${listChoices(isTop?'t':'l').map(l=>`<label class="li"><input type="checkbox" data-k="${esc(l.key)}" ${sel.has(l.key)?'checked':''}><span>${esc(l.title)}<small>${esc(l.sub)}</small></span>${l.own?`<button class="ghost x" data-del="${esc(l.key)}" title="Liste löschen">✕</button>`:''}</label>`).join('')}</div></section>
-        <section class="grid2"><label class="f">Leben pro Spieler<input type="number" id="sLives" min="1" max="99" value="${s0.lives}"></label><label class="f">Zeit pro Zug (Sekunden, 0 = aus)<input type="number" id="sTimer" min="0" max="300" value="${s0.timer}"></label>${isTop?`<label class="f">Punkte pro Treffer<select id="sMode"><option value="rank" ${s0.mode==='rank'?'selected':''}>Platzierung (#84 = 84 Punkte)</option><option value="flat" ${s0.mode==='flat'?'selected':''}>10 Punkte pro Treffer</option></select></label>`:''}</section>
+        <section class="grid2">${isTop?`<label class="f">Listenlänge<select id="sSize">${[[100,'Top 100 (ganze Liste)'],[50,'Top 50'],[25,'Top 25'],[10,'Top 10']].map(([k,n])=>`<option value="${k}" ${k==s0.size?'selected':''}>${n}</option>`).join('')}</select></label>`:''}
+          ${pl==='sprint'?'':`<label class="f">Leben pro Spieler<input type="number" id="sLives" min="1" max="99" value="${s0.lives}"></label>`}
+          <label class="f">${pl==='sprint'?'Sekunden pro Sprint':'Zeit pro Zug (Sekunden, 0 = aus)'}<input type="number" id="sTimer" min="${pl==='sprint'?10:0}" max="600" value="${pl==='sprint'?(s0.sprintT||60):s0.timer}"></label>
+          ${isTop?`<label class="f">Punkte pro Treffer<select id="sMode"><option value="rank" ${s0.mode==='rank'?'selected':''}>Platzierung (#84 = 84 Punkte)</option><option value="flat" ${s0.mode==='flat'?'selected':''}>10 Punkte pro Treffer</option></select></label>`:''}</section>
         <details><summary style="cursor:pointer;font-weight:700">Eigene Liste erstellen</summary><div class="grid2" style="margin-top:10px"><label class="f">Titel<input id="cTitle" placeholder="z. B. Größte Städte Deutschlands"></label></div><label class="f" style="margin-top:10px">Ein Eintrag pro Zeile${isTop?', Platz 1 zuerst':''}. Optional: Name; Alternativnamen mit Komma; Wert<textarea id="cItems" placeholder="Berlin; ; 3.685.000 Einw.&#10;Hamburg; HH; 1.862.000 Einw.&#10;München; Munich"></textarea></label><p class="note">Länder bekommen automatisch ihre Flagge. Die Liste steht danach in beiden Listen-Spielen zur Wahl.</p><button class="ghost" id="cSave">Liste speichern</button></details>
         <div class="row"><button class="ghost" id="mClose">Abbrechen</button><button class="go" id="mStart">Spiel starten</button></div></div>`);
+        const keep=()=>{if($('sLives'))s0.lives=+$('sLives').value||s0.lives;if($('sTimer')){if(pl==='sprint')s0.sprintT=+$('sTimer').value||60;else s0.timer=+$('sTimer').value||0}if($('sMode'))s0.mode=$('sMode').value;if($('sSize'))s0.size=+$('sSize').value};
+        $('mod').querySelectorAll('[name=pl]').forEach(e=>e.onchange=()=>{keep();pl=e.value;draw()});
         $('mod').querySelectorAll('[data-k]').forEach(e=>e.onchange=()=>{e.checked?sel.add(e.dataset.k):sel.delete(e.dataset.k)});
-        $('mod').querySelectorAll('[data-del]').forEach(e=>e.onclick=ev=>{ev.preventDefault();custom=custom.filter(c=>c.key!==e.dataset.del);sel.delete(e.dataset.del);store.set('top100-custom',custom);draw()});
+        $('mod').querySelectorAll('[data-del]').forEach(e=>e.onclick=ev=>{ev.preventDefault();keep();custom=custom.filter(c=>c.key!==e.dataset.del);sel.delete(e.dataset.del);store.set('top100-custom',custom);draw()});
         $('cSave').onclick=()=>{const t=$('cTitle').value.trim(),lines=$('cItems').value.split('\n').map(l=>l.trim()).filter(Boolean).slice(0,100);if(!t||lines.length<3){toast('Titel und mindestens 3 Einträge nötig',1);return}
-          const items=lines.map(l=>{const[a,b,c]=l.split(';');return{name:a.trim(),alt:(b||'').split(',').map(x=>x.trim()).filter(Boolean),v:(c||'').trim()}});const key='c'+Date.now();custom.push({key,title:t,items});store.set('top100-custom',custom);sel.add(key);toast('Liste gespeichert');draw()};
+          const items=lines.map(l=>{const[a,b,c]=l.split(';');return{name:a.trim(),alt:(b||'').split(',').map(x=>x.trim()).filter(Boolean),v:(c||'').trim()}});const key='c'+Date.now();custom.push({key,title:t,items});store.set('top100-custom',custom);sel.add(key);keep();toast('Liste gespeichert');draw()};
         $('mClose').onclick=closeModal;
         $('mStart').onclick=()=>{const order=listChoices(isTop?'t':'l').map(l=>l.key).filter(k=>sel.has(k));if(!order.length){toast('Mindestens eine Liste wählen',1);return}
-          const o={sel:order,lives:Math.max(1,Math.min(99,+$('sLives').value||3)),timer:Math.max(0,Math.min(300,+$('sTimer').value||0)),mode:isTop?$('sMode').value:'flat'};store.set('setup-'+kind,o);closeModal();
-          startGame(newState(kind,{sel:order,gi:0,found:{},revealed:false,timer:o.timer,mode:o.mode,lives:o.lives},o.lives))}};draw()},
-    title:()=>load()?.title||'Liste fehlt',count:()=>`Spiel ${g().gi+1}/${g().sel.length}`,src:()=>load()?.source+(isTop?' · Punkte: '+(g().mode==='rank'?'Platzierung':'10 pro Treffer'):' · 10 Punkte pro Treffer, +50 für den Letzten'),
+          keep();const sp=pl==='sprint',lives=sp?null:Math.max(1,Math.min(99,s0.lives||3));
+          const o={...s0,sel:order,play:isTop?pl:'classic',lives:lives||s0.lives,timer:Math.max(0,Math.min(600,s0.timer||0)),sprintT:Math.max(10,Math.min(600,s0.sprintT||60)),mode:isTop?s0.mode:'flat',size:isTop?s0.size:0};store.set('setup-'+kind,o);closeModal();
+          const st=newState(kind,{sel:order,gi:0,found:{},revealed:false,timer:sp?o.sprintT:o.timer,mode:o.mode,lives:lives,play:o.play,size:o.size,band:null,lad:-1,go:false,sd:0,sc:0},lives);
+          startGame(st);if(o.play==='ziel'){newBand();render()}}};draw()},
+    title:()=>{const s=g(),L=load();if(!L)return'Liste fehlt';const n=L.items.length;return(isTop&&s.size&&s.size<100?`Top ${n}: `:'')+L.title},
+    count:()=>`Spiel ${g().gi+1}/${g().sel.length}`+(isTop&&play()!=='classic'?' · '+PLAYS[play()].n:''),
+    src:()=>load()?.source+(isTop?' · Punkte: '+(g().mode==='rank'?'Platzierung':'10 pro Treffer')+(play()==='ziel'?', im Zielbereich doppelt':''):' · 10 Punkte pro Treffer, +50 für den Letzten'),
     stage(){const s=g(),L=load();if(!L)return'<p>Liste nicht gefunden.</p>';const n=L.items.length;
-      if(isTop){const rows=n>=40?13:Math.ceil(n/4);let h=`<div class="board" style="grid-template-rows:repeat(${rows},minmax(28px,1fr))">`;
-        L.items.forEach((it,i)=>{const pi=s.found[i],p=G.players[pi],t=esc(it.name+(it.v?' – '+it.v:''));
-          if(p)h+=`<div class="c f" style="--tc:${tcol(p.t)}" title="${t}"><span class="n">${i+1}</span>${flag(it.flag)}<span class="t"><b>${esc(it.name)}</b>${it.v?`<small>${esc(shortV(it.v))}</small>`:''}</span><span class="a">${esc(p.n.slice(0,1).toUpperCase())}</span></div>`;
-          else if(s.revealed)h+=`<div class="c r" style="--i:${i}" title="${t}"><span class="n">${i+1}</span>${flag(it.flag)}<span class="t"><b>${esc(it.name)}</b>${it.v?`<small>${esc(shortV(it.v))}</small>`:''}</span></div>`;
-          else h+=`<div class="c"><span class="n">${i+1}</span></div>`});return h+'</div>'}
+      if(isTop){const rows=n>50?13:n>25?10:5,p=play();let h=modeBar()+`<div class="board ${p!=='classic'&&!s.revealed?'m-'+p:''}" data-wm="TOP&#10;${n}" style="grid-template-rows:repeat(${rows},minmax(28px,1fr))${modeBar()?';height:clamp(460px,60vh,740px)':''}">`;
+        L.items.forEach((it,i)=>{const pi=s.found[i],pl=G.players[pi];let z=inBand(i)&&!s.revealed?' z':'';if(p==='leiter'&&!s.revealed&&i<=s.lad)z+=' dim';if(p==='leiter'&&!s.revealed&&i===s.lad)z+=' lad';
+          if(pl)h+=cell(it,i,'f'+z,`style="--tc:${tcol(pl.t)}"`)+`<span class="a">${esc(pl.n.slice(0,1).toUpperCase())}</span></div>`;
+          else if(s.revealed)h+=cell(it,i,'r',`style="--i:${i}"`)+'</div>';
+          else h+=`<div class="c${z}"><span class="n">${i+1}</span>${z.includes(' z')?'<span class="zx">×2</span>':''}</div>`});return h+'</div>'}
       return`<div class="tiles">${L.items.map((it,i)=>{const pi=s.found[i],p=G.players[pi];
         if(p)return`<div class="tile f" style="--tc:${tcol(p.t)}"><div class="sq">${it.flag?flag(it.flag):`<span>${esc(it.name)}</span>`}</div>${esc(it.name)}</div>`;
         if(s.revealed)return`<div class="tile r" style="--i:${i}"><div class="sq">${it.flag?flag(it.flag):`<span>${esc(it.name)}</span>`}</div>${esc(it.name)}</div>`;
         return`<div class="tile"><div class="sq">?</div>&nbsp;</div>`}).join('')}</div>`},
-    acts(){const s=g();return s.revealed?`<button class="go" data-act="next">${s.gi+1<s.sel.length?'Nächstes Spiel →':'Endstand'}</button>`:`<button class="bad" data-act="wrong" title="Antwort zählt als falsch">Falsch −1 ♥</button><button data-act="skip">Weiter</button><button class="go" data-act="reveal">Auflösen</button>`},
+    acts(){const s=g();if(s.revealed)return`<button class="go" data-act="next">${s.gi+1<s.sel.length?'Nächstes Spiel →':'Endstand'}</button>`;
+      if(play()==='sprint')return s.go?`<button class="bad" data-act="stop">Sprint beenden</button><button class="ghost" data-act="reveal">Auflösen</button>`:`<button class="go big2" data-act="go">▶ Sprint starten: ${esc(G.players[s.turn]?.n||'')}</button><button data-act="skip">Überspringen</button><button class="ghost" data-act="reveal">Auflösen</button>`;
+      return`<button class="bad" data-act="wrong" title="Antwort zählt als falsch">Falsch −1 ♥</button><button data-act="skip">Weiter</button><button class="go" data-act="reveal">Auflösen</button>`},
     turnLabel:()=>g().revealed?'Runde vorbei':alive(g().turn)?G.players[g().turn].n:'Niemand mehr',
     cheat:()=>'',
-    guess(hit,raw){const s=g();if(s.revealed)return;if(!alive(s.turn)){toast('Niemand ist mehr im Spiel',1);return}
+    guess(hit,raw){const s=g(),p=play();if(s.revealed)return;if(!alive(s.turn)){toast('Niemand ist mehr im Spiel',1);return}
+      if(p==='sprint'&&!s.go){toast('Erst den Sprint starten',1);return}
       if(hit&&hit.idx>=0){if(s.found[hit.idx]!=null){toast(`${hit.name} ist schon aufgedeckt – kein Abzug`);return}
-        snap();const pi=s.turn,p=pts(hit.idx);s.found[hit.idx]=pi;award(pi,p);beep('ok');const it=load().items[hit.idx];showPop({tag:isTop?'#'+(hit.idx+1):'✓',name:it.name,fl:it.flag,v:it.v,pi,p});nextTurn();render();restartT();
-        if(Object.keys(s.found).length>=load().items.length){timerStart(0);setTimeout(()=>toast('Alles gefunden! 🎉'),2500)}}
+        if(p==='leiter'&&hit.idx<=s.lad){snap();wrong(`${hit.name} steht auf Platz ${hit.idx+1} – zu weit oben`);return}
+        snap();const pi=s.turn,pt=pts(hit.idx),dbl=inBand(hit.idx);s.found[hit.idx]=pi;award(pi,pt);beep('ok');const it=load().items[hit.idx];
+        if(p==='sprint'){s.sc=(s.sc||0)+1;toast(`✓ ${it.name} · #${hit.idx+1} · +${pt}`);render()}
+        else{showPop({tag:(isTop?'#'+(hit.idx+1):'✓')+(dbl?' · ×2':''),name:it.name,fl:it.flag,v:it.v,pi,p:pt});if(p==='leiter'){s.lad=hit.idx;ladderCheck()}nextTurn();turnMoved();render();restartT()}
+        if(Object.keys(s.found).length>=load().items.length){timerStart(0);s.go=false;setTimeout(()=>toast('Alles gefunden! 🎉'),2500)}}
+      else if(p==='sprint'){beep('bad');shake();toast(`„${hit?hit.name:raw}“ ist nicht dabei`,1)}
       else{snap();wrong(hit?`${hit.name} ist nicht dabei`:`„${raw}“ ist nicht dabei`)}},
-    timeout(){snap();wrong('Zeit abgelaufen')},
-    turnChanged:()=>restartT(),
-    act(a){const s=g();if(a==='wrong'){snap();wrong()}else if(a==='skip'){nextTurn();render();restartT()}
-      else if(a==='reveal'){snap();s.revealed=true;timerStart(0);render()}
-      else if(a==='next'){if(s.gi+1<s.sel.length){snap();s.gi++;s.found={};s.revealed=false;s.winner=0;s.l=G.players.map(()=>s.lives);s.turn=0;render();restartT()}else showEnd()}},
-    resume:()=>restartT()}}
+    timeout(){if(play()==='sprint'){endSprint('time');return}snap();wrong('Zeit abgelaufen')},
+    turnChanged(){const s=g();if(play()==='sprint'){s.go=false;timerStart(0)}turnMoved();restartT()},
+    act(a){const s=g();if(a==='wrong'){if(play()==='sprint')return;snap();wrong()}
+      else if(a==='skip'){if(play()==='sprint'&&s.go)return;nextTurn();turnMoved();render();restartT()}
+      else if(a==='go'){if(s.go||s.revealed)return;snap();s.go=true;s.sc=0;timerStart(s.timer||60);beep('buzz');render()}
+      else if(a==='stop')endSprint('stop')
+      else if(a==='reveal'){snap();s.revealed=true;s.go=false;timerStart(0);render()}
+      else if(a==='next'){if(s.gi+1<s.sel.length){snap();s.gi++;s.found={};s.revealed=false;s.winner=0;s.l=s.lives?G.players.map(()=>s.lives):null;s.turn=0;s.lad=-1;s.go=false;s.sd=0;s.sc=0;s.band=null;newBand();render();restartT()}else showEnd()}},
+    resume(){const s=g();if(play()==='sprint'&&s.go&&!s.revealed){timerStart(s.timer||60);return}restartT()}}}
 
 /* ---------- Flaggen-Quiz mit 4 Hinweisen ---------- */
 const DIFF={leicht:[0,60],mittel:[0,120],schwer:[0,999],exoten:[100,999]};
@@ -401,7 +518,7 @@ const TIERS=[[0,25],[20,55],[50,95],[90,140],[135,999]];
 const CATS={
   flag:{n:'Flaggen',mk:(c)=>({q:'Welches Land hat diese Flagge?',m:{f:c.id},a:c.de})},
   umriss:{n:'Umrisse',need:c=>c.o,mk:c=>({q:'Welches Land ist das?',m:{o:c.id},a:c.de})},
-  hst:{n:'Hauptstädte',need:c=>c.cap.length,mk:c=>({q:`Wie heißt die Hauptstadt von ${c.de}?`+(c.cap.length>1?' (mehrere richtig)':''),m:{f:c.id},a:c.cap.join(' / ')})},
+  hst:{n:'Hauptstädte',need:c=>c.cap.length,mk:c=>({q:`Wie heißt die Hauptstadt ${art(c,'v')}?`+(c.cap.length>1?' (mehrere richtig)':''),m:{f:c.id},a:c.cap.join(' / ')})},
   rev:{n:'Hauptstadt → Land',need:c=>c.cap.length,mk:c=>({q:`${c.cap[0]} ist die Hauptstadt von …?`,m:null,a:c.de,sf:c.id})},
   ew:{n:'Wer hat mehr Einwohner?',duo:true},
   nb:{n:'Nachbarländer',need:c=>c.b.length,mk:c=>({q:`Wie viele Nachbarländer (mit Landgrenze) hat ${c.de}?`,m:{f:c.id},a:String(c.b.length),sub:c.b.map(b=>C[b]?.de).filter(Boolean).join(', ')})}};
@@ -409,14 +526,7 @@ const media=m=>!m?'':m.f?flag(m.f):m.o?outline(m.o,''):m.duo?m.duo.map(id=>`<div
 function genDuell(keys){const used=new Set();return keys.map(k=>{const K=CATS[k];return{k,n:K.n,qs:TIERS.map((r,ti)=>{const v=(ti+1)*100;
   if(K.duo){const pool=D.countries.filter(c=>c.pop&&c.fame<150);const R=[[4,99],[2.5,4],[1.6,2.5],[1.25,1.6],[1.02,1.25]][ti];for(let t=0;t<400;t++){const a=pick(pool),b=pick(pool);if(a===b)continue;const r=Math.max(a.pop,b.pop)/Math.min(a.pop,b.pop);if(r>=R[0]&&r<R[1]){const w=a.pop>b.pop?a:b;return{v,q:`Wer hat mehr Einwohner: ${a.de} oder ${b.de}?`,m:{duo:[a.id,b.id]},a:w.de,sub:`${a.de}: ${fmt(a.pop)} · ${b.de}: ${fmt(b.pop)}`}}}return{v,q:'Frage ausgefallen',m:null,a:'–'}}
   const pool=shuffle(D.countries.filter(c=>c.fame>=r[0]&&c.fame<r[1]&&!used.has(k+c.id)&&!used.has(c.id)&&(!K.need||K.need(c))));const c=pool[0]||pick(D.countries);used.add(c.id);return{v,...K.mk(c)}})}})}
-const GAMES_DUELL={name:'Quiz Duell',wm:'Quiz<small>Duell</small>',input:false,buzzKeys:true,
-  setup(){const s0=store.get('setup-duell',{cats:Object.keys(CATS),minus:false});
-    modal(`<div class="panel"><div><h2>Quiz Duell einrichten</h2><p class="note">Fragetafel mit Kategorien und Werten von 100 bis 500. Wer dran ist, wählt eine Frage. Du klickst sie an (online wählt der Spieler selbst) und wertest die Antwort mit Richtig oder Falsch. Nach einer falschen Antwort dürfen die anderen klauen: buzzern oder du klickst sie an. Mit dem Host-Spickzettel siehst nur du die Lösung. Die Fragen werden bei jedem Start neu ausgelost.</p></div>
-      <section><h3>Kategorien</h3><div class="lists">${Object.entries(CATS).map(([k,c])=>`<label class="li"><input type="checkbox" data-c="${k}" ${s0.cats.includes(k)?'checked':''}><span>${c.n}</span></label>`).join('')}</div></section>
-      <label class="sw"><span>Falsche Antworten kosten Punkte<small>Wer falsch antwortet, verliert den Wert der Frage</small></span><input type="checkbox" id="sMinus" ${s0.minus?'checked':''}></label>
-      <div class="row"><button class="ghost" id="mClose">Abbrechen</button><button class="go" id="mStart">Spiel starten</button></div></div>`);
-    $('mClose').onclick=closeModal;$('mStart').onclick=()=>{const cats=[...$('mod').querySelectorAll('[data-c]:checked')].map(e=>e.dataset.c);if(cats.length<2){toast('Mindestens 2 Kategorien wählen',1);return}
-      const o={cats,minus:$('sMinus').checked};store.set('setup-duell',o);closeModal();startGame(newState('duell',{board:genDuell(cats),used:{},open:null,minus:o.minus}))}},
+const DUELL_TAFEL={
   title:()=>g().open?'Frage läuft':`${G.players[g().turn].n} wählt eine Frage`,count:()=>{const s=g(),n=s.board.length*5;return`${Object.keys(s.used).length}/${n} Fragen`},src:()=>'Fragen automatisch aus Länderdaten erzeugt (Weltbank, mledoze/countries)',
   stage(){const s=g();let h=`<div class="duell" style="--cols:${s.board.length}">`+s.board.map(c=>`<div class="dh">${esc(c.n)}</div>`).join('');
     for(let r=0;r<5;r++)s.board.forEach((c,ci)=>{const k=ci+'-'+r,u=s.used[k];h+=u!==undefined?`<button class="dt u" disabled data-w="${u>=0?esc(G.players[u].n):'–'}" style="--tc:${u>=0?tcol(G.players[u].t):'#5a6299'}">${c.qs[r].v}</button>`:`<button class="dt" data-q="${k}">${c.qs[r].v}</button>`});
@@ -443,6 +553,130 @@ const GAMES_DUELL={name:'Quiz Duell',wm:'Quiz<small>Duell</small>',input:false,b
     else if(a==='ok'){snap();const w=o.who;award(w,q.v);s.used[o.k]=w;s.open=null;beep('ok');nextTurn();render();showPop({tag:q.v,name:q.a,v:c.n,pi:w,p:q.v});this.done()}
     else if(a==='no'){snap();const p=G.players[o.who];if(s.minus)award(o.who,-q.v);o.wrong.push(o.who);beep('bad');toast(`${p.n} lag falsch${s.minus?' (−'+q.v+')':''} – wer klauen will: Spieler anklicken`,1);
       if(G.players.every((x,i)=>o.wrong.includes(i))){s.used[o.k]=-1;s.open=null;nextTurn();this.done()}else o.who=null;render()}}};
+
+/* ---------- Quiz Duell: Quizduell-Modus (Multiple Choice) ---------- */
+const OPC=['#3e7bfa','#f97316','#e0569b','#9b6bff'];
+const REGN={'Nordamerika':'Nord- & Mittelamerika'};
+const NOKONT=new Set(['RUS','TUR','KAZ','CYP','ARM','GEO','AZE','EGY','PAN','TTO','IDN','TLS','PNG']);
+const LV=[c=>c.fame<45,c=>c.fame>=20&&c.fame<110,c=>c.fame>=60];
+const LVN=['Leicht','Mittel','Schwer'];
+function lvPool(lv,f){let P=D.countries.filter(c=>LV[lv](c)&&(!f||f(c)));if(P.length<8)P=D.countries.filter(c=>!f||f(c));return P}
+function pickSub(lv,s,f){const u=new Set(s.usedIds);let P=lvPool(lv,f).filter(c=>!u.has(c.id));if(!P.length)P=lvPool(lv,f);const c=pick(P);s.usedIds.push(c.id);return c}
+function near(c,P,n,score){const Q=shuffle(P.filter(x=>x!==c&&x.id!==c.id));if(score){const sc=new Map(Q.map(x=>[x,score(x)]));Q.sort((a,b)=>sc.get(b)-sc.get(a))}return shuffle(Q.slice(0,n*2)).slice(0,n)}
+function mkQ(base,cor,ds,fn,sorted){const all=sorted?[cor,...ds].sort((a,b)=>a-b):shuffle([cor,...ds]);return{...base,opts:all.map(fn),a:all.indexOf(cor)}}
+const cbk=h=>{const n=parseInt(String(h).slice(1),16),r=n>>16,gg=n>>8&255,b=n&255,mx=Math.max(r,gg,b),mn=Math.min(r,gg,b);if(mx<60)return'k';if(mn>200)return'w';if(mx-mn<40)return'gr';if(r>=gg&&r>=b)return gg>150?'y':gg>90?'o':'r';if(gg>=r&&gg>=b)return'g';return'b'};
+const fcol=c=>new Set((c.col||[]).map(cbk));
+const flagSim=c=>{const A=fcol(c);return x=>{const B=fcol(x);let n=0;for(const k of B)if(A.has(k))n++;return n*2+(x.reg===c.reg?1:0)-Math.abs(B.size-A.size)*.5}};
+const sameReg=c=>x=>x.reg===c.reg?1:0;
+const sig2=v=>{if(v<=0)return v;const e=Math.pow(10,Math.floor(Math.log10(v))-1);return Math.round(v/e)*e};
+const dfmt=(x,k)=>x.toLocaleString('de-DE',{maximumFractionDigits:k});
+const fmtPop=v=>v>=1e9?dfmt(v/1e9,2)+' Mrd.':v>=1e6?dfmt(v/1e6,v<1e7?1:0)+' Mio.':fmt(v);
+const fmtGdp=v=>v>=1e12?dfmt(v/1e12,1)+' Bio. $':dfmt(v/1e9,0)+' Mrd. $';
+const MET={pop:{f:c=>c.pop,most:'Welches Land hat die meisten Einwohner?',least:'Welches Land hat die wenigsten Einwohner?',fm:v=>fmtPop(v)+' Einw.'},
+  area:{f:c=>c.area,most:'Welches Land ist am größten (Fläche)?',least:'Welches Land ist am kleinsten (Fläche)?',fm:v=>fmt(v)+' km²'},
+  gdp:{f:c=>c.gdp,most:'Welches Land hat die größte Wirtschaft (BIP)?',least:'Welches Land hat die kleinste Wirtschaft (BIP)?',fm:fmtGdp}};
+const ARTF=new Set(['TUR','CHE','SVK','MNG','UKR','DOM','COD','COG','CIV','VAT']),ARTM=new Set(['IRQ','IRN','YEM','LBN','SDN','SSD','TCD','SEN','NER','UNK']),ARTP=new Set(['USA','NLD','PHL','BHS','MDV','SYC','COM','SLB','MHL','ARE']);
+const art=(c,k)=>{if(k==='v'){const t=art(c,'d');return t.startsWith('dem ')?'vom '+t.slice(4):'von '+t}const n=c.de;if(ARTP.has(c.id))return{n:'die ',d:'den ',a:'die ',z:'zu den '}[k]+((k==='d'||k==='z')&&n.endsWith('e')?n+'n':n);if(ARTF.has(c.id))return{n:'die ',d:'der ',a:'die ',z:'zur '}[k]+n;if(ARTM.has(c.id))return{n:'der ',d:'dem ',a:'den ',z:'zum '}[k]+n;return(k==='z'?'zu ':'')+n};
+const vb=(c,sg,plu)=>ARTP.has(c.id)?plu:sg;const up1=t=>t[0].toUpperCase()+t.slice(1);
+const LANGX=new Set(['BLZ','ISR','AND']);
+const MCC={
+  flag:{n:'Flaggen',i:'🏳️',c:'#ef4452',d:'Welches Land hat diese Flagge?',mk(lv,s){const c=pickSub(lv,s);return mkQ({q:'Welches Land hat diese Flagge?',m:{f:c.id},x:`Das ist die Flagge ${art(c,'v')}.`},c,near(c,lvPool(lv),3,lv?flagSim(c):null),x=>({t:x.de,f:x.id}))}},
+  umriss:{n:'Umrisse',i:'🗺️',c:'#14b8c4',d:'Welches Land hat diesen Umriss?',mk(lv,s){const c=pickSub(lv,s,x=>x.o);return mkQ({q:'Welches Land hat diesen Umriss?',m:{o:c.id},x:`${up1(art(c,'n'))} (${REGN[c.reg]||c.reg})`},c,near(c,lvPool(lv),3,lv?sameReg(c):null),x=>({t:x.de,f:x.id}))}},
+  hst:{n:'Hauptstädte',i:'🏛️',c:'#9b6bff',d:'Hauptstädte und ihre Länder',mk(lv,s){const ok=x=>x.cap.length&&!norm(x.cap[0]).includes(norm(x.de).slice(0,5))&&!norm(x.de).includes(norm(x.cap[0]).slice(0,5));
+    const c=pickSub(lv,s,ok),ds=near(c,lvPool(lv,x=>ok(x)&&!c.cap.includes(x.cap[0])),3,lv?sameReg(c):null);
+    if(Math.random()<.6)return mkQ({q:`Wie heißt die Hauptstadt ${art(c,'v')}?`,m:{f:c.id},x:c.cap.length>1?`${up1(art(c,'n'))} ${vb(c,'hat','haben')} mehrere Hauptstädte: ${c.cap.join(', ')}.`:`${c.cap[0]} ist die Hauptstadt ${art(c,'v')}.`},c,ds,x=>({t:x.cap[0],f:x.id}));
+    return mkQ({q:`${c.cap[0]} ist die Hauptstadt von …?`,m:null,x:`${c.cap[0]} liegt in ${art(c,'d')}.`},c,ds,x=>({t:x.de,f:x.id}))}},
+  flagfind:{n:'Flagge finden',i:'🎌',c:'#f97316',d:'Welche Flagge gehört zum Land?',mk(lv,s){const c=pickSub(lv,s);return mkQ({q:`Welche Flagge gehört ${art(c,'z')}?`,m:null,fo:1,x:''},c,near(c,lvPool(lv),3,lv?flagSim(c):null),x=>({t:x.de,f:x.id}))}},
+  groesse:{n:'Größenvergleich',i:'📏',c:'#2fb36a',d:'Einwohner, Fläche und Wirtschaft vergleichen',mk(lv,s){const k=pick(Object.keys(MET)),M=MET[k],most=Math.random()<.65,R=[1.8,1.3,1.1][lv],P=lvPool(lv,c=>M.f(c));
+    for(let t=0;;t++){const four=shuffle(P).slice(0,4),srt=[...four].sort((a,b)=>M.f(b)-M.f(a)),r=most?M.f(srt[0])/M.f(srt[1]):M.f(srt[2])/M.f(srt[3]);
+      if((r>=R&&r<R*8)||t>300){const cor=most?srt[0]:srt[3];return mkQ({q:most?M.most:M.least,m:null,x:srt.map(c=>`${c.de}: ${M.fm(M.f(c))}`).join(' · ')},cor,four.filter(x=>x!==cor),x=>({t:x.de,f:x.id,fl:1}))}}}},
+  nachbar:{n:'Nachbarländer',i:'🤝',c:'#e0569b',d:'Wer grenzt an wen?',mk(lv,s){const c=pickSub(lv,s,x=>x.b.filter(b=>C[b]).length>=2),nb=c.b.filter(b=>C[b]).map(b=>C[b]),nbs=new Set(c.b);
+    const second=x=>x.b.filter(b=>nbs.has(b)).length*2+(x.reg===c.reg?1:0),non=D.countries.filter(x=>x.id!==c.id&&!nbs.has(x.id)),xs=`Nachbarn ${art(c,'v')}: ${nb.map(x=>x.de).join(', ')}.`;
+    if(nb.length>=3&&Math.random()<.4)return mkQ({q:`Welches Land grenzt NICHT an ${art(c,'a')}?`,m:{f:c.id},x:xs},near(c,non,1,second)[0],shuffle(nb).slice(0,3),x=>({t:x.de,f:x.id,fl:1}));
+    return mkQ({q:`Welches Land grenzt an ${art(c,'a')}?`,m:{f:c.id},x:xs},pick(nb),near(c,lv?non:non.filter(x=>x.fame<120),3,lv?second:(x=>x.reg===c.reg?0:1)),x=>({t:x.de,f:x.id,fl:1}))}},
+  kont:{n:'Kontinente',i:'🌍',c:'#3e7bfa',d:'Wo auf der Welt liegt das Land?',mk(lv,s){const c=pickSub(lv,s,x=>!NOKONT.has(x.id)),regs=shuffle([...new Set(D.countries.map(x=>x.reg))].filter(r=>r!==c.reg)).slice(0,3);
+    return mkQ({q:`Auf welchem Kontinent ${vb(c,'liegt','liegen')} ${art(c,'n')}?`,m:lv<2?{f:c.id}:null,x:`${up1(art(c,'n'))} ${vb(c,'liegt','liegen')} in ${REGN[c.reg]||c.reg}.`},c.reg,regs,r=>({t:REGN[r]||r}))}},
+  zahl:{n:'Zahlen schätzen',i:'🔢',c:'#f5b82e',d:'Wie viele Einwohner? Wie groß?',mk(lv,s){const pop=Math.random()<.6,c=pickSub(lv,s,x=>pop?x.pop:x.area>1000),v=pop?c.pop:c.area,fm=pop?fmtPop:(x=>fmt(x)+' km²'),F=[[.15,.35,3,7],[.3,.55,1.9,3.2],[.5,.7,1.45,1.9]][lv];
+    const vals=[sig2(v)];for(const f of shuffle(F)){const w=sig2(v*f);if(!vals.some(z=>fm(z)===fm(w)))vals.push(w);if(vals.length===4)break}let k=2.5;while(vals.length<4){const w=sig2(v*k);if(!vals.some(z=>fm(z)===fm(w)))vals.push(w);k+=1.3}
+    return mkQ({q:pop?`Wie viele Einwohner ${vb(c,'hat','haben')} ${art(c,'n')} ungefähr?`:`Wie groß ${vb(c,'ist','sind')} ${art(c,'n')} ungefähr?`,m:{f:c.id},x:`Genau: ${pop?fmt(c.pop)+' Einwohner':fmt(c.area)+' km²'}`},vals[0],vals.slice(1),z=>({t:fm(z)}),1)}},
+  binnen:{n:'Meer oder kein Meer',i:'🌊',c:'#0ea5e9',d:'Binnenstaat oder Küste?',mk(lv,s){const ex=new Set(['KAZ','TKM','AZE']),isL=x=>x.ll&&!ex.has(x.id),O=D.countries.filter(x=>!x.ll),lo=Math.min(lv,1);
+    if(Math.random()<.65){const c=pickSub(lv,s,isL);return mkQ({q:'Welches dieser Länder hat keinen Zugang zum Meer?',m:null,x:`${up1(art(c,'n'))} ist ein Binnenstaat – ohne eigene Meeresküste.`},c,near(c,O.filter(LV[lo]),3,sameReg(c)),x=>({t:x.de,f:x.id,fl:1}))}
+    const L=D.countries.filter(isL),lp=L.filter(LV[lv]).length>=4?L.filter(LV[lv]):L,three=shuffle(lp).slice(0,3),reg=three[0].reg,cor=pick(O.filter(x=>x.reg===reg&&LV[lo](x)))||pick(O);
+    return mkQ({q:'Welches dieser Länder liegt am Meer?',m:null,x:`${three.map(x=>x.de).join(', ')} sind Binnenstaaten.`},cor,three,x=>({t:x.de,f:x.id,fl:1}))}},
+  sprache:{n:'Sprachen & Euro',i:'🗣️',c:'#a855f7',d:'Amtssprachen und Währung',mk(lv,s){const Ls=D.lms.filter(l=>/Amtssprache|Euro/.test(l.title)),L=pick(Ls),set=new Set(L.ids),eu=/Euro/.test(L.title),lang=L.title.replace(' als Amtssprache','');
+    const c=pickSub(lv,s,x=>set.has(x.id)&&!LANGX.has(x.id)),ds=near(c,lvPool(Math.min(lv,1),x=>!set.has(x.id)&&!LANGX.has(x.id)),3,lv?sameReg(c):null);
+    return mkQ({q:eu?'Welches Land bezahlt mit dem Euro?':`In welchem Land ist ${lang} eine Amtssprache?`,m:null,x:eu?`${up1(art(c,'n'))} ${vb(c,'hat','haben')} den Euro.`:`In ${art(c,'d')} ist ${lang} Amtssprache.`},c,ds,x=>({t:x.de,f:x.id,fl:1}))}}};
+function genQ(k,lv,s){for(let t=0;t<6;t++){try{const q=MCC[k].mk(lv,s);if(q&&q.opts.length===4&&q.a>=0&&new Set(q.opts.map(o=>o.t)).size===4)return q}catch(e){}}return MCC.flag.mk(lv,s)}
+const av=(p,cls='')=>`<i class="${cls}" style="--tc:${tcol(p.t)}">${esc((p.n||'?').slice(0,1).toUpperCase())}</i>`;
+const isLocal=p=>!p.uid||(NET.role==='host'&&!NET.conns.has(p.uid))||NET.role==null;
+const DUELL_MC={
+  title(){const s=g();if(s.phase==='pick')return`Runde ${s.round+1} von ${s.rounds} · ${G.players[s.turn].n} wählt`;return`${MCC[s.cat].n} · Frage ${s.qi+1} von ${s.qn}`},
+  count(){const s=g();return`Runde ${Math.min(s.round+1,s.rounds)}/${s.rounds}`},
+  src(){return'Fragen automatisch aus Länderdaten erzeugt (Weltbank, mledoze/countries) · 100 Punkte pro richtige Antwort'+(g().bonus&&g().time?' + bis zu 50 Tempo-Bonus':'')},
+  turnLabel(){return G.players[g().turn]?.n||''},
+  cheat(){const s=g();if(s.phase!=='q')return'';const q=s.qs[s.qi];return'ABCD'[q.a]+': '+q.opts[q.a].t},
+  offer(s){const pool=s.cats.filter(k=>!(s.last||[]).includes(k));s.offer=shuffle(pool.length>=3?pool:s.cats.slice()).slice(0,3)},
+  choose(k){const s=g();if(s.phase!=='pick'||!MCC[k])return;snap();s.cat=k;s.last=s.offer.slice();s.lv=s.diff==='auto'?Math.min(2,Math.floor(s.round*3/s.rounds)):+s.diff;s.qs=[];for(let i=0;i<s.qn;i++)s.qs.push(genQ(k,s.lv,s));s.qi=0;this.startQ()},
+  startQ(){const s=g();s.phase='q';s.ans={};s.entry=null;s.gain=null;s.t0=Date.now();beep('buzz');render();timerStart(s.time||0)},
+  answer(pi,c,self){const s=g();if(s.phase!=='q'||!G.players[pi]||!(c>=0&&c<4))return;if(self&&s.ans[pi]!=null)return;s.ans[pi]={c,ms:Date.now()-s.t0,self:self?1:0};s.entry=null;render();this.checkAll()},
+  checkAll(){const s=g();if(s.phase==='q'&&G.players.every((p,i)=>s.ans[i]!=null)){const q=s.qi,r=s.round;setTimeout(()=>{const t=g();if(t===s&&t.phase==='q'&&t.qi===q&&t.round===r)this.reveal()},700)}},
+  reveal(){const s=g();if(s.phase!=='q')return;snap();timerStart(0);const q=s.qs[s.qi];s.phase='res';s.gain={};let any=0;
+    G.players.forEach((p,i)=>{const a=s.ans[i],ok=!!a&&a.c===q.a;let pts=0;if(ok){pts=100;if(s.bonus&&a.self&&s.time)pts+=Math.max(0,Math.round(50*(1-a.ms/(s.time*1000))))}
+      s.gain[i]=pts;(s.hist[i]=s.hist[i]||[]).push(ok?1:0);if(pts){award(i,pts);s.ppts[i]=(s.ppts[i]||0)+pts;any=1}});beep(any?'ok':'bad');render()},
+  next(){const s=g();if(s.phase!=='res')return;snap();if(s.qi+1<s.qn){s.qi++;this.startQ();return}s.round++;if(s.round>=s.rounds){s.phase='end';render();showEnd();return}nextTurn();s.phase='pick';this.offer(s);render()},
+  timeout(){this.reveal()},
+  resume(){const s=g();if(s.phase==='q'&&s.time&&!T.run)timerStart(s.time)},
+  player(i){const s=g();if(s.phase==='pick'){s.turn=i;render()}else if(s.phase==='q')toast('Antworten unten bei den Spielern eintragen',0,1)},
+  acts(){const s=g();if(s.phase==='pick')return`<button class="go" data-act="rnd">🎲 Zufällige Kategorie</button><button data-act="skip">Andere Person wählt</button>`;
+    if(s.phase==='q')return`<button class="go" data-act="reveal">Auflösen</button>`;
+    if(s.phase==='res')return`<button class="go big2" data-act="next">${s.qi+1<s.qn?'Nächste Frage →':s.round+1>=s.rounds?'Endstand 🏆':'Nächste Runde →'}</button>`;return`<button class="go" data-act="end">Endstand</button>`},
+  act(a){const s=g();if(a==='rnd'&&s.phase==='pick')this.choose(pick(s.offer));else if(a==='skip'&&s.phase==='pick'){nextTurn();render()}else if(a==='reveal')this.reveal();else if(a==='next')this.next();else if(a==='end')showEnd()},
+  click(e){const s=g(),c=e.target.closest('[data-cat]'),o=e.target.closest('[data-mc]'),en=e.target.closest('[data-en]'),ch=e.target.closest('[data-chg]');
+    if(c){this.choose(c.dataset.cat);return}
+    if(en){const[pi,ci]=en.dataset.en.split('-').map(Number);this.answer(pi,ci,0);return}
+    if(ch&&s.phase==='q'){s.entry=+ch.dataset.chg;render();return}
+    if(o&&s.phase==='q'){const loc=G.players.map((p,i)=>i).filter(i=>isLocal(G.players[i]));if(loc.length===1)this.answer(loc[0],+o.dataset.mc,1);else toast('Antworten unten bei den Spielern eintragen',1,1)}},
+  hist(){const s=g();return`<div class="qd-hist">${G.players.map((p,i)=>`<div class="hr">${av(p)}<span class="hn">${esc(p.n)}</span><span class="hd">${Array.from({length:s.rounds},(_,r)=>`<span class="hg ${r===s.round&&s.phase!=='end'?'cur':''}">${Array.from({length:s.qn},(_,q)=>{const v=(s.hist[i]||[])[r*s.qn+q];return`<b class="${v===1?'ok':v===0?'no':''}"></b>`}).join('')}</span>`).join('')}</span><span class="hp">${s.ppts[i]||0}</span></div>`).join('')}</div>`},
+  stage(){const s=g(),me=NET.role==='client'?G.players.findIndex(p=>p.uid===MY.uid):-1,P=G.players;
+    if(s.phase==='end')return`<div class="qd"><div class="qd-pick"><div class="qd-rd"><span>Spiel</span>🏆<small>vorbei</small></div></div>${this.hist()}</div>`;
+    if(s.phase==='pick'){const ch=P[s.turn],can=NET.role!=='client'||me===s.turn;
+      return`<div class="qd"><div class="qd-pick"><div class="qd-rd"><span>Runde</span>${Math.min(s.round+1,s.rounds)}<small>von ${s.rounds}</small></div>
+        <h2>${av(ch)}<span><b style="color:${tcol(ch.t)}">${esc(ch.n)}</b> wählt die Kategorie${me===s.turn?' – das bist du!':''}</span></h2>
+        <div class="qd-cards">${(s.offer||[]).map((k,i)=>`<button class="qc" data-cat="${k}" style="--cc:${MCC[k].c};--i:${i}" ${can?'':'disabled'}><span class="ic">${MCC[k].i}</span><b>${MCC[k].n}</b><small>${MCC[k].d}</small></button>`).join('')}</div></div>${this.hist()}</div>`}
+    const q=s.qs[s.qi],K=MCC[s.cat],res=s.phase==='res',mine=me>=0&&s.ans[me]?s.ans[me].c:null;
+    let h=`<div class="qd ${res?'res':''}"><div class="qd-top"><span class="qd-cat" style="--cc:${K.c}"><i>${K.i}</i>${esc(K.n)}</span><div class="qd-steps">${s.qs.map((_,i)=>`<b class="${i<s.qi||(res&&i===s.qi)?'done':i===s.qi?'on':''}"></b>`).join('')}</div><span class="qd-lv lv${s.lv}">${LVN[s.lv]}</span></div>
+      <div class="qd-q"><span class="qd-no">Frage ${s.qi+1}</span><h2>${esc(q.q)}</h2>${q.m?`<div class="qd-media">${media(q.m)}</div>`:''}</div>
+      <div class="qd-opts ${q.fo?'fo':''}">${q.opts.map((o,i)=>{const cls=res?(i===q.a?'ok':'no'):mine!=null?(mine===i?'mine':'off'):'';const who=res?P.map((p,pi)=>s.ans[pi]&&s.ans[pi].c===i?av(p):'').join(''):'';
+        const showF=o.f&&(o.fl||res||q.fo);return`<button class="qo ${cls} ${mine===i?'me':''}" data-mc="${i}" style="--oc:${OPC[i]};--i:${i}" ${res||(me>=0&&mine!=null)||(NET.role==='client'&&me<0)?'disabled':''}><span class="L">${'ABCD'[i]}</span><span class="ot">${showF?flag(o.f,q.fo?'big':'mini'):''}${!q.fo||res?`<span>${esc(o.t)}</span>`:''}</span>${who?`<span class="who2">${who}</span>`:''}${res&&i===q.a?'<span class="ck">✓</span>':''}</button>`}).join('')}</div>`;
+    if(res){h+=`${q.x?`<div class="qd-x">💡 ${esc(q.x)}</div>`:''}<div class="qd-gain">${P.map((p,i)=>`<span class="gn ${s.gain[i]>0?'ok':'no'}" style="--tc:${tcol(p.t)}">${av(p)}${esc(p.n)}<b>${s.gain[i]>0?'+'+s.gain[i]:s.ans[i]?'✗':'–'}</b></span>`).join('')}</div>`+this.hist()}
+    else{h+=`<div class="qd-st">${P.map((p,i)=>`<span class="st ${s.ans[i]?'ok':''} ${i===me?'you':''}" style="--tc:${tcol(p.t)}">${av(p)}${esc(p.n)}<b>${s.ans[i]?'✓':'…'}</b></span>`).join('')}</div>`;
+      const loc=NET.role==='client'?[]:P.map((p,i)=>i).filter(i=>isLocal(P[i]));
+      if(loc.length>1||(loc.length===1&&NET.role==='host'&&P.some(p=>p.uid)))h+=`<div class="qd-en"><div class="qd-enh">Antworten eintragen <small>Die Spieler sagen dir ihren Buchstaben – die Wahl bleibt bis zur Auflösung verdeckt.</small></div>${loc.map(i=>{const p=P[i],a=s.ans[i];return`<div class="enr">${av(p)}<span class="enn">${esc(p.n)}</span>${a&&s.entry!==i?`<span class="enok">✓ eingetragen</span><button class="ghost sm" data-chg="${i}">ändern</button>`:[0,1,2,3].map(c=>`<button class="enb" data-en="${i}-${c}" style="--oc:${OPC[c]}">${'ABCD'[c]}</button>`).join('')}</div>`}).join('')}</div>`}
+    return h+'</div>'}};
+
+const DUELL_SETUP=()=>{const s0={mode:'mc',rounds:6,time:20,diff:'auto',bonus:true,mcats:Object.keys(MCC),cats:Object.keys(CATS),minus:false,...store.get('setup-duell',{})};
+  if(!Array.isArray(s0.mcats))s0.mcats=Object.keys(MCC);
+  const keep=()=>{const v=id=>$(id)?$(id).value:null;if($('dR')){s0.rounds=+v('dR');s0.time=+v('dT');s0.diff=v('dD');s0.bonus=$('dB').checked;s0.mcats=[...$('mod').querySelectorAll('[data-mcc]:checked')].map(e=>e.dataset.mcc)}
+    if($('sMinus')){s0.minus=$('sMinus').checked;s0.cats=[...$('mod').querySelectorAll('[data-c]:checked')].map(e=>e.dataset.c)}};
+  const draw=()=>{const mc=s0.mode==='mc';const opt=(a,cur)=>a.map(([k,n])=>`<option value="${k}" ${String(k)===String(cur)?'selected':''}>${n}</option>`).join('');
+    modal(`<div class="panel"><div><h2>Quiz Duell einrichten</h2><p class="note">${mc?'Wie bei Quizduell: Wer dran ist, wählt aus drei Kategorien. Dann kommen drei Fragen mit je vier Antworten – und alle antworten gleichzeitig. Online tippt jeder auf seinem eigenen Gerät, am gemeinsamen Bildschirm trägst du die Buchstaben ein.':'Fragetafel mit Kategorien und Werten von 100 bis 500. Wer dran ist, wählt eine Frage, du wertest die Antwort. Nach einer falschen Antwort dürfen die anderen klauen.'}</p></div>
+      <section><h3>Spielmodus</h3><div class="modes"><label class="mc ${mc?'on':''}"><input type="radio" name="dm" value="mc" ${mc?'checked':''}><span class="mi">⚔️</span><b>Quizduell</b><small>Kategorie wählen, 4 Antworten, alle gleichzeitig, Tempo-Bonus</small></label><label class="mc ${mc?'':'on'}"><input type="radio" name="dm" value="tafel" ${mc?'':'checked'}><span class="mi">🧩</span><b>Fragetafel</b><small>Klassisch: 100 bis 500 Punkte, freie Antwort, Klauen erlaubt</small></label></div></section>
+      ${mc?`<section class="grid2"><label class="f">Runden<select id="dR">${opt([[3,'3 Runden (9 Fragen)'],[4,'4 Runden (12 Fragen)'],[6,'6 Runden (18 Fragen)'],[8,'8 Runden (24 Fragen)'],[10,'10 Runden (30 Fragen)']],s0.rounds)}</select></label>
+        <label class="f">Zeit pro Frage<select id="dT">${opt([[10,'10 Sekunden'],[15,'15 Sekunden'],[20,'20 Sekunden'],[30,'30 Sekunden'],[0,'Ohne Zeitlimit']],s0.time)}</select></label>
+        <label class="f">Schwierigkeit<select id="dD">${opt([['auto','Steigend (leicht → schwer)'],['0','Leicht'],['1','Mittel'],['2','Schwer']],s0.diff)}</select></label></section>
+        <label class="sw"><span>Tempo-Bonus<small>Schnell richtig = bis zu 50 Extrapunkte. Zählt, wenn jemand selbst tippt (online oder als einziger Spieler am Bildschirm).</small></span><input type="checkbox" id="dB" ${s0.bonus?'checked':''}></label>
+        <section><h3>Kategorien</h3><div class="lists">${Object.entries(MCC).map(([k,c])=>`<label class="li"><input type="checkbox" data-mcc="${k}" ${s0.mcats.includes(k)?'checked':''}><span>${c.i} ${c.n}<small>${c.d}</small></span></label>`).join('')}</div></section>`
+      :`<section><h3>Kategorien</h3><div class="lists">${Object.entries(CATS).map(([k,c])=>`<label class="li"><input type="checkbox" data-c="${k}" ${s0.cats.includes(k)?'checked':''}><span>${c.n}</span></label>`).join('')}</div></section>
+        <label class="sw"><span>Falsche Antworten kosten Punkte<small>Wer falsch antwortet, verliert den Wert der Frage</small></span><input type="checkbox" id="sMinus" ${s0.minus?'checked':''}></label>`}
+      <div class="row"><button class="ghost" id="mClose">Abbrechen</button><button class="go" id="mStart">Spiel starten</button></div></div>`);
+    $('mod').querySelectorAll('[name=dm]').forEach(e=>e.onchange=()=>{keep();s0.mode=e.value;draw()});
+    $('mClose').onclick=closeModal;
+    $('mStart').onclick=()=>{keep();
+      if(s0.mode==='mc'){if(s0.mcats.length<3){toast('Mindestens 3 Kategorien wählen',1);return}store.set('setup-duell',s0);closeModal();
+        const st=newState('duell',{mode:'mc',rounds:s0.rounds,qn:3,time:s0.time,diff:s0.diff,bonus:s0.bonus,cats:s0.mcats,round:0,phase:'pick',offer:[],last:[],hist:{},ppts:{},usedIds:[],ans:{},qs:[],qi:0});DUELL_MC.offer(st);startGame(st)}
+      else{if(s0.cats.length<2){toast('Mindestens 2 Kategorien wählen',1);return}store.set('setup-duell',s0);closeModal();startGame(newState('duell',{mode:'tafel',board:genDuell(s0.cats),used:{},open:null,minus:s0.minus}))}}};draw()};
+const GAMES_DUELL={name:'Quiz Duell',wm:'Quiz<small>Duell</small>',input:false,buzzKeys:true,setup:DUELL_SETUP};
+for(const m of ['title','count','src','stage','acts','turnLabel','cheat','player','act','click','timeout','resume','done'])GAMES_DUELL[m]=function(...a){const o=g()&&g().mode==='mc'?DUELL_MC:DUELL_TAFEL;return o[m]?o[m].apply(o,a):undefined};
 
 /* ---------- Higher or Lower ---------- */
 const HCAT={pop:{n:'Einwohner',f:c=>c.pop,u:''},area:{n:'Fläche',f:c=>c.area,u:' km²'},gdp:{n:'Wirtschaftsleistung (BIP)',f:c=>c.gdp,u:' Mrd. $',d:1e9},dens:{n:'Einwohner pro km²',f:c=>c.pop&&c.area?c.pop/c.area:null,u:''}};
@@ -471,7 +705,7 @@ const GAMES_HOL={name:'Higher or Lower',wm:'Higher<small>or Lower</small>',input
   anim(){const el=$('hv');if(!el)return;const to=+el.dataset.to,k=g().cur,t0=performance.now();const step=t=>{const f=Math.min(1,(t-t0)/700);el.textContent=hfmt(k,to*(1-Math.pow(1-f,3)));if(f<1)requestAnimationFrame(step)};requestAnimationFrame(step)}};
 
 const GAMES={top:listGame('top'),lms:listGame('lms'),flag:GAMES_FLAG,duell:GAMES_DUELL,hol:GAMES_HOL};
-const ORDER=[['top','#ffc83d','Eine geheime Top-Liste mit 100 Plätzen. Reihum Antworten nennen, Treffer leuchten in der Teamfarbe auf.'],['lms','#ff3b4e','Alle Länder einer Kategorie nennen – mit Leben und Zug-Timer. Wer am längsten durchhält, gewinnt.'],['flag','#a26bff','Vier Hinweise bis zur Flagge: Farben, Kontinent, Umriss. Je früher gebuzzert, desto mehr Punkte.'],['duell','#3e7bfa','Fragetafel mit Flaggen, Umrissen, Hauptstädten und mehr – von 100 bis 500 Punkten, Klauen erlaubt.'],['hol','#19c3b1','Mehr oder weniger Einwohner, Fläche oder BIP? Reihum tippen, falsch kostet ein Leben.']];
+const ORDER=[['top','#ffc83d','Eine geheime Top-Liste mit 100 Plätzen. Reihum Antworten nennen, Treffer leuchten in der Teamfarbe auf.'],['lms','#ff3b4e','Alle Länder einer Kategorie nennen – mit Leben und Zug-Timer. Wer am längsten durchhält, gewinnt.'],['flag','#a26bff','Vier Hinweise bis zur Flagge: Farben, Kontinent, Umriss. Je früher gebuzzert, desto mehr Punkte.'],['duell','#3e7bfa','Wie Quizduell: Kategorie wählen, vier Antworten, alle antworten gleichzeitig – online jeder am eigenen Handy. Oder klassisch als Fragetafel.'],['hol','#19c3b1','Mehr oder weniger Einwohner, Fläche oder BIP? Reihum tippen, falsch kostet ein Leben.']];
 
 /* ---------- Ablauf ---------- */
 function startGame(s){G.game=s;hist=[];sugs=[];pend='';render();GM().resume?.();if(GM().input)$('q').focus()}
@@ -484,11 +718,12 @@ function render(){
   const s=g(),M=GM();document.body.dataset.g=s.type;$('hub').classList.add('hide');$('game').classList.remove('hide');
   $('gwm').innerHTML=M.wm;$('title').textContent=M.title();$('cnt').textContent=M.count();$('stage').innerHTML=M.stage();$('acts').innerHTML=M.acts();
   $('turn').textContent=M.turnLabel();$('turnBox').firstChild.textContent=s.type==='flag'?'Buzzer':'Am Zug';
-  $('box').classList.toggle('hide',!M.input);$('q').disabled=!M.input||!!s.revealed||s.solved!=null;
+  $('box').classList.toggle('hide',!M.input);if(!M.input){if(TMEL.parentNode!==$('bar'))$('bar').insertBefore(TMEL,$('acts'))}else if(TMEL.parentNode!==$('box'))$('box').prepend(TMEL);$('q').disabled=!M.input||!!s.revealed||s.solved!=null||!!(M.lock&&M.lock());
   const ch=G.set.cheat&&M.cheat();$('src').textContent=(M.src?M.src():'')+(ch?' · Host-Spickzettel: '+ch:'');
   renderPlayers();save()}
 $('acts').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&G.game){GM().act(b.dataset.act);if(GM().input&&!$('q').disabled)$('q').focus()}});
-$('stage').addEventListener('click',e=>{if(!G.game)return;if(NET.role==='client'){const t=e.target.closest('[data-q]'),s=g();if(t&&s.type==='duell'&&!s.open&&G.players[s.turn]?.uid===MY.uid)send({t:'pick',k:t.dataset.q});return}if(GM().click)GM().click(e)});
+$('stage').addEventListener('click',e=>{if(!G.game)return;if(NET.role==='client'&&g().type==='duell'&&g().mode==='mc'){const c=e.target.closest('[data-cat]:not([disabled])'),o=e.target.closest('[data-mc]:not([disabled])');if(c)send({t:'cat',k:c.dataset.cat});else if(o){o.classList.add('sent');send({t:'mc',c:+o.dataset.mc})}return}
+  if(NET.role==='client'){const t=e.target.closest('[data-q]'),s=g();if(t&&s.type==='duell'&&!s.open&&G.players[s.turn]?.uid===MY.uid)send({t:'pick',k:t.dataset.q});return}if(GM().click)GM().click(e)});
 $('bHome').onclick=()=>{timerStart(0);closeModal();const s=G.game;G.game=null;render();G.game=s;save();renderHub()};
 $('bUndo').onclick=()=>{if(!hist.length){toast('Nichts zum Rückgängigmachen',0,1);return}G=JSON.parse(hist.pop());closeModal();render();GM().resume?.();toast('Rückgängig gemacht')};
 $('popOv').onclick=closePop;
@@ -532,6 +767,8 @@ function hostMsg(conn,d){if(!d||typeof d!=='object')return;
     else if(s.type==='duell'){if(s.open&&s.open.who===pi&&!s.open.show){s.open.said=text;render()}}}
   else if(d.t==='buzz'){if(s.type==='flag'&&s.buzz===null&&s.solved===null)M.player(pi);else if(s.type==='duell'&&s.open&&s.open.who==null&&!s.open.wrong.includes(pi)){s.open.who=pi;s.open.said='';beep('buzz');render()}}
   else if(d.t==='pick'){if(s.type==='duell'&&!s.open&&s.turn===pi&&/^\d-\d$/.test(d.k)&&s.used[d.k]===undefined&&s.board[+d.k[0]]){s.open={k:d.k,who:pi,show:false,wrong:[]};render()}}
+  else if(d.t==='cat'){if(s.type==='duell'&&s.mode==='mc'&&s.phase==='pick'&&s.turn===pi&&(s.offer||[]).includes(d.k))DUELL_MC.choose(d.k)}
+  else if(d.t==='mc'){if(s.type==='duell'&&s.mode==='mc'&&s.phase==='q'&&s.ans[pi]==null&&Number.isInteger(d.c))DUELL_MC.answer(pi,d.c,1)}
   else if(d.t==='hol'){if(s.type==='hol'&&s.turn===pi&&!s.shown&&(d.c==='hi'||d.c==='lo'))M.act(d.c)}}
 function netPanel(){
   if(!canNet())return`<div class="box2 net"><h3>Online spielen</h3><p class="note" style="margin:0">Der Online-Modus funktioniert in der Website-Version, wenn die Dateien im Internet liegen (z. B. bei Netlify). Hier in der Vorschau geht nur das gemeinsame Spielen per Bildschirm teilen.</p></div>`;
@@ -583,9 +820,12 @@ function clientCtl(me){const s=g(),P=G.players,nm=i=>esc(P[i]?.n||'?');
   const inp=ph=>`<form class="cin" id="cForm"><input id="cq" autocomplete="off" spellcheck="false" maxlength="60" placeholder="${ph}" enterkeyhint="send"><button class="go">Senden</button></form>`;
   if(me<0)return`<div class="cmsg">Du schaust zu${(G.queue||[]).some(p=>p.uid===MY.uid)?' – ab dem nächsten Spiel spielst du mit':''}.</div>`;
   if(s.l&&s.l[me]<=0)return'<div class="cmsg">Du bist raus – schau den anderen zu.</div>';
-  if(s.type==='top'||s.type==='lms'){if(s.revealed)return'<div class="cmsg">Runde vorbei – gleich geht es weiter.</div>';return s.turn===me?`<div class="cmsg you">Du bist dran!</div>${inp('Deine Antwort …')}`:`<div class="cmsg">${nm(s.turn)} ist dran …</div>`}
+  if(s.type==='top'||s.type==='lms'){if(s.revealed)return'<div class="cmsg">Runde vorbei – gleich geht es weiter.</div>';if(s.play==='sprint'&&!s.go)return s.turn===me?'<div class="cmsg you">Gleich startet dein Sprint – mach dich bereit!</div>':`<div class="cmsg">Gleich sprintet ${nm(s.turn)} …</div>`;return s.turn===me?`<div class="cmsg you">Du bist dran!</div>${inp('Deine Antwort …')}`:`<div class="cmsg">${nm(s.turn)} ist dran …</div>`}
   if(s.type==='flag'){if(s.solved!==null)return'<div class="cmsg">Aufgelöst – gleich kommt die nächste Frage.</div>';if(s.buzz===me)return`<div class="cmsg you">Du hast gebuzzert – welches Land?</div>${inp('Land eintippen …')}`;
     if((s.locked||[]).includes(me))return'<div class="cmsg">Du bist für diese Frage gesperrt.</div>';if(s.buzz!==null)return`<div class="cmsg">${nm(s.buzz)} antwortet …</div>`;return'<button class="cbuzz" data-c="buzz">BUZZ</button>'}
+  if(s.type==='duell'&&s.mode==='mc'){if(s.phase==='pick')return s.turn===me?'<div class="cmsg you">Du wählst die Kategorie – tippe auf eine Karte!</div>':`<div class="cmsg">${nm(s.turn)} wählt die Kategorie …</div>`;
+    if(s.phase==='q')return s.ans[me]?'<div class="cmsg">Antwort abgegeben ✓ – warte auf die anderen …</div>':'<div class="cmsg you">Tippe auf deine Antwort!</div>';
+    if(s.phase==='res'){const q=s.qs[s.qi],a=s.ans[me];return a&&a.c===q.a?`<div class="cmsg you">Richtig! +${s.gain[me]}</div>`:`<div class="cmsg">${a?'Leider falsch':'Keine Antwort'} – richtig war ${'ABCD'[q.a]}</div>`}return''}
   if(s.type==='duell'){const o=s.open;if(!o)return s.turn===me?'<div class="cmsg you">Du bist dran – tippe oben auf eine Frage!</div>':`<div class="cmsg">${nm(s.turn)} wählt eine Frage …</div>`;
     if(o.show)return'<div class="cmsg">Die Lösung ist aufgedeckt.</div>';if(o.who===me)return`<div class="cmsg you">Du antwortest!</div>${inp(o.said?'Antwort ändern …':'Deine Antwort …')}`;
     if(o.who==null&&!o.wrong.includes(me))return`<div class="cmsg">${o.wrong.length?'Klauen?':'Wer weiß es?'}</div><button class="cbuzz" data-c="buzz">BUZZ</button>`;return`<div class="cmsg">${o.who==null?'Die anderen dürfen klauen …':nm(o.who)+' antwortet …'}</div>`}
@@ -612,7 +852,7 @@ $('ctl').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b
 /* ---------- Startseite ---------- */
 function deco(k){const ids=shuffle(D.countries.filter(c=>c.fame<70).map(c=>c.id)).slice(0,28);
   if(k==='top')return ids.map((id,i)=>i%3?'<i></i>':flag(id)).join('');if(k==='lms')return ids.map((id,i)=>i%2?flag(id):'<i style="background:#fff"></i>').join('');
-  if(k==='flag')return ids.map(id=>flag(id)).join('');if(k==='duell')return ids.map(()=>'<i style="background:#3e7bfa55"></i>').join('');return ids.slice(0,16).map(id=>flag(id)).join('')}
+  if(k==='flag')return ids.map(id=>flag(id)).join('');if(k==='duell')return ids.map((id,i)=>i%3?`<i style="background:${['#3e7bfa','#f97316','#e0569b','#9b6bff'][i%4]}66"></i>`:flag(id)).join('');return ids.slice(0,16).map(id=>flag(id)).join('')}
 let hubDeco={};
 function renderHub(){const run=store.get('quizshow-v2',{}).game||null;
   if(!run&&G.queue&&G.queue.length){for(const q of G.queue)if(G.players.length<12&&!G.players.some(p=>p.uid===q.uid))G.players.push(q);G.queue=[];saveRun(null)}
@@ -641,6 +881,7 @@ function renderHub(){const run=store.get('quizshow-v2',{}).game||null;
   $('setSugg').onchange=e=>{G.set.sugg=e.target.checked;saveRun(run)};$('setCheat').onchange=e=>{G.set.cheat=e.target.checked;saveRun(run)};$('setSound').onchange=e=>{G.set.sound=e.target.checked;saveRun(run)}}
 function saveRun(run){G.game=run;save();G.game=null}
 
+window.QS={gen:(k,lv)=>genQ(k,lv,{usedIds:[]}),get G(){return G},set G(v){G=v},render:()=>render(),closePop:()=>closePop()};
 fetch('data.json').then(r=>r.json()).then(d=>{D=d;for(const c of d.countries)C[c.id]=c;CAND=d.countries.map(c=>({id:c.id,name:c.de,flag:c.id,keys:keysOf(c.id)}));
   $('modOv').addEventListener('transitionend',()=>{});
   const hc=(location.hash.match(/^#([A-Za-z0-9]{5})$/)||[])[1];
