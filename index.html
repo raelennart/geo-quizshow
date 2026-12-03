@@ -34,17 +34,7 @@ input,select,textarea{background:#0b0f2c;border:1px solid var(--line);border-rad
 .tr{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;align-items:center}.cnt{font-size:14px;color:var(--mute);padding:6px 12px;border-radius:999px;background:#ffffff0d;white-space:nowrap}
 /* Spielerleiste */
 .players{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-.pl{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"av pn" "av hp" "ps ps";gap:2px 10px;align-items:center;padding:12px 12px 10px;border-radius:16px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:2px solid color-mix(in srgb,var(--tc) 45%,transparent);text-align:left;overflow:hidden;box-shadow:inset 0 3px 0 var(--tc),0 8px 20px #0005}
-.pl:hover{background:#1d2357}
-.pl .av{grid-area:av;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:19px;color:#0b0d1c;background:var(--tc);box-shadow:0 0 0 3px #0005}
-.pl .pn{grid-area:pn;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pl .hp{grid-area:hp;color:#ff5d73;font-size:13px;letter-spacing:1px;white-space:nowrap;overflow:hidden}
-.pl .ps{grid-area:ps;display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--mute);margin-top:6px;padding-top:6px;border-top:1px solid #ffffff12}.pl .ps b{color:var(--ink);font:22px "Lilita One",Rubik}
-.pl kbd{position:absolute;top:6px;right:8px;font:500 11px Rubik;color:var(--mute)}
-.pl.on{border-color:var(--tc);background:linear-gradient(160deg,color-mix(in srgb,var(--tc) 30%,var(--panel2)),var(--panel));box-shadow:inset 0 3px 0 var(--tc),0 0 0 3px color-mix(in srgb,var(--tc) 35%,transparent),0 0 30px color-mix(in srgb,var(--tc) 45%,transparent)}.pl.on::after{content:"AM ZUG";position:absolute;top:8px;right:8px;font:10px "Lilita One",Rubik;letter-spacing:.06em;padding:3px 7px;border-radius:999px;background:var(--tc);color:#0b0d1c}.pl.on kbd{display:none}
-.pl.buzz{border-color:#fff;box-shadow:0 0 0 4px var(--tc),0 0 40px var(--tc);animation:buzz .35s}
 @keyframes buzz{30%{transform:scale(1.05)}}
-.pl.out{opacity:.38;filter:grayscale(.9)}.pl .x{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;color:#ff4d61;font-weight:800;background:#0008;border-radius:14px}
 /* Eingabeleiste */
 .bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
 .turn{font-size:13px;color:var(--mute);min-width:110px}.turn b{display:block;font-size:20px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
@@ -55,7 +45,7 @@ input,select,textarea{background:#0b0f2c;border:1px solid var(--line);border-rad
 .tm{position:relative;width:52px;height:52px;flex:none;cursor:pointer;background:none;padding:0;min-height:0}.tm:hover{background:none}.tm svg{position:absolute;inset:0;transform:rotate(-90deg)}.tm b{position:absolute;inset:0;display:grid;place-items:center;font-size:18px}
 .tm circle{fill:none;stroke-width:5}.tm .bg{stroke:#ffffff1a}.tm .fg{stroke:var(--acc);stroke-linecap:round;stroke-dasharray:138.2;transition:stroke-dashoffset .2s linear}.tm.low .fg{stroke:#ff4d61}.tm.pause b{color:var(--mute)}
 /* Top 100 */
-.board{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px;padding:12px;border-radius:20px;background:radial-gradient(70% 60% at 50% 45%,color-mix(in srgb,var(--acc) 9%,#141a42),#0f1435);border:1px solid color-mix(in srgb,var(--acc) 22%,var(--line));box-shadow:inset 0 1px 0 #ffffff10,0 20px 50px #0007;height:clamp(500px,66vh,800px)}
+.board{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px;padding:12px;border-radius:20px;background:radial-gradient(70% 60% at 50% 45%,color-mix(in srgb,var(--acc) 9%,#141a42),#0f1435);border:1px solid color-mix(in srgb,var(--acc) 22%,var(--line));box-shadow:inset 0 1px 0 #ffffff10,0 20px 50px #0007;height:clamp(420px,calc(100vh - 360px),800px)}
 .board::before{content:attr(data-wm);white-space:pre;position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:clamp(80px,14vw,210px)/.82 "Lilita One",Rubik;color:color-mix(in srgb,var(--acc) 9%,transparent);pointer-events:none}
 .c{position:relative;display:flex;align-items:center;gap:7px;padding:0 8px 0 5px;border-radius:9px;background:#151c44b3;border:1px solid #1f2858;font-size:13px;overflow:hidden;min-width:0}
 .c .n{flex:none;min-width:24px;height:18px;padding:0 4px;border-radius:6px;display:grid;place-items:center;background:#ffffff0a;color:#6670ad;font-size:10.5px;font-weight:700}.c img{width:22px;height:16px;border-radius:3px;flex:none;object-fit:cover;box-shadow:0 1px 3px #0008}
@@ -104,6 +94,53 @@ input,select,textarea{background:#0b0f2c;border:1px solid var(--line);border-rad
 .mc{position:relative;display:grid;gap:4px;align-content:start;padding:14px;border-radius:16px;background:#141a42;border:2px solid var(--line);cursor:pointer;transition:transform .15s,border-color .15s}
 .mc:hover{transform:translateY(-2px)}.mc input{position:absolute;opacity:0;pointer-events:none}.mc .mi{font-size:28px;line-height:1}.mc b{font:20px "Lilita One",Rubik}.mc small{color:var(--mute);font-size:13px;line-height:1.35}
 .mc.on{border-color:var(--acc);background:linear-gradient(170deg,color-mix(in srgb,var(--acc) 24%,#141a42),#141a42);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent)}
+
+/* Spielerkarten mit Bild/Kamera */
+.pl{position:relative;display:block;padding:0;height:clamp(96px,15vh,170px);border-radius:16px;overflow:hidden;text-align:left;color:#fff;cursor:pointer;
+  background:radial-gradient(120% 110% at 50% 0%,color-mix(in srgb,var(--tc) 58%,#1b2150),color-mix(in srgb,var(--tc) 16%,#0d1130));border:2px solid color-mix(in srgb,var(--tc) 60%,transparent);box-shadow:0 8px 20px #0006;transition:box-shadow .2s,transform .2s}
+.pl .pv{position:absolute;inset:0;display:grid;place-items:center}
+.pl .pim{display:contents}
+.pl .avi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pl .avl{font:clamp(34px,5.5vh,64px)/1 "Lilita One",Rubik;color:#fff;text-shadow:0 4px 0 #0005;margin-top:-8%}
+.pl .pv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.pl .pv.self video{transform:scaleX(-1)}
+.pl .pv.live .avi,.pl .pv.live .avl{visibility:hidden}
+.pl::before{content:"";position:absolute;left:0;right:0;bottom:0;height:58%;background:linear-gradient(transparent,#05071ad9);pointer-events:none;z-index:1}
+.pl .pin{position:absolute;inset:0;z-index:2;pointer-events:none}
+.pl .plv{position:absolute;top:8px;left:8px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 8px;border-radius:999px;background:#0b0f26d9;font:clamp(14px,1.4vw,17px)/1 "Lilita One",Rubik;box-shadow:0 2px 8px #0006}
+.pl .plv i{width:10px;height:10px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e}
+.pl .plv.z i{background:#ef4452;box-shadow:0 0 8px #ef4452}
+.pl .ppt{position:absolute;top:8px;right:8px;min-width:32px;height:32px;padding:0 8px;border-radius:999px;display:grid;place-items:center;background:linear-gradient(#4330a0,#261a63);border:2px solid #ffffff30;font:clamp(14px,1.4vw,17px)/1 "Lilita One",Rubik;box-shadow:0 2px 8px #0006}
+.pl .pnb{position:absolute;left:10px;right:26px;bottom:7px;display:grid;line-height:1.15}
+.pl .pnb b{font-weight:800;font-size:clamp(13px,1.2vw,16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 4px #000}
+.pl .pnb small{font-size:11px;color:#dfe3ff;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl kbd{position:absolute;bottom:7px;right:9px;z-index:2;font:600 11px Rubik;color:#ffffff99}
+.pl .dot{position:absolute;bottom:11px;right:24px;width:8px;height:8px;border-radius:50%;background:#666}.pl .dot.on{background:#22c55e;box-shadow:0 0 8px #22c55e}
+.pl .x{position:absolute;inset:0;display:grid;place-items:center;font-size:50px;color:#ff4d61;font-weight:800;background:#0009}
+.pl.on{border-color:var(--tc);box-shadow:0 0 0 3px var(--tc),0 0 34px color-mix(in srgb,var(--tc) 70%,transparent);transform:translateY(-3px)}
+.pl.on::after{content:"AM ZUG";position:absolute;z-index:3;top:9px;left:50%;transform:translateX(-50%);font:10px "Lilita One",Rubik;letter-spacing:.06em;padding:4px 8px;border-radius:999px;background:var(--tc);color:#0b0d1c;white-space:nowrap}
+.pl.buzz{border-color:#fff;box-shadow:0 0 0 4px var(--tc),0 0 40px var(--tc);animation:buzz .35s}
+.pl.out{opacity:.4;filter:grayscale(.9)}
+.pl.me{outline:3px dashed #ffffffa0;outline-offset:2px}
+.players.lobbyp{width:100%;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));order:0}.lobbyp .pl{height:110px;cursor:default}
+.c .a{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;overflow:hidden;font-size:11px;font-weight:800;color:#0a0e22;background:var(--tc);box-shadow:0 0 0 2px var(--tc)}
+.c .a .avi{width:100%;height:100%;object-fit:cover}.c .a .avl{font:inherit;color:inherit}
+.chip .ca{width:26px;height:26px;border-radius:50%;object-fit:cover;flex:none}.chip .avl.ca{display:grid;place-items:center;background:var(--tc);color:#0b0d1c;font-weight:800}
+.pav{position:relative;flex:none;width:44px;height:44px;padding:0;border-radius:50%;overflow:hidden;border:2px solid var(--tc,#fff);background:color-mix(in srgb,var(--tc,#3e7bfa) 50%,#141a42);display:grid;place-items:center;cursor:pointer}
+.pav .pv{position:absolute;inset:0;display:grid;place-items:center}.pav .avi,.pav video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pav .avl{font:20px "Lilita One",Rubik;color:#fff}.pav .pv.live .avi{visibility:hidden}.pav .pv.self video{transform:scaleX(-1)}
+.pav.big{width:74px;height:74px}.pav.big .avl{font-size:32px}
+.prow{display:flex;gap:8px;align-items:center}.prow input{flex:1;min-width:0}.pcam.on{background:#22c55e;color:#04130a;border-color:#22c55e}
+.jprof{display:flex;gap:12px;align-items:flex-end}
+.dcbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;border-radius:12px;background:#5865f2;color:#fff;font-weight:700;border:0}.dcbtn .dcl{width:22px;height:22px}.dcbtn.soon{opacity:.55}
+.pp .ppnow{justify-self:center;width:110px;height:110px;border-radius:50%;overflow:hidden;border:3px solid var(--acc);display:grid;place-items:center;background:#141a42}.pp .ppnow img{width:100%;height:100%;object-fit:cover}.pp .ppnow .avl{font:52px "Lilita One",Rubik}
+.ppgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.ppo{display:grid;justify-items:center;gap:4px;padding:14px 10px;border-radius:16px;background:#141a42;border:2px solid var(--line);text-align:center;cursor:pointer;color:#fff}.ppo:hover{border-color:var(--acc)}
+.ppo img{width:44px;height:44px;border-radius:50%;object-fit:cover}.ppo .ib{font-size:22px}.ppo .avl{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--tc);color:#0b0d1c;font:22px "Lilita One",Rubik}
+.ppo b{font-size:15px}.ppo small{color:var(--mute);font-size:12px}
+.ppo.dcb{background:linear-gradient(160deg,#5865f2,#3b44b8);border-color:#7983f5}.ppo.dcb small{color:#e3e6ff}.ppo .dcl{width:40px;height:40px}
+.ppcam{display:grid;gap:10px;justify-items:center}.ppcam video{width:min(280px,80vw);aspect-ratio:1;object-fit:cover;border-radius:18px;transform:scaleX(-1);background:#000}
+.ppmc{display:flex;gap:8px}.ppmc input{flex:1}
+@media(max-width:700px){.pl{height:84px;border-radius:12px}.pl .plv{top:5px;left:5px;padding:3px 7px 3px 6px}.pl .ppt{top:5px;right:5px;height:26px;min-width:26px}.pl .avl{font-size:30px}.pl.on::after{display:none}.players{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}}
 /* Icons & Themen-Look */
 .si{width:1em;height:1em;display:block}
 .ib{display:inline-grid;place-items:center;flex:none;width:1.8em;height:1.8em;border-radius:.55em;color:#fff;vertical-align:middle;
@@ -296,8 +333,6 @@ body[data-client] #bHome,body[data-client] #bUndo,body[data-client] #acts,body[d
 .net{background:linear-gradient(160deg,#16204f,var(--panel))}
 .joinbox{width:min(520px,100%);margin:4vh auto;display:grid;gap:16px;padding:clamp(18px,4vw,30px);border-radius:24px;background:var(--panel);border:1px solid var(--line);text-align:center}
 .joinbox .wm{font-size:clamp(44px,9vw,64px);justify-self:center}.joinbox h2{margin:6px 0 0;font-size:28px}.jf{display:grid;gap:12px;text-align:left}
-.pl .dot{position:absolute;bottom:9px;right:9px;width:9px;height:9px;border-radius:50%;background:#555}.pl .dot.on{background:#22c55e;box-shadow:0 0 8px #22c55e}
-.pl.me{outline:3px dashed #ffffff70;outline-offset:3px}
 .said{font-size:21px;font-weight:700;color:#ffe28a}.sol img{width:64px;display:block;margin:8px auto 0;border-radius:4px}
 .hostonly{font-size:14px;color:#ffd56a;border:1px dashed #ffd56a77;border-radius:10px;padding:6px 10px}
 @media(max-width:900px){.fq{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
@@ -483,7 +518,7 @@ let tT=0;function toast(m,bad,local){if(!local)bcast({t:'toast',m,bad});const t=
 let AC=null;function beep(kind){bcast({t:'beep',kind});if(!G.set.sound)return;try{AC=AC||new AudioContext();const t=AC.currentTime,o=AC.createOscillator(),v=AC.createGain();const S={ok:['triangle',660,990,.45],bad:['sawtooth',190,140,.4],buzz:['square',520,520,.22],tick:['sine',880,880,.06]}[kind];o.type=S[0];o.frequency.setValueAtTime(S[1],t);o.frequency.setValueAtTime(S[2],t+.12);v.gain.setValueAtTime(kind==='tick'?.06:.16,t);v.gain.exponentialRampToValueAtTime(.001,t+S[3]);o.connect(v).connect(AC.destination);o.start(t);o.stop(t+S[3]+.05)}catch(e){}}
 function shake(){const b=$('box');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}
 let popT=0;function showPop(d){bcast({t:'pop',d});const{tag,name,fl,e,v,pi,p}=d,pl=G.players[pi];if(!pl)return;$('pop').style.setProperty('--tc',tcol(pl.t));
-  $('pop').innerHTML=`<span class="rk">${esc(tag)}</span><h2>${esc(name)}</h2>${fl?flag(fl):e?`<div class="pe">${emo(e)}</div>`:''}<div class="v">${esc(v||'')}</div><span class="chip" style="--tc:${tcol(pl.t)}"><i></i>${esc(pl.n)} · +${p}</span>`;
+  $('pop').innerHTML=`<span class="rk">${esc(tag)}</span><h2>${esc(name)}</h2>${fl?flag(fl):e?`<div class="pe">${emo(e)}</div>`:''}<div class="v">${esc(v||'')}</div><span class="chip" style="--tc:${tcol(pl.t)}">${avHTML(pl,'ca')}${esc(pl.n)} · +${p}</span>`;
   $('popOv').classList.add('on');clearTimeout(popT);popT=setTimeout(closePop,2300)}
 function closePop(){$('popOv').classList.remove('on');if(NET.role==='client'){$('cq')?.focus()}else if(!$('q').disabled)$('q').focus()}
 function modal(html){$('mod').innerHTML=html;$('modOv').classList.add('on')}
@@ -519,10 +554,14 @@ $('q').addEventListener('blur',()=>setTimeout(()=>$('sug').classList.remove('on'
 $('sug').addEventListener('mousedown',e=>{const d=e.target.closest('[data-i]');if(d){e.preventDefault();const x=sugs[+d.dataset.i];$('q').value='';suggest();GM().guess(x,x.name)}});
 
 /* ---------- Spielerleiste ---------- */
-function renderPlayers(me=-1){const s=g();const onl=u=>NET.role==='host'?NET.conns.has(u):(NET.online||[]).includes(u);
-  $('players').innerHTML=G.players.map((p,i)=>{const lives=s.l?s.l[i]:null;
-    return `<button class="pl ${i===me?'me':''} ${i===s.turn&&!s.over&&s.turn>=0?'on':''} ${lives===0?'out':''} ${s.buzz===i?'buzz':''}" data-pi="${i}" style="--tc:${tcol(p.t)}"><span class="av">${esc((p.n||'?').slice(0,1).toUpperCase())}</span><span class="pn">${esc(p.n)}${i===me?' (du)':''}</span><span class="hp">${lives==null?esc(tname(p.t)):lives>0?'♥'.repeat(Math.min(lives,12))+(lives>12?' +'+(lives-12):''):'raus'}</span><span class="ps"><span>${(s.hits||{})[i]||0} Treffer</span><span><b>${s.pts[p.t]||0}</b> Pkt</span></span><kbd>${i+1}</kbd>${p.uid?`<span class="dot ${onl(p.uid)?'on':''}" title="online"></span>`:''}${(s.locked||[]).includes(i)?'<span class="x">✗</span>':''}</button>`}).join('')}
-function clickPlayer(i){if(NET.role==='client')return;const s=g();if(!G.players[i])return;if(GM().player)GM().player(i);else if(alive(i)&&!s.over){s.turn=i;GM().turnChanged?.();render()}$('q').focus()}
+function renderPlayers(me=-1){const s=g();ensureIds();const onl=u=>NET.role==='host'?NET.conns.has(u):(NET.online||[]).includes(u),box=$('players'),key=G.players.map(p=>p.id+':'+p.t).join('|');
+  if(box.dataset.key!==key){box.dataset.key=key;box.innerHTML=G.players.map((p,i)=>`<button class="pl" data-pi="${i}"><span class="pv" data-vid="${esc(p.id)}"><span class="pim"></span></span><span class="pin"></span><kbd>${i+1}</kbd></button>`).join('')}
+  [...box.children].forEach((el,i)=>{const p=G.players[i];if(!p)return;const lives=s.l?s.l[i]:null,pic=picOf(p)||'';
+    el.className=`pl ${i===me?'me':''} ${i===s.turn&&!s.over&&s.turn>=0?'on':''} ${lives===0?'out':''} ${s.buzz===i?'buzz':''} ${pic?'img':''}`;el.style.setProperty('--tc',tcol(p.t));
+    const pim=el.querySelector('.pim'),sig=pic+'|'+p.n;if(pim.dataset.sig!==sig){pim.dataset.sig=sig;pim.innerHTML=avHTML(p)}
+    el.querySelector('.pin').innerHTML=`${lives!=null?`<span class="plv ${lives===0?'z':''}" title="Übrige Versuche"><i></i>${lives}</span>`:''}<span class="ppt" title="Punkte">${s.pts[p.t]||0}</span><span class="pnb"><b>${esc(p.n)}${i===me?' (du)':''}</b><small>${lives===0?'raus':((s.hits||{})[i]||0)+' Treffer · '+esc(tname(p.t))}</small></span>${p.uid?`<span class="dot ${onl(p.uid)?'on':''}" title="online"></span>`:''}${(s.locked||[]).includes(i)?'<span class="x">✗</span>':''}`});
+  mountVideos()}
+function clickPlayer(i){if(NET.role==='client'){if(G.players[i]&&G.players[i].uid===MY.uid)myProfile();return}const s=g();if(!G.players[i])return;if(GM().player)GM().player(i);else if(alive(i)&&!s.over){s.turn=i;GM().turnChanged?.();render()}$('q').focus()}
 $('players').addEventListener('click',e=>{const b=e.target.closest('[data-pi]');if(b)clickPlayer(+b.dataset.pi)});
 
 /* ---------- Listen (Top 100 + Last Man Standing) ---------- */
@@ -602,9 +641,9 @@ function listGame(kind){const isTop=kind==='top';let cur=null,curKey=null;
     count:()=>`Spiel ${g().gi+1}/${g().sel.length}`+(isTop&&play()!=='classic'?' · '+PLAYS[play()].n:''),
     src:()=>load()?.source+(isTop?' · Punkte: '+({rank:'Platzierung (#84 = 84)',best:'Platz 1 = meiste Punkte',flat:'10 pro Treffer'}[g().mode]||'10 pro Treffer')+(play()==='ziel'?', im Zielbereich doppelt':''):' · 10 Punkte pro Treffer, +50 für den Letzten'),
     stage(){const s=g(),L=load();if(!L)return'<p>Liste nicht gefunden.</p>';const n=L.items.length;
-      if(isTop){const rows=n>50?13:n>25?10:5,p=play();let h=modeBar()+`<div class="board ${p!=='classic'&&!s.revealed?'m-'+p:''}" data-wm="${isGeo()?'TOP':esc(TOPICS[tpKey()].n)}&#10;${n}" style="grid-template-rows:repeat(${rows},minmax(28px,1fr))${modeBar()?';height:clamp(460px,60vh,740px)':''}">`;
+      if(isTop){const rows=n>50?13:n>25?10:5,p=play();let h=modeBar()+`<div class="board ${p!=='classic'&&!s.revealed?'m-'+p:''}" data-wm="${isGeo()?'TOP':esc(TOPICS[tpKey()].n)}&#10;${n}" style="grid-template-rows:repeat(${rows},minmax(28px,1fr))${modeBar()?';height:clamp(400px,calc(100vh - 410px),740px)':''}">`;
         L.items.forEach((it,i)=>{const pi=s.found[i],pl=G.players[pi];let z=inBand(i)&&!s.revealed?' z':'';if(p==='leiter'&&!s.revealed&&i<=s.lad)z+=' dim';if(p==='leiter'&&!s.revealed&&i===s.lad)z+=' lad';
-          if(pl)h+=cell(it,i,'f'+z,`style="--tc:${tcol(pl.t)}"`)+`<span class="a">${esc(pl.n.slice(0,1).toUpperCase())}</span></div>`;
+          if(pl)h+=cell(it,i,'f'+z,`style="--tc:${tcol(pl.t)}"`)+`<span class="a">${avHTML(pl)}</span></div>`;
           else if(s.revealed)h+=cell(it,i,'r',`style="--i:${i}"`)+'</div>';
           else h+=`<div class="c${z}"><span class="n">${i+1}</span>${z.includes(' z')?'<span class="zx">×2</span>':''}</div>`});return h+'</div>'}
       return`<div class="tiles">${L.items.map((it,i)=>{const pi=s.found[i],p=G.players[pi];
@@ -919,15 +958,16 @@ function persist(){if(G.game)save();else saveRun(store.get('quizshow-v2',{}).gam
 let pushT=0;
 function push(){if(NET.role!=='host')return;clearTimeout(pushT);pushT=setTimeout(()=>bcast(stateMsg()),40)}
 function bcast(m){if(NET.role!=='host')return;for(const c of NET.conns.values())if(c.open)try{c.send(m)}catch(e){}}
-function stateMsg(){const run=G.game,tOn=!TMEL.classList.contains('hide');
+function hostPeers(){const m={};if(NET.peer&&NET.peer.id)m._host=NET.peer.id;for(const[u,c]of NET.conns)if(c.open&&c.peer)m[u]=c.peer;PEERS=m;setTimeout(camCallAll,0);return m}
+function stateMsg(){ensureIds();const run=G.game,tOn=!TMEL.classList.contains('hide');
   return{t:'state',code:NET.code,online:[...NET.conns.keys()],custom:run&&run.sel?custom.filter(c=>run.sel.includes(c.key)):[],
     T:{on:tOn,dur:T.dur,run:T.run,left:T.run?Math.max(0,(T.end-Date.now())/1000):(T.paused??T.left??0)},
-    topic:(G.set&&G.set.topic)||'geo',G:{players:G.players.map(p=>({n:p.n,t:p.t,uid:p.uid||null})),queue:(G.queue||[]).map(p=>({n:p.n,t:p.t,uid:p.uid})),total:G.total,game:G.game}}}
+    cams:[...CAMS],peers:hostPeers(),topic:(G.set&&G.set.topic)||'geo',G:{players:G.players.map(p=>({n:p.n,t:p.t,uid:p.uid||null,id:p.id})),queue:(G.queue||[]).map(p=>({n:p.n,t:p.t,uid:p.uid,id:p.id})),total:G.total,game:G.game}}}
 function hostOpen(code,tries=0){if(!canNet())return;code=code||genCode();NET.role='host';NET.status='Raum wird geöffnet …';
   try{NET.peer&&NET.peer.destroy()}catch(e){}
   const peer=new Peer(pidOf(code),peerOpts());NET.peer=peer;
   peer.on('open',()=>{NET.code=code;G.room=code;NET.status='';persist();if(!G.game)renderHub();push()});
-  peer.on('connection',conn=>{conn.on('data',d=>hostMsg(conn,d));conn.on('close',()=>{if(conn.uid&&NET.conns.get(conn.uid)===conn){NET.conns.delete(conn.uid);netRefresh()}});conn.on('error',()=>{})});
+  peer.on('connection',conn=>{conn.on('data',d=>hostMsg(conn,d));conn.on('close',()=>{if(conn.uid&&NET.conns.get(conn.uid)===conn){NET.conns.delete(conn.uid);CAMS.delete(conn.uid);VIDS.delete(conn.uid);netRefresh();push()}});conn.on('error',()=>{})});peer.on('call',onCall);
   peer.on('disconnected',()=>{try{if(!peer.destroyed)peer.reconnect()}catch(e){}});
   peer.on('error',e=>{if(e.type==='unavailable-id'){peer.destroy();if(tries<4)setTimeout(()=>hostOpen(code,tries+1),2500);else hostOpen(null,0)}
     else if(['network','server-error','socket-error','socket-closed'].includes(e.type)){NET.status='Keine Verbindung zum Online-Dienst – neuer Versuch …';netRefresh();setTimeout(()=>{if(NET.peer===peer&&(peer.disconnected||peer.destroyed))hostOpen(code,tries)},4000)}})}
@@ -935,10 +975,12 @@ function hostClose(){NET.role=null;try{NET.peer&&NET.peer.destroy()}catch(e){}NE
 function netRefresh(){if(NET.role!=='host')return;if(G.game)renderPlayers();else renderHub()}
 function hostMsg(conn,d){if(!d||typeof d!=='object')return;
   if(d.t==='join'){const u=String(d.uid||'').slice(0,40);if(!u)return;conn.uid=u;const old=NET.conns.get(u);if(old&&old!==conn)try{old.close()}catch(e){}NET.conns.set(u,conn);
-    const name=String(d.name||'').trim().slice(0,20)||'Spieler',team=TEAMS.some(t=>t.k===d.team)?d.team:'r';
+    const name=String(d.name||'').trim().slice(0,20)||'Spieler',team=TEAMS.some(t=>t.k===d.team)?d.team:'r',pic=picOk(d.pic)?d.pic:null;for(const q of [...G.players,...(G.queue||[])])if(q.uid===u)q.pic=pic;
     const run=G.game||store.get('quizshow-v2',{}).game;G.queue=G.queue||[];
-    if(!G.players.some(p=>p.uid===u)){if(run){if(!G.queue.some(p=>p.uid===u))G.queue.push({n:name,t:team,uid:u})}else if(G.players.length<12)G.players.push({n:name,t:team,uid:u});else conn.send({t:'msg',m:'Der Raum ist voll (12 Spieler). Du schaust zu.',bad:1})}
-    toast(`${name} ist online`);persist();if(G.game)render();else renderHub();setTimeout(()=>{try{conn.send(stateMsg())}catch(e){}},60);return}
+    if(!G.players.some(p=>p.uid===u)){if(run){if(!G.queue.some(p=>p.uid===u))G.queue.push({n:name,t:team,uid:u,id:u,pic})}else if(G.players.length<12)G.players.push({n:name,t:team,uid:u,id:u,pic});else conn.send({t:'msg',m:'Der Raum ist voll (12 Spieler). Du schaust zu.',bad:1})}
+    toast(`${name} ist online`);persist();if(G.game)render();else renderHub();setTimeout(()=>{try{conn.send(stateMsg())}catch(e){}sendPics()},60);return}
+  if(d.t==='pic'&&conn.uid){const pic=picOk(d.pic)?d.pic:null;for(const q of [...G.players,...(G.queue||[])])if(q.uid===conn.uid)q.pic=pic;persist();sendPics();if(G.game)renderPlayers();else renderHub();return}
+  if(d.t==='cam'&&conn.uid){if(d.on)CAMS.add(conn.uid);else{CAMS.delete(conn.uid);VIDS.delete(conn.uid)}push();refreshCams();return}
   const pi=G.players.findIndex(p=>p.uid&&p.uid===conn.uid);if(pi<0||!G.game)return;const s=g(),M=GM(),tell=(m,bad)=>{try{conn.send({t:'msg',m,bad})}catch(e){}};
   if(d.t==='answer'){const text=String(d.text||'').trim().slice(0,60);if(!text)return;
     if(s.type==='top'||s.type==='lms'){if(s.revealed)return;if(s.turn!==pi)return tell('Du bist gerade nicht dran',1);const hit=match(text,M.pool());if(!hit)return tell(`„${text}“ nicht erkannt – Schreibweise prüfen`,1);M.guess(hit,text)}
@@ -959,6 +1001,85 @@ function netPanel(){
 function bindNet(){if($('nOpen'))$('nOpen').onclick=()=>hostOpen();if($('nJoin'))$('nJoin').onclick=()=>joinScreen('');if($('nClose'))$('nClose').onclick=hostClose;
   if($('nCopy'))$('nCopy').onclick=()=>{const t=location.origin+location.pathname+'#'+NET.code;navigator.clipboard?.writeText(t).then(()=>toast('Link kopiert',0,1),()=>toast('Kopieren ging nicht – Link bitte markieren',1,1))}}
 
+/* ---------- Profilbilder, Discord & Live-Kameras ---------- */
+const DISCORD_ID='';
+let PICS={},PEERS={};
+const CAMS=new Set(),VIDS=new Map(),VEL=new Map(),CAM={stream:null,id:null,calls:new Map()};
+window.avFail=(...a)=>avFail(...a);
+function ensureIds(){for(const p of [...(G.players||[]),...(G.queue||[])])if(p&&!p.id)p.id=p.uid||('L'+Math.random().toString(36).slice(2,10))}
+const picOk=s=>typeof s==='string'&&((/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s)&&s.length<60000)||/^https:\/\/(cdn\.discordapp\.com|mc-heads\.net)\/[\w\/.?=&%-]{1,200}$/.test(s));
+const picOf=p=>p?((NET.role==='client'?PICS[p.id]:p.pic)||null):null;
+const avFail=im=>{const sp=document.createElement('span');sp.className='avl '+im.className.replace(/\bavi\b/,'');sp.textContent=im.dataset.l||'?';im.replaceWith(sp)};
+const avHTML=(p,cls='')=>{const pic=picOf(p);return pic?`<img class="avi ${cls}" src="${esc(pic)}" alt="" data-l="${esc(((p&&p.n)||'?').slice(0,1).toUpperCase())}" onerror="avFail(this)" referrerpolicy="no-referrer" draggable="false">`:`<span class="avl ${cls}">${esc(((p&&p.n)||'?').slice(0,1).toUpperCase())}</span>`};
+const DCSVG='<svg viewBox="0 0 24 24" class="dcl" aria-hidden="true"><path fill="currentColor" d="M19.6 5.6A16.6 16.6 0 0 0 15.5 4.3l-.5 1a15.3 15.3 0 0 0-6 0l-.5-1a16.5 16.5 0 0 0-4.1 1.3C1.8 9.5 1.1 13.3 1.4 17a16.7 16.7 0 0 0 5 2.5l1.1-1.7a10.7 10.7 0 0 1-1.7-.8l.4-.3a11.9 11.9 0 0 0 11.6 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.7a16.6 16.6 0 0 0 5-2.5c.4-4.3-.7-8-2.9-11.4zM8.7 14.8c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg>';
+function toSquare(src,size=128){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=size;const s=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,size,size);res(c.toDataURL('image/jpeg',.82))};im.onerror=rej;im.src=src})}
+function grabFrame(v,size=128){const c=document.createElement('canvas');c.width=c.height=size;const w=v.videoWidth||320,h=v.videoHeight||240,s=Math.min(w,h),x=c.getContext('2d');x.translate(size,0);x.scale(-1,1);x.drawImage(v,(w-s)/2,(h-s)/2,s,s,0,0,size,size);return c.toDataURL('image/jpeg',.82)}
+/* Discord-Anmeldung (OAuth2, nur Name und Bild) */
+function discordLogin(ctx){if(!DISCORD_ID){toast('Discord-Anmeldung ist noch nicht eingerichtet – wähle solange ein anderes Bild',1,1);return}
+  const st=Math.random().toString(36).slice(2);store.set('qt-oauth',{st,ctx,hash:location.hash||''});
+  location.href=`https://discord.com/oauth2/authorize?client_id=${DISCORD_ID}&response_type=token&redirect_uri=${encodeURIComponent(location.origin+location.pathname)}&scope=identify&state=${st}`}
+async function discordReturn(){if(!/access_token=/.test(location.hash))return;const h=new URLSearchParams(location.hash.slice(1)),o=store.get('qt-oauth',{});store.set('qt-oauth',{});
+  try{history.replaceState(null,'',location.pathname+location.search+(o.hash||''))}catch(e){}
+  if(!o.st||o.st!==h.get('state')){toast('Discord-Anmeldung abgebrochen',1,1);return}
+  try{const u=await fetch('https://discord.com/api/users/@me',{headers:{Authorization:'Bearer '+h.get('access_token')}}).then(r=>{if(!r.ok)throw 0;return r.json()});
+    const pic=u.avatar?`https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=128`:`https://cdn.discordapp.com/embed/avatars/${Number((BigInt(u.id)>>22n)%6n)}.png`;
+    const dc={name:String(u.global_name||u.username||'').slice(0,20),pic};store.set('qt-discord',dc);const c=o.ctx||{};
+    if(c.who==='client'){const m=store.get('qs-client',{});m.pic=pic;if(!m.name)m.name=dc.name;store.set('qs-client',m)}
+    else if(c.who==='host'){ensureIds();const P=G.players.find(p=>p.id===c.id);if(P){P.pic=pic;if(/^Spieler \d+$/.test(P.n)||!P.n)P.n=dc.name;save()}}
+    toast(`Mit Discord angemeldet: ${dc.name}`,0,1)}catch(e){toast('Discord-Anmeldung hat nicht geklappt',1,1)}}
+/* Bild auswählen */
+function picPicker(p,ctx,onPick,title){let sel=picOf(p),tmp=null;const dc=store.get('qt-discord',null);
+  const stopTmp=()=>{if(tmp){tmp.getTracks().forEach(t=>t.stop());tmp=null}};
+  const prev=()=>{$('ppNow').innerHTML=sel?`<img src="${esc(sel)}" alt="" referrerpolicy="no-referrer">`:`<span class="avl" style="--tc:${tcol(p.t)}">${esc((p.n||'?').slice(0,1).toUpperCase())}</span>`};
+  modal(`<div class="panel pp"><div><h2>${esc(title||'Profilbild wählen')}</h2><p class="note">Das Bild erscheint in der Spielerkarte und bei jedem Treffer. Ist die Live-Kamera an, sieht man stattdessen das Video.</p></div>
+    <div class="ppnow" id="ppNow"></div>
+    <div class="ppgrid">
+      <button class="ppo dcb" id="ppDc">${dc?`<img src="${esc(dc.pic)}" alt="" referrerpolicy="no-referrer"><b>Discord-Bild</b><small>${esc(dc.name)}</small>`:`${DCSVG}<b>Mit Discord anmelden</b><small>${DISCORD_ID?'Name und Profilbild übernehmen':'Kommt gleich – wird noch eingerichtet'}</small>`}</button>
+      <label class="ppo"><input type="file" accept="image/*" id="ppFile" hidden>${emo('i:sparkle')}<b>Bild hochladen</b><small>Vom Handy oder PC</small></label>
+      <button class="ppo" id="ppCam">${emo('i:person')}<b>Foto machen</b><small>Mit deiner Kamera</small></button>
+      <button class="ppo" id="ppMc">${emo('i:blockhead')}<b>Minecraft-Kopf</b><small>Mit deinem Minecraft-Namen</small></button>
+      <button class="ppo" id="ppNone"><span class="avl" style="--tc:${tcol(p.t)}">${esc((p.n||'?').slice(0,1).toUpperCase())}</span><b>Kein Bild</b><small>Nur der Anfangsbuchstabe</small></button>
+    </div><div id="ppX"></div>
+    ${dc?'<button class="ghost sm" id="ppDcOut" style="justify-self:start">Discord abmelden</button>':''}
+    <div class="row"><button class="ghost" id="ppCancel">Abbrechen</button><button class="go" id="ppOk">Übernehmen</button></div></div>`);
+  prev();const fin=ok=>{stopTmp();closeModal();if(ok)onPick(sel)};
+  $('ppCancel').onclick=()=>fin(false);$('ppOk').onclick=()=>fin(true);
+  $('ppDc').onclick=()=>{if(dc){sel=dc.pic;prev()}else{stopTmp();discordLogin(ctx)}};
+  if($('ppDcOut'))$('ppDcOut').onclick=()=>{store.set('qt-discord',null);stopTmp();closeModal();picPicker(p,ctx,onPick,title)};
+  $('ppFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>toSquare(r.result).then(d=>{sel=d;prev()},()=>toast('Das Bild konnte nicht gelesen werden',1,1));r.readAsDataURL(f)};
+  $('ppNone').onclick=()=>{sel=null;prev()};
+  $('ppMc').onclick=()=>{stopTmp();$('ppX').innerHTML=`<form class="ppmc" id="ppMcF"><input id="ppMcN" maxlength="16" placeholder="Minecraft-Name" autocomplete="off"><button class="go">Kopf laden</button></form>`;$('ppMcN').focus();
+    $('ppMcF').onsubmit=ev=>{ev.preventDefault();const n=$('ppMcN').value.trim();if(!/^[A-Za-z0-9_]{3,16}$/.test(n)){toast('Minecraft-Namen haben 3 bis 16 Zeichen',1,1);return}sel=`https://mc-heads.net/avatar/${n}/128`;prev()}};
+  $('ppCam').onclick=async()=>{stopTmp();try{tmp=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:480},height:{ideal:480},facingMode:'user'},audio:false})}catch(e){toast('Kamera nicht verfügbar oder nicht erlaubt',1,1);return}
+    $('ppX').innerHTML=`<div class="ppcam"><video id="ppV" autoplay muted playsinline></video><button class="go" id="ppShot">📸 Auslösen</button></div>`;const v=$('ppV');v.srcObject=tmp;
+    $('ppShot').onclick=()=>{sel=grabFrame(v);prev();stopTmp();$('ppX').innerHTML=''}}}
+/* Live-Kameras */
+async function camStart(id){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('Dieser Browser kann keine Kamera nutzen',1,1);return}
+  let st;try{st=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:320},height:{ideal:240},frameRate:{ideal:15,max:20},facingMode:'user'},audio:false})}catch(e){toast('Kamera nicht verfügbar oder nicht erlaubt',1,1);return}
+  camStop(true);CAM.stream=st;CAM.id=id;VIDS.set(id,st);if(NET.role==='client')send({t:'cam',on:true});else{CAMS.add(id);push()}
+  camCallAll();refreshCams();toast('Kamera ist an',0,1)}
+function camStop(silent){if(!CAM.stream)return;CAM.stream.getTracks().forEach(t=>t.stop());for(const c of CAM.calls.values())try{c.close()}catch(e){}CAM.calls.clear();VIDS.delete(CAM.id);
+  if(NET.role==='client')send({t:'cam',on:false});else{CAMS.delete(CAM.id);push()}CAM.stream=null;CAM.id=null;if(!silent){refreshCams();toast('Kamera ist aus',0,1)}}
+function camCallAll(){if(!CAM.stream||!NET.peer||NET.peer.destroyed||!NET.peer.id)return;const mine=NET.peer.id,want=new Set(Object.values(PEERS).filter(x=>x&&x!==mine));
+  for(const pid of want){if(CAM.calls.has(pid))continue;try{const c=NET.peer.call(pid,CAM.stream,{metadata:{id:CAM.id}});if(c){CAM.calls.set(pid,c);const drop=()=>{if(CAM.calls.get(pid)===c)CAM.calls.delete(pid)};c.on('close',drop);c.on('error',drop)}}catch(e){}}
+  for(const pid of [...CAM.calls.keys()])if(!want.has(pid)){try{CAM.calls.get(pid).close()}catch(e){}CAM.calls.delete(pid)}}
+function onCall(call){const id=call.metadata&&call.metadata.id;try{call.answer()}catch(e){return}if(!id)return;
+  call.on('stream',st=>{VIDS.set(String(id),st);refreshCams()});call.on('close',()=>{if(VIDS.get(String(id))&&CAM.id!==id){VIDS.delete(String(id));refreshCams()}})}
+function syncCams(list){const on=new Set(list||[]);for(const id of [...VIDS.keys()])if(id!==CAM.id&&!on.has(id))VIDS.delete(id)}
+function mountVideos(){document.querySelectorAll('[data-vid]').forEach(slot=>{const id=slot.dataset.vid,st=VIDS.get(id);let v=VEL.get(id);
+    if(!st||!slot.getClientRects().length){slot.classList.remove('live');if(v&&v.parentNode===slot)v.remove();return}
+    if(!v){v=document.createElement('video');v.muted=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');VEL.set(id,v)}
+    if(v.srcObject!==st)v.srcObject=st;if(v.parentNode!==slot)slot.appendChild(v);slot.classList.add('live');slot.classList.toggle('self',id===CAM.id);if(v.paused)v.play().catch(()=>{})});
+  for(const[id,v]of VEL)if(!VIDS.has(id)){v.srcObject=null;v.remove();VEL.delete(id)}}
+function refreshCams(){if(NET.role==='client'){renderClient();return}if(G.game)renderPlayers();else if(!$('hub').classList.contains('hide'))renderHub();mountVideos()}
+function sendPics(conn){if(NET.role!=='host')return;const m={};for(const p of [...G.players,...(G.queue||[])])if(p.pic&&p.id)m[p.id]=p.pic;const msg={t:'pics',m};if(conn){try{conn.send(msg)}catch(e){}}else bcast(msg)}
+function myProfile(){const P=G.players||[],me=P.findIndex(p=>p.uid===MY.uid),p=P[me]||{n:MY.name,t:MY.team,id:MY.uid};
+  modal(`<div class="panel"><div><h2>Mein Profil</h2><p class="note">So sehen dich die anderen.</p></div>
+    <div class="row" style="justify-content:flex-start"><button class="go" id="mpPic">🖼️ Bild ändern</button><button class="${CAM.stream?'bad':'go'}" id="mpCam">${CAM.stream?'📷 Kamera ausschalten':'📷 Live-Kamera einschalten'}</button></div>
+    <div class="row"><button class="ghost" id="mClose">Schließen</button></div></div>`);
+  $('mClose').onclick=closeModal;$('mpCam').onclick=()=>{closeModal();if(CAM.stream){MY.cam=false;store.set('qs-client',MY);camStop()}else{MY.cam=true;store.set('qs-client',MY);camStart(MY.uid)}};
+  $('mpPic').onclick=()=>picPicker({...p,id:MY.uid},{who:'client'},pic=>{MY.pic=pic;store.set('qs-client',MY);PICS[MY.uid]=pic;send({t:'pic',pic});renderClient()},'Mein Profilbild')}
+
 /* ----- Spieler-Seite ----- */
 let MY={},rcT=0;
 function send(m){try{if(NET.conn&&NET.conn.open)NET.conn.send(m);else toast('Keine Verbindung zum Host',1,1)}catch(e){}}
@@ -966,29 +1087,34 @@ function joinScreen(code){try{NET.peer&&NET.peer.destroy()}catch(e){}NET.role=nu
   const m=store.get('qs-client',{});
   $('hub').innerHTML=`<div class="joinbox"><div class="wm">Quiz<small>Together</small></div><h2>Mitspielen</h2>
     ${canNet()?`<form id="jForm" class="jf"><label class="f">Raum-Code vom Host<input id="jCode" maxlength="5" autocomplete="off" value="${esc(code||m.code||'')}" placeholder="z. B. K7P2Q" style="text-transform:uppercase;font-size:26px;letter-spacing:.2em;text-align:center" required></label>
-    <label class="f">Dein Name<input id="jName" maxlength="20" value="${esc(m.name||'')}" required></label>
+    <div class="jprof"><button type="button" class="pav big" id="jPic" title="Profilbild wählen">${avHTML({n:m.name||'?',pic:m.pic,id:'_j'})}</button><div style="display:grid;gap:6px;flex:1"><label class="f">Dein Name<input id="jName" maxlength="20" value="${esc(m.name||'')}" required></label><button type="button" class="dcbtn ${DISCORD_ID||store.get('qt-discord',null)?'':'soon'}" id="jDc">${DCSVG}${store.get('qt-discord',null)?'Discord-Profil übernehmen':'Mit Discord anmelden'}</button></div></div>
     <label class="f">Team<select id="jTeam">${TEAMS.map(t=>`<option value="${t.k}" ${t.k===(m.team||'r')?'selected':''}>${t.n}</option>`).join('')}</select></label>
-    <button class="go big2">Beitreten</button></form><p class="note" style="margin:0">Du brauchst kein Konto. Gleiches Team wie ein Freund = ihr sammelt zusammen Punkte.</p>`:'<p>Dein Browser unterstützt den Online-Modus nicht. Bitte einen aktuellen Chrome, Edge, Firefox oder Safari nutzen.</p>'}
+    <label class="sw"><span>📷 Live-Kamera zeigen<small>Dein Kamerabild erscheint in deiner Spielerkarte – ohne Ton</small></span><input type="checkbox" id="jCam" ${m.cam?'checked':''}></label>
+    <button class="go big2">Beitreten</button></form><p class="note" style="margin:0">Du brauchst kein Konto – Discord ist nur für Name und Bild. Gleiches Team wie ein Freund = ihr sammelt zusammen Punkte.</p>`:'<p>Dein Browser unterstützt den Online-Modus nicht. Bitte einen aktuellen Chrome, Edge, Firefox oder Safari nutzen.</p>'}
     <button class="ghost" id="jHost">Ich bin der Host</button></div>`;
-  if($('jForm'))$('jForm').onsubmit=e=>{e.preventDefault();const c=$('jCode').value.trim().toUpperCase(),n=$('jName').value.trim();if(!/^[A-Z0-9]{5}$/.test(c)){toast('Der Code hat 5 Zeichen',1,1);return}if(!n){toast('Bitte einen Namen eingeben',1,1);return}
+  const jkeep=()=>{const mm=store.get('qs-client',{});mm.name=$('jName').value.trim();mm.code=$('jCode').value.trim().toUpperCase();mm.team=$('jTeam').value;mm.cam=$('jCam').checked;store.set('qs-client',mm);return mm};
+  if($('jPic'))$('jPic').onclick=()=>{const mm=jkeep();picPicker({n:mm.name||'?',t:mm.team,pic:mm.pic,id:'_j'},{who:'client'},pic=>{const x=store.get('qs-client',{});x.pic=pic;store.set('qs-client',x);$('jPic').innerHTML=avHTML({n:x.name||'?',pic,id:'_j'})},'Dein Profilbild')};
+  if($('jDc'))$('jDc').onclick=()=>{const mm=jkeep(),dc=store.get('qt-discord',null);if(dc){mm.pic=dc.pic;if(!mm.name)mm.name=dc.name;store.set('qs-client',mm);$('jName').value=mm.name;$('jPic').innerHTML=avHTML({n:mm.name,pic:dc.pic,id:'_j'});toast('Discord-Profil übernommen',0,1)}else discordLogin({who:'client'})};
+  if($('jForm'))$('jForm').onsubmit=e=>{e.preventDefault();jkeep();const c=$('jCode').value.trim().toUpperCase(),n=$('jName').value.trim();if(!/^[A-Z0-9]{5}$/.test(c)){toast('Der Code hat 5 Zeichen',1,1);return}if(!n){toast('Bitte einen Namen eingeben',1,1);return}
     try{history.replaceState(null,'','#'+c)}catch(e){}clientStart(c,n,$('jTeam').value)};
   $('jHost').onclick=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}render();if(G.room&&canNet())hostOpen(G.room)}}
-function clientStart(code,name,team){NET.role='client';NET.code=code;document.body.dataset.client='1';MY={code,name,team,uid:myUid(),sound:store.get('qs-client',{}).sound!==false};store.set('qs-client',MY);
+function clientStart(code,name,team){NET.role='client';NET.code=code;document.body.dataset.client='1';const mm=store.get('qs-client',{});MY={code,name,team,uid:myUid(),sound:mm.sound!==false,pic:picOk(mm.pic)?mm.pic:null,cam:!!mm.cam};PICS={};if(MY.pic)PICS[MY.uid]=MY.pic;store.set('qs-client',MY);
   try{AC=AC||new AudioContext()}catch(e){}G={players:[],queue:[],total:{},game:null,set:{sugg:false,cheat:false,sound:MY.sound}};NET.status='Verbinde mit Raum '+code+' …';renderClient();
   try{NET.peer&&NET.peer.destroy()}catch(e){}const peer=new Peer(peerOpts());NET.peer=peer;
-  peer.on('open',()=>clientConnect());
+  peer.on('open',()=>clientConnect());peer.on('call',onCall);
   peer.on('disconnected',()=>{try{if(!peer.destroyed)peer.reconnect()}catch(e){}});
   peer.on('error',e=>{if(e.type==='peer-unavailable')NET.status=`Raum ${code} nicht gefunden. Stimmt der Code? Ist der Raum beim Host offen? Neuer Versuch läuft …`;else NET.status='Verbindungsproblem ('+e.type+') – neuer Versuch …';renderClient();reconnectSoon()})}
 function reconnectSoon(){clearTimeout(rcT);rcT=setTimeout(clientConnect,3000)}
 function clientConnect(){const p=NET.peer;if(NET.role!=='client'||!p||p.destroyed)return;if(p.disconnected){try{p.reconnect()}catch(e){}reconnectSoon();return}
   if(NET.conn&&NET.conn.open)return;const c=p.connect(pidOf(NET.code),{reliable:true,serialization:'json'});NET.conn=c;
-  c.on('open',()=>{NET.status='';c.send({t:'join',uid:MY.uid,name:MY.name,team:MY.team})});
+  c.on('open',()=>{NET.status='';c.send({t:'join',uid:MY.uid,name:MY.name,team:MY.team,pic:MY.pic||null});if(CAM.stream)setTimeout(()=>{send({t:'cam',on:true})},300);else if(MY.cam&&!c._camTried){c._camTried=1;setTimeout(()=>camStart(MY.uid),400)}});
   c.on('data',clientMsg);
   c.on('close',()=>{if(NET.conn===c&&NET.role==='client'){NET.status='Verbindung zum Host weg – verbinde neu …';renderClient();reconnectSoon()}});
   c.on('error',()=>{})}
 function clientMsg(d){if(!d||typeof d!=='object')return;
-  if(d.t==='state'&&d.G){const need=d.G.game&&d.G.game.tp;if(need&&need!=='geo'&&!PACKS[need]){loadPack(need).then(()=>clientMsg(d));return}const was=G.game;G=d.G;G.set={sugg:false,cheat:false,sound:MY.sound,topic:d.topic||'geo'};custom=Array.isArray(d.custom)?d.custom:[];NET.online=Array.isArray(d.online)?d.online:[];
+  if(d.t==='state'&&d.G){const need=d.G.game&&d.G.game.tp;if(need&&need!=='geo'&&!PACKS[need]){loadPack(need).then(()=>clientMsg(d));return}const was=G.game;G=d.G;G.set={sugg:false,cheat:false,sound:MY.sound,topic:d.topic||'geo'};custom=Array.isArray(d.custom)?d.custom:[];NET.online=Array.isArray(d.online)?d.online:[];PEERS=d.peers&&typeof d.peers==='object'?d.peers:{};syncCams(d.cams);setTimeout(camCallAll,0);
     if(d.T)applyT(d.T);renderClient();const s=G.game;if(s&&s.type==='hol'&&s.shown&&!(was&&was.type==='hol'&&was.shown&&was.round===s.round))GAMES.hol.anim()}
+  else if(d.t==='pics'&&d.m&&typeof d.m==='object'){PICS={};for(const[k,v]of Object.entries(d.m))if(picOk(v))PICS[k]=v;if(MY.pic)PICS[MY.uid]=MY.pic;renderClient()}
   else if(d.t==='toast'||d.t==='msg')toast(String(d.m||''),d.bad,1);
   else if(d.t==='beep'&&typeof d.kind==='string')beep(d.kind);
   else if(d.t==='pop'&&d.d&&G.players[d.d.pi])showPop(d.d)}
@@ -1015,10 +1141,12 @@ function renderClient(){document.body.dataset.client='1';const P=G.players||[],m
     $('hub').innerHTML=`<div class="joinbox"><div class="wm">Quiz<small>Together</small></div><p style="margin:0;font-weight:700">Thema: ${emo((TOPICS[(G.set&&G.set.topic)||'geo']||TOPICS.geo).e)} ${esc((TOPICS[(G.set&&G.set.topic)||'geo']||TOPICS.geo).n)}</p><div class="code">${esc(NET.code||'')}</div>
       <p style="margin:0;font-size:18px">${esc(NET.status||'Verbunden! Warte, bis der Host ein Spiel startet.')}</p>
       ${me>=0?`<p style="margin:0">Du spielst als <b style="color:${tcol(P[me].t)}">${esc(P[me].n)}</b> · ${esc(tname(P[me].t))}</p>`:queued?'<p style="margin:0">Du bist ab dem nächsten Spiel dabei.</p>':''}
-      <div class="olist">${P.map(p=>`<span class="op ${!p.uid||(NET.online||[]).includes(p.uid)?'on':''}" style="--tc:${tcol(p.t)}">${esc(p.n)}</span>`).join('')}</div>
+      <div class="players lobbyp" id="lobbyP">${P.map(p=>`<div class="pl ${picOf(p)?'img':''}" style="--tc:${tcol(p.t)}"><span class="pv" data-vid="${esc(p.id||'')}">${avHTML(p)}</span><span class="pin"><span class="pnb"><b>${esc(p.n)}${p.uid===MY.uid?' (du)':''}</b><small>${esc(tname(p.t))}</small></span>${p.uid?`<span class="dot ${(NET.online||[]).includes(p.uid)?'on':''}"></span>`:''}</span></div>`).join('')}</div>
+      <div class="row" style="justify-content:center"><button class="go" id="cProf">🖼️ Bild ändern</button><button class="${CAM.stream?'bad':'go'}" id="cCam">${CAM.stream?'📷 Kamera aus':'📷 Kamera an'}</button></div>
       <label class="sw"><span>Töne auf diesem Gerät</span><input type="checkbox" id="cSnd" ${MY.sound?'checked':''}></label><button class="ghost" id="cLeave">Raum verlassen</button></div>`;
-    $('cSnd').onchange=e=>{MY.sound=e.target.checked;G.set.sound=MY.sound;store.set('qs-client',MY)};
-    $('cLeave').onclick=()=>{NET.role=null;try{NET.peer.destroy()}catch(e){}NET.peer=null;NET.conn=null;clearTimeout(rcT);G=store.get('quizshow-v2',null)||JSON.parse(JSON.stringify(DEF));G.set={...DEF.set,...(G.set||{})};joinScreen('')};return}
+    $('cSnd').onchange=e=>{MY.sound=e.target.checked;G.set.sound=MY.sound;store.set('qs-client',MY)};$('cProf').onclick=()=>{const p=P[me]||{n:MY.name,t:MY.team};picPicker({...p,id:MY.uid},{who:'client'},pic=>{MY.pic=pic;store.set('qs-client',MY);PICS[MY.uid]=pic;send({t:'pic',pic});renderClient()},'Mein Profilbild')};
+    $('cCam').onclick=()=>{if(CAM.stream){MY.cam=false;store.set('qs-client',MY);camStop()}else{MY.cam=true;store.set('qs-client',MY);camStart(MY.uid)}};mountVideos();
+    $('cLeave').onclick=()=>{camStop(true);NET.role=null;try{NET.peer.destroy()}catch(e){}NET.peer=null;NET.conn=null;clearTimeout(rcT);G=store.get('quizshow-v2',null)||JSON.parse(JSON.stringify(DEF));G.set={...DEF.set,...(G.set||{})};joinScreen('')};return}
   const s=g(),M=GM();document.body.dataset.g=s.type;$('hub').classList.add('hide');$('game').classList.remove('hide');
   const old=$('cq'),val=old?old.value:'',foc=old&&document.activeElement===old;
   $('gwm').innerHTML=M.wm;$('title').textContent=s.over?'Endstand':M.title();$('cnt').textContent=M.count();$('stage').innerHTML=s.over?endHTML():M.stage();
@@ -1035,7 +1163,7 @@ function deco(k){if(!isGeo()){const P=P_(),em=[...new Set([TOPICS[tpKey()].e,...
   if(k==='flag')return ids.map(id=>flag(id)).join('');if(k==='duell')return ids.map((id,i)=>i%3?`<i style="background:${['#3e7bfa','#f97316','#e0569b','#9b6bff'][i%4]}66"></i>`:flag(id)).join('');return ids.slice(0,16).map(id=>flag(id)).join('')}
 function gdesc(k,d){if(isGeo())return d;const P=P_(),T=TOPICS[tpKey()].n;return{top:`Geheime Top-Listen wie „${P.top[0].t}“. Reihum Antworten nennen, Treffer leuchten auf.`,lms:`Alle Antworten einer Kategorie nennen, z. B. „${(P.lms[0]||{}).t}“. Wer am längsten durchhält, gewinnt.`,flag:`${P.who.length} Rätsel mit vier Hinweisen von schwer bis leicht. Je früher richtig, desto mehr Punkte.`,duell:`Wie Quizduell: Kategorie wählen, vier Antworten, alle antworten gleichzeitig – ${T}-Fragen.`,hol:`Mehr oder weniger? ${P.hol.map(h=>h.n).join(', ')}. Falsch kostet ein Leben.`}[k]||d}
 let hubDeco={};
-function renderHub(){if(!isGeo()&&!P_()){loadPack(tpKey()).then(renderHub);return}applyTopic();const run=store.get('quizshow-v2',{}).game||null;
+function renderHub(){if(!isGeo()&&!P_()){loadPack(tpKey()).then(renderHub);return}applyTopic();ensureIds();const run=store.get('quizshow-v2',{}).game||null;
   if(!run&&G.queue&&G.queue.length){for(const q of G.queue)if(G.players.length<12&&!G.players.some(p=>p.uid===q.uid))G.players.push(q);G.queue=[];saveRun(null)}
   if(hubDeco.tp!==tpKey()){hubDeco={tp:tpKey()};for(const[k]of ORDER)hubDeco[k]=deco(k)}
   const tot=Object.entries(G.total).filter(([,v])=>v).sort((a,b)=>b[1]-a[1]);
@@ -1043,7 +1171,8 @@ function renderHub(){if(!isGeo()&&!P_()){loadPack(tpKey()).then(renderHub);retur
   <div class="games">${ORDER.map(([k,c,d])=>`<button class="gc ${run&&run.type===k?'resume':''}" data-g="${k}" style="--ga:${c}"><div class="art"><div class="deco">${hubDeco[k]}</div><div class="wm">${GAMES[k].wm}</div></div><div class="tx"><b>${GAMES[k].name}</b><span>${gdesc(k,d)}</span></div></button>`).join('')}</div>
   ${netPanel()}
   <div class="cols"><div class="box2"><h3>Spieler &amp; Teams</h3><p class="note" style="margin:0">Spieler im selben Team sammeln gemeinsam Punkte. Für „jeder gegen jeden“ jedem ein eigenes Team geben.</p>
-    <div id="prows" style="display:grid;gap:8px">${G.players.map((p,i)=>`<div class="prow"><input data-pn="${i}" value="${esc(p.n)}" aria-label="Name Spieler ${i+1}" ${p.uid?`style="border-color:${NET.conns.has(p.uid)?'#22c55e':'#555'}" title="Online-Spieler"`:''}><select data-pt="${i}" aria-label="Team">${TEAMS.map(t=>`<option value="${t.k}" ${t.k===p.t?'selected':''}>${t.n}</option>`).join('')}</select><button class="ghost" data-pr="${i}" aria-label="Spieler entfernen" ${run?'disabled':''}>✕</button></div>`).join('')}</div>
+    <div id="prows" style="display:grid;gap:8px">${G.players.map((p,i)=>`<div class="prow"><button class="pav" data-pp="${i}" title="Profilbild wählen" style="--tc:${tcol(p.t)}"><span class="pv" data-vid="${esc(p.id)}">${avHTML(p)}</span></button><input data-pn="${i}" value="${esc(p.n)}" aria-label="Name Spieler ${i+1}" ${p.uid?`style="border-color:${NET.conns.has(p.uid)?'#22c55e':'#555'}" title="Online-Spieler"`:''}><select data-pt="${i}" aria-label="Team">${TEAMS.map(t=>`<option value="${t.k}" ${t.k===p.t?'selected':''}>${t.n}</option>`).join('')}</select>${p.uid?'':`<button class="ghost pcam ${CAM.id===p.id?'on':''}" data-pc="${i}" title="Live-Kamera für ${esc(p.n)}">📷</button>`}<button class="ghost" data-pr="${i}" aria-label="Spieler entfernen" ${run?'disabled':''}>✕</button></div>`).join('')}</div>
+    <p class="note" style="margin:0">Tippe auf das Bild, um ein Profilbild zu wählen (Discord, Upload, Foto, Minecraft). 📷 zeigt die Live-Kamera dieses PCs in der Karte des Spielers.</p>
     ${run?'<p class="note">Während ein Spiel läuft, kannst du Namen und Teams ändern. Zum Hinzufügen oder Entfernen erst das Spiel beenden.</p><button class="ghost" id="hEnd">Laufendes Spiel beenden</button>':`<button class="ghost" id="hAdd" ${G.players.length>=12?'disabled':''}>+ Spieler hinzufügen</button>`}</div>
     <div class="box2"><h3>Host-Einstellungen</h3>
       <label class="sw"><span>Vorschläge beim Tippen<small>Aus: nichts wird beim Tippen angezeigt, die Antwort wird erst nach Enter geprüft</small></span><input type="checkbox" id="setSugg" ${G.set.sugg?'checked':''}></label>
@@ -1053,17 +1182,19 @@ function renderHub(){if(!isGeo()&&!P_()){loadPack(tpKey()).then(renderHub);retur
   $('hub').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const k=b.dataset.g;if(run&&run.type===k){G.game=run;render();GM().resume?.();return}document.body.dataset.g=k;GAMES[k].setup()});
   $('hub').querySelectorAll('[data-pn]').forEach(e=>e.oninput=()=>{G.players[+e.dataset.pn].n=e.value;saveRun(run)});
   $('hub').querySelectorAll('[data-pt]').forEach(e=>e.onchange=()=>{G.players[+e.dataset.pt].t=e.value;saveRun(run)});
+  $('hub').querySelectorAll('[data-pp]').forEach(e=>e.onclick=()=>{const p=G.players[+e.dataset.pp];picPicker(p,{who:'host',id:p.id},pic=>{p.pic=pic;saveRun(run);sendPics();renderHub()},'Bild für '+(p.n||'Spieler'))});
+  $('hub').querySelectorAll('[data-pc]').forEach(e=>e.onclick=()=>{const p=G.players[+e.dataset.pc];if(CAM.id===p.id)camStop();else camStart(p.id)});
   $('hub').querySelectorAll('[data-pr]').forEach(e=>e.onclick=()=>{if(G.players.length<=1)return;G.players.splice(+e.dataset.pr,1);save();renderHub()});
-  if($('hAdd'))$('hAdd').onclick=()=>{G.players.push({n:'Spieler '+(G.players.length+1),t:TEAMS[G.players.length%TEAMS.length].k});save();renderHub()};
+  if($('hAdd'))$('hAdd').onclick=()=>{G.players.push({n:'Spieler '+(G.players.length+1),t:TEAMS[G.players.length%TEAMS.length].k,id:'L'+Math.random().toString(36).slice(2,10)});save();renderHub()};
   if($('hEnd'))$('hEnd').onclick=()=>{G.game=null;save();renderHub()};
   if($('hResume'))$('hResume').onclick=()=>{G.game=run;render();GM().resume?.()};
   if($('hReset'))$('hReset').onclick=()=>{G.total={};saveRun(run);renderHub()};
-  bindNet();$('hTopic').onclick=topicPicker;
+  bindNet();$('hTopic').onclick=topicPicker;mountVideos();
   $('setSugg').onchange=e=>{G.set.sugg=e.target.checked;saveRun(run)};$('setCheat').onchange=e=>{G.set.cheat=e.target.checked;saveRun(run)};$('setSound').onchange=e=>{G.set.sound=e.target.checked;saveRun(run)}}
 function saveRun(run){G.game=run;save();G.game=null}
 
-window.QS={gen:(k,lv)=>genQ(k,lv,{usedIds:[]}),mcx:()=>MCX(),whoName:()=>P_().who[g().qs[g().qi]].n,get G(){return G},set G(v){G=v},render:()=>render(),closePop:()=>closePop()};
-fetch('data.json').then(r=>r.json()).then(d=>{D=d;for(const c of d.countries)C[c.id]=c;CAND=d.countries.map(c=>({id:c.id,name:c.de,flag:c.id,keys:keysOf(c.id)}));
+window.QS={dbg:()=>({vids:[...VIDS.keys()],live:document.querySelectorAll('.pv.live').length,playing:[...document.querySelectorAll('.pv.live video')].filter(v=>!v.paused&&v.videoWidth>0).length,cams:[...CAMS],calls:CAM.calls.size}),gen:(k,lv)=>genQ(k,lv,{usedIds:[]}),mcx:()=>MCX(),whoName:()=>P_().who[g().qs[g().qi]].n,get G(){return G},set G(v){G=v},render:()=>render(),closePop:()=>closePop()};
+fetch('data.json').then(r=>r.json()).then(async d=>{D=d;await discordReturn();ensureIds();for(const c of d.countries)C[c.id]=c;CAND=d.countries.map(c=>({id:c.id,name:c.de,flag:c.id,keys:keysOf(c.id)}));
   $('modOv').addEventListener('transitionend',()=>{});
   const hc=(location.hash.match(/^#([A-Za-z0-9]{5})$/)||[])[1];
   if(hc){const m=store.get('qs-client',{});if(m.code===hc.toUpperCase()&&m.name&&canNet())clientStart(m.code,m.name,m.team);else joinScreen(hc.toUpperCase());return}
