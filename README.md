@@ -1,6 +1,6 @@
 # Geo Quizshow
 
-Fünf Länder-Quizspiele für den Spieleabend: Top 100, Last Man Standing, Flaggen-Quiz, Quiz Duell und Higher or Lower.
+Quizshow für den Spieleabend mit sieben Themen (Geo, Gaming, Sport, F1, Fußball, Roblox, YouTube) und fünf Spielen: Top 100, Last Man Standing, Flaggen-Quiz bzw. Wer ist das?, Quiz Duell und Higher or Lower.
 
 **Spielen:** https://raelennart.github.io/geo-quizshow/
 

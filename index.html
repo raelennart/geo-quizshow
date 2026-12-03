@@ -104,6 +104,24 @@ input,select,textarea{background:#0b0f2c;border:1px solid var(--line);border-rad
 .mc{position:relative;display:grid;gap:4px;align-content:start;padding:14px;border-radius:16px;background:#141a42;border:2px solid var(--line);cursor:pointer;transition:transform .15s,border-color .15s}
 .mc:hover{transform:translateY(-2px)}.mc input{position:absolute;opacity:0;pointer-events:none}.mc .mi{font-size:28px;line-height:1}.mc b{font:20px "Lilita One",Rubik}.mc small{color:var(--mute);font-size:13px;line-height:1.35}
 .mc.on{border-color:var(--acc);background:linear-gradient(170deg,color-mix(in srgb,var(--acc) 24%,#141a42),#141a42);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent)}
+/* Themen */
+.hero .wm.tsw{display:block;padding:0;margin:0 0 8px;background:linear-gradient(180deg,#fff 35%,color-mix(in srgb,var(--tacc,var(--acc)) 45%,#fff));-webkit-background-clip:text;background-clip:text;border:0;min-height:0;cursor:pointer;text-align:left;filter:drop-shadow(0 3px 0 var(--tacc,var(--acc))) drop-shadow(0 6px 0 #0008) drop-shadow(0 0 22px color-mix(in srgb,var(--tacc,var(--acc)) 50%,transparent));transition:transform .2s}
+.hero .wm.tsw:hover{transform:rotate(-3deg) scale(1.04)}
+.hero .wm.tsw small{display:flex;align-items:center;gap:12px}
+.tsa{font:700 14px Rubik;letter-spacing:.04em;text-transform:none;-webkit-text-fill-color:#fff;color:#fff;padding:6px 12px;border-radius:999px;background:var(--tacc,var(--acc));filter:none;transform:rotate(3deg);box-shadow:0 3px 0 #0006;white-space:nowrap}
+.tpk{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.tpc{display:grid;gap:4px;justify-items:start;text-align:left;padding:16px;border-radius:20px;border:2px solid color-mix(in srgb,var(--tc) 55%,transparent);background:radial-gradient(120% 100% at 0% 0%,color-mix(in srgb,var(--tc) 40%,#141a42),#121737);box-shadow:0 6px 0 color-mix(in srgb,var(--tc) 30%,#05071a);transition:transform .15s}
+.tpc:hover{transform:translateY(-4px)}.tpc.on{box-shadow:0 0 0 3px var(--tc),0 6px 0 color-mix(in srgb,var(--tc) 30%,#05071a),0 0 30px color-mix(in srgb,var(--tc) 50%,transparent)}
+.tpc .te{font-size:40px;line-height:1}.tpc b{font:24px "Lilita One",Rubik;text-transform:uppercase}.tpc small{color:#c9cdf5;font-size:13px;line-height:1.35}
+body[data-topic]:not([data-topic=geo]) .lights{background:radial-gradient(40% 50% at 15% 0%,color-mix(in srgb,var(--tacc) 22%,transparent),transparent 70%),radial-gradient(40% 50% at 85% 0%,color-mix(in srgb,var(--tacc) 16%,transparent),transparent 70%)}
+.emo{font-size:clamp(16px,1.6vw,22px);line-height:1;flex:none}
+.tile .sq .emo{font-size:40px}
+.pe{font-size:64px;line-height:1;filter:drop-shadow(0 6px 12px #0008)}
+.hemo{font-size:clamp(64px,9vw,110px);line-height:1;filter:drop-shadow(0 8px 16px #0009)}
+.hc.wh{aspect-ratio:auto;min-height:clamp(150px,24vh,260px)}
+.hc .hx{font:600 clamp(15px,1.6vw,21px)/1.3 Rubik;text-align:center;text-wrap:balance}
+.ans .ae{margin-right:12px}
+.deco i.de{display:grid;place-items:center;font-style:normal;font-size:22px;background:#ffffff12}
 /* Quiz Duell – Quizduell-Modus */
 .qd{display:grid;gap:14px;max-width:1120px;margin:0 auto;width:100%}
 .qd i[style*="--tc"]{flex:none;width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;font:15px "Lilita One",Rubik;font-style:normal;color:#fff;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--tc) 60%,#fff),var(--tc) 60%,color-mix(in srgb,var(--tc) 60%,#000));box-shadow:0 2px 0 #0006,0 0 0 2px #0a0e2a}
@@ -318,6 +336,44 @@ const save=()=>{if(NET.role==='client')return;store.set('quizshow-v2',G);push()}
 const snap=()=>{hist.push(JSON.stringify(G));if(hist.length>80)hist.shift()};
 const g=()=>G.game, GM=()=>GAMES[G.game.type];
 
+
+/* ---------- Themen ---------- */
+const TOPICS={geo:{n:'Geo',e:'🌍',c:'#ffc83d',d:'Länder, Flaggen, Hauptstädte, Umrisse'},
+  gaming:{n:'Gaming',e:'🎮',c:'#a26bff',d:'Videospiele, Konsolen, Pokémon & Co.'},
+  sport:{n:'Sport',e:'🏅',c:'#f97316',d:'Olympia, NBA, Tennis, NFL – ohne Fußball und F1'},
+  f1:{n:'F1',e:'🏎️',c:'#ff3b3b',d:'Fahrer, Teams, Strecken, Rekorde'},
+  fussball:{n:'Fußball',e:'⚽',c:'#2fd47a',d:'Bundesliga, Champions League, Rekorde, Transfers'},
+  roblox:{n:'Roblox',e:'🧱',c:'#3ea0ff',d:'Die größten Roblox-Spiele und ihre Geschichten'},
+  yt:{n:'YouTube',e:'▶️',c:'#ff2d55',d:'YouTuber, Streamer, Abozahlen'}};
+const PACKS={};
+const tpKey=()=>(G&&G.game&&G.game.tp)||(G&&G.set&&G.set.topic)||'geo';
+const isGeo=()=>tpKey()==='geo';
+const P_=()=>PACKS[tpKey()];
+const ico=it=>it.flag?flag(it.flag):it.e?`<span class="emo">${it.e}</span>`:'';
+function loadPack(k){if(!k||k==='geo')return Promise.resolve(null);if(PACKS[k])return Promise.resolve(PACKS[k]);return fetch('t_'+k+'.json').then(r=>r.json()).then(p=>(PACKS[k]=prepPack(p,k)))}
+function prepPack(p,key){const all=new Map(),add=(n,al)=>{const k=norm(n);if(k&&!all.has(k))all.set(k,{name:n,keys:[n,...(al||[])].map(norm).filter(Boolean)})};
+  p.top.forEach(l=>l.i.forEach(x=>add(x[0],x[2])));p.lms.forEach(l=>l.i.forEach(x=>add(x[0],x[1])));p.who.forEach(w=>add(w.n,w.a));p.hol.forEach(h=>h.i.forEach(x=>add(x[0])));
+  p.names=[...all.values()];
+  const wp=p.who.map((w,i)=>({name:w.n,keys:[w.n,...(w.a||[])].map(norm),wi:i,e:w.e}));const have=new Set(wp.flatMap(x=>x.keys));
+  p.whoPool=[...wp,...p.names.filter(x=>!x.keys.some(k=>have.has(k))).map(x=>({...x,wi:-1}))];
+  const X={};
+  for(const[k,c]of Object.entries(p.mc))X[k]={n:c.n,i:c.i,c:c.c,d:c.d,mk(lv,s){const Q=c.q.map((q,i)=>({q,i})).filter(o=>!s.usedIds.includes(k+':'+o.i));let C2=Q.filter(o=>o.q[5]===lv);if(!C2.length)C2=Q.filter(o=>Math.abs(o.q[5]-lv)<=1);if(!C2.length)C2=Q;if(!C2.length)C2=c.q.map((q,i)=>({q,i}));
+    const o=pick(C2);s.usedIds.push(k+':'+o.i);const q=o.q;return mkQ({q:q[0],m:null,x:q[6]||''},q[1],[q[2],q[3],q[4]],t=>({t}))}};
+  p.hol.forEach((h,hi)=>{if(!h.mq)return;X['hol'+hi]={n:h.mn||h.n,i:h.e||'📊',c:h.c||'#2fb36a',d:h.md||h.q,mk(lv,s){const R=[1.8,1.3,1.1][lv],I=h.i;
+    for(let t=0;;t++){const four=shuffle(I.slice()).slice(0,4),srt=[...four].sort((a,b)=>b[1]-a[1]),most=!h.lq||Math.random()<.7,r=most?srt[0][1]/srt[1][1]:srt[2][1]/srt[3][1];
+      if((r>=R&&r<R*10&&new Set(four.map(x=>x[1])).size===4)||t>300){const cor=most?srt[0]:srt[3];return mkQ({q:most?h.mq:h.lq,m:null,x:srt.map(x=>`${x[0]}: ${hnum(x[1])} ${h.u}`).join(' · ')},cor,four.filter(x=>x!==cor),x=>({t:x[0]}))}}}}});
+  if(p.who.length>=8)X.who={n:p.whoName||'Wer ist gemeint?',i:'🕵️',c:'#14b8c4',d:'Ein Hinweis – vier Namen',mk(lv,s){const W=p.who.map((w,i)=>({w,i})).filter(o=>!s.usedIds.includes('w:'+o.i));const o=pick(W.length?W:p.who.map((w,i)=>({w,i})));s.usedIds.push('w:'+o.i);
+    const same=p.who.filter(x=>x!==o.w&&x.k===o.w.k),oth=p.who.filter(x=>x!==o.w&&x.k!==o.w.k);const ds=shuffle(same).slice(0,3);while(ds.length<3)ds.push(...shuffle(oth).slice(0,3-ds.length));
+    return mkQ({q:`Wer oder was ist gemeint? ${o.w.h[[3,2,1][lv]]}`,m:null,x:`Gesucht war: ${o.w.n}`},o.w,ds,x=>({t:x.n}))}};
+  p.MCC=X;p.key=key;return p}
+const hnum=v=>Number(v).toLocaleString('de-DE',{maximumFractionDigits:2});
+function setTopic(k){if(!TOPICS[k])return;loadPack(k).then(()=>{G.set.topic=k;applyTopic();save();hubDeco={};renderHub();toast(`Thema: ${TOPICS[k].e} ${TOPICS[k].n}`,0,1)}).catch(()=>toast('Thema konnte nicht geladen werden',1,1))}
+function applyTopic(){const k=(G.set&&G.set.topic)||'geo';document.body.dataset.topic=k;document.body.style.setProperty('--tacc',TOPICS[k].c)}
+function topicPicker(){const cur=(G.set&&G.set.topic)||'geo';modal(`<div class="panel"><div><h2>Thema wählen</h2><p class="note">Alle fünf Spiele gibt es in jedem Thema – mit eigenen Listen, Rätseln und Fragen.${G.game||store.get('quizshow-v2',{}).game?' Ein laufendes Spiel behält sein Thema.':''}</p></div>
+  <div class="tpk">${Object.entries(TOPICS).map(([k,t])=>`<button class="tpc ${k===cur?'on':''}" data-tp="${k}" style="--tc:${t.c}"><span class="te">${t.e}</span><b>${t.n}</b><small>${t.d}</small></button>`).join('')}</div>
+  <div class="row"><button class="ghost" id="mClose">Schließen</button></div></div>`);
+  $('mClose').onclick=closeModal;$('mod').querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{closeModal();setTopic(b.dataset.tp)})}
+
 /* ---------- Gemeinsame Helfer ---------- */
 const flag=(id,cls='')=>id&&D.flags[id]?`<img src="${D.flags[id]}" alt="" class="${cls}">`:'';
 const outline=(id,cls='ol')=>C[id]&&C[id].o?`<svg class="${cls}" viewBox="0 0 200 200"><path d="${esc(C[id].o)}"/></svg>`:'';
@@ -325,12 +381,12 @@ const alive=i=>!g().l||g().l[i]>0;
 const aliveN=()=>G.players.filter((p,i)=>alive(i)).length;
 function nextTurn(){const n=G.players.length;for(let s=1;s<=n;s++){const i=(g().turn+s)%n;if(alive(i)){g().turn=i;return}}}
 function award(pi,p,bonus){const t=G.players[pi].t,s=g();s.pts[t]=(s.pts[t]||0)+p;G.total[t]=(G.total[t]||0)+p;if(p>0&&!bonus){s.hits=s.hits||{};s.hits[pi]=(s.hits[pi]||0)+1}}
-function newState(type,extra,lives){return{type,turn:0,pts:{},hits:{},l:lives?G.players.map(()=>lives):null,...extra}}
+function newState(type,extra,lives){return{type,tp:(G.set&&G.set.topic)||'geo',turn:0,pts:{},hits:{},l:lives?G.players.map(()=>lives):null,...extra}}
 let tT=0;function toast(m,bad,local){if(!local)bcast({t:'toast',m,bad});const t=$('toast');t.textContent=m;t.className='toast on'+(bad?' bad':'');clearTimeout(tT);tT=setTimeout(()=>t.className='toast'+(bad?' bad':''),2800)}
 let AC=null;function beep(kind){bcast({t:'beep',kind});if(!G.set.sound)return;try{AC=AC||new AudioContext();const t=AC.currentTime,o=AC.createOscillator(),v=AC.createGain();const S={ok:['triangle',660,990,.45],bad:['sawtooth',190,140,.4],buzz:['square',520,520,.22],tick:['sine',880,880,.06]}[kind];o.type=S[0];o.frequency.setValueAtTime(S[1],t);o.frequency.setValueAtTime(S[2],t+.12);v.gain.setValueAtTime(kind==='tick'?.06:.16,t);v.gain.exponentialRampToValueAtTime(.001,t+S[3]);o.connect(v).connect(AC.destination);o.start(t);o.stop(t+S[3]+.05)}catch(e){}}
 function shake(){const b=$('box');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}
-let popT=0;function showPop(d){bcast({t:'pop',d});const{tag,name,fl,v,pi,p}=d,pl=G.players[pi];if(!pl)return;$('pop').style.setProperty('--tc',tcol(pl.t));
-  $('pop').innerHTML=`<span class="rk">${esc(tag)}</span><h2>${esc(name)}</h2>${fl?flag(fl):''}<div class="v">${esc(v||'')}</div><span class="chip" style="--tc:${tcol(pl.t)}"><i></i>${esc(pl.n)} · +${p}</span>`;
+let popT=0;function showPop(d){bcast({t:'pop',d});const{tag,name,fl,e,v,pi,p}=d,pl=G.players[pi];if(!pl)return;$('pop').style.setProperty('--tc',tcol(pl.t));
+  $('pop').innerHTML=`<span class="rk">${esc(tag)}</span><h2>${esc(name)}</h2>${fl?flag(fl):e?`<div class="pe">${e}</div>`:''}<div class="v">${esc(v||'')}</div><span class="chip" style="--tc:${tcol(pl.t)}"><i></i>${esc(pl.n)} · +${p}</span>`;
   $('popOv').classList.add('on');clearTimeout(popT);popT=setTimeout(closePop,2300)}
 function closePop(){$('popOv').classList.remove('on');if(NET.role==='client'){$('cq')?.focus()}else if(!$('q').disabled)$('q').focus()}
 function modal(html){$('mod').innerHTML=html;$('modOv').classList.add('on')}
@@ -374,6 +430,8 @@ $('players').addEventListener('click',e=>{const b=e.target.closest('[data-pi]');
 
 /* ---------- Listen (Top 100 + Last Man Standing) ---------- */
 function getList(key){
+  if(key[0]==='p'&&(key[1]==='t'||key[1]==='l')){const p=P_();if(!p)return null;const T=key[1]==='t',L=(T?p.top:p.lms)[+key.slice(2)];if(!L)return null;
+    return{title:L.t,source:'Quelle: '+L.s,items:L.i.map(x=>T?{name:x[0],v:x[1]||'',keys:[x[0],...(x[2]||[])].map(norm).filter(Boolean),flag:x[3]||null,e:x[4]||null}:{name:x[0],v:'',keys:[x[0],...(x[1]||[])].map(norm).filter(Boolean),flag:x[2]||null,e:x[3]||null}),countries:false,extra:p.names}}
   if(key[0]==='t'){const L=D.lists[+key.slice(1)];if(!L)return null;return{title:L.title,source:'Quelle: '+L.source,items:L.items.map(it=>({name:C[it.id].de,flag:it.id,v:it.v,keys:keysOf(it.id)})),countries:true}}
   if(key[0]==='l'){const L=D.lms[+key.slice(1)];if(!L)return null;return{title:L.title,source:'Quelle: '+L.source,items:L.ids.map(id=>({name:C[id].de,flag:id,v:C[id].reg,keys:keysOf(id)})),countries:true}}
   const L=custom.find(c=>c.key===key);if(!L)return null;
@@ -381,7 +439,7 @@ function getList(key){
   return{title:L.title,source:'Eigene Liste',items,countries:items.filter(i=>i.flag).length>=items.length/2}}
 const keysOf=id=>[C[id].de,...C[id].alt].map(norm);
 function countryByName(n){const k=norm(n);return k?D.countries.find(c=>keysOf(c.id).includes(k)):null}
-function listChoices(prefix){const base=prefix==='t'?D.lists.map((l,i)=>({key:'t'+i,title:l.title,sub:l.source})):D.lms.map((l,i)=>({key:'l'+i,title:l.title,sub:l.ids.length+' Antworten'}));
+function listChoices(prefix){const tp=P_();const base=!isGeo()&&tp?(prefix==='t'?tp.top.map((l,i)=>({key:'pt'+i,title:l.t,sub:l.i.length+' Plätze · '+l.s})):tp.lms.map((l,i)=>({key:'pl'+i,title:l.t,sub:l.i.length+' Antworten'}))):prefix==='t'?D.lists.map((l,i)=>({key:'t'+i,title:l.title,sub:l.source})):D.lms.map((l,i)=>({key:'l'+i,title:l.title,sub:l.ids.length+' Antworten'}));
   return[...base,...custom.map(c=>({key:c.key,title:c.title,sub:c.items.length+' Einträge · eigene Liste',own:true}))]}
 
 const PLAYS={classic:{n:'Klassisch',i:'🎯',d:'Reihum eine Antwort. Falsch kostet ein Leben.'},
@@ -389,10 +447,11 @@ const PLAYS={classic:{n:'Klassisch',i:'🎯',d:'Reihum eine Antwort. Falsch kost
   ziel:{n:'Zielbereich',i:'🔦',d:'Ein Bereich leuchtet auf, z. B. Platz 31–40. Treffer darin zählen doppelt.'},
   leiter:{n:'Leiter',i:'🪜',d:'Jede Antwort muss weiter unten stehen als die letzte. Sonst Leben weg und die Leiter startet neu.'}};
 function listGame(kind){const isTop=kind==='top';let cur=null,curKey=null;
-  const load=()=>{const s=g();const ck=s.sel[s.gi]+'|'+(s.size||0);if(curKey===ck&&cur)return cur;curKey=ck;cur=getList(s.sel[s.gi]);if(!cur)return null;
+  const load=()=>{const s=g();const ck=(s.tp||'geo')+'|'+s.sel[s.gi]+'|'+(s.size||0);if(curKey===ck&&cur)return cur;curKey=ck;cur=getList(s.sel[s.gi]);if(!cur)return null;
     if(isTop&&s.size&&cur.items.length>s.size)cur.items=cur.items.slice(0,s.size);
     const P=cur.items.map((it,i)=>({name:it.name,flag:it.flag,keys:it.keys,idx:i}));
     if(cur.countries){const have=new Set(cur.items.map(i=>i.flag));for(const c of D.countries)if(!have.has(c.id))P.push({name:c.de,flag:c.id,keys:keysOf(c.id),idx:-1})}
+    if(cur.extra){const have=new Set(P.flatMap(x=>x.keys));for(const x of cur.extra)if(!x.keys.some(k=>have.has(k)))P.push({name:x.name,keys:x.keys,idx:-1})}
     cur.pool=P;return cur};
   const play=()=>isTop?(g().play||'classic'):'classic';
   const bandW=()=>{const n=load().items.length;return n>=50?10:5};
@@ -411,7 +470,7 @@ function listGame(kind){const isTop=kind==='top';let cur=null,curKey=null;
   const endSprint=why=>{const s=g();if(!s.go)return;snap();s.go=false;timerStart(0);const pi=s.turn;s.sd=(s.sd||0)+1;s.best=s.best||{};s.best[pi]=s.sc||0;
     beep(why==='time'?'bad':'buzz');toast(`${why==='time'?'Zeit um! ':''}${G.players[pi].n} hat im Sprint ${s.sc||0} gefunden`);
     if(s.sd>=G.players.length){s.revealed=true;setTimeout(()=>toast('Alle hatten ihren Sprint – Auflösung!'),1400)}else nextTurn();render()};
-  const cell=(it,i,cls,extra='')=>`<div class="c ${cls}" ${extra} title="${esc(it.name+(it.v?' – '+it.v:''))}"><span class="n">${i+1}</span>${flag(it.flag)}<span class="t"><b>${esc(it.name)}</b>${it.v?`<small>${esc(shortV(it.v))}</small>`:''}</span>`;
+  const cell=(it,i,cls,extra='')=>`<div class="c ${cls}" ${extra} title="${esc(it.name+(it.v?' – '+it.v:''))}"><span class="n">${i+1}</span>${ico(it)}<span class="t"><b>${esc(it.name)}</b>${it.v?`<small>${esc(shortV(it.v))}</small>`:''}</span>`;
   const modeBar=()=>{const s=g(),L=load(),p=play();if(!isTop||p==='classic'||s.revealed)return'';const nm=esc(G.players[s.turn]?.n||'');
     if(p==='sprint')return`<div class="mbar"><span class="mchip">⚡ Sprint</span>${s.go?`<span><b>${nm}</b> sprintet · <b>${s.sc||0}</b> gefunden</span>`:`<span>Als Nächstes: <b>${nm}</b> – bereit?</span>`}<span class="mx">${(s.sd||0)+1}/${G.players.length}</span></div>`;
     if(p==='ziel'&&s.band!=null){const w=bandW();return`<div class="mbar"><span class="mchip">🔦 Zielbereich</span><span>Platz <b>${s.band+1}–${Math.min(s.band+w,L.items.length)}</b> zählt doppelt</span></div>`}
@@ -420,7 +479,7 @@ function listGame(kind){const isTop=kind==='top';let cur=null,curKey=null;
     name:isTop?'Top 100':'Last Man Standing',wm:isTop?'Top <b style="color:var(--acc)">100</b>':'Last Man<small>Standing</small>',input:true,
     pool:()=>load().pool,
     lock:()=>play()==='sprint'&&!g().go,
-    setup(){const s0={sel:isTop?['t0','t1','t2','t3']:['l0','l6','l13','l14'],lives:isTop?10:3,timer:isTop?0:20,mode:'rank',play:'classic',size:100,...store.get('setup-'+kind,{})};const sel=new Set(s0.sel);let pl=s0.play;
+    setup(){const SK='setup-'+kind+(isGeo()?'':'-'+tpKey()),ch=listChoices(isTop?'t':'l'),valid=new Set(ch.map(l=>l.key));const s0={sel:isGeo()?(isTop?['t0','t1','t2','t3']:['l0','l6','l13','l14']):ch.slice(0,isTop?3:4).map(l=>l.key),lives:isTop?10:3,timer:isTop?0:20,mode:'rank',play:'classic',size:100,...store.get(SK,{})};s0.sel=s0.sel.filter(k=>valid.has(k));if(!s0.sel.length)s0.sel=ch.slice(0,isTop?3:4).map(l=>l.key);const sel=new Set(s0.sel);let pl=s0.play;
       const draw=()=>{modal(`<div class="panel"><div><h2>${isTop?'Top 100':'Last Man Standing'} einrichten</h2><p class="note">${isTop?'Begriffe aus einer geheimen Top-Liste nennen. Treffer werden aufgedeckt.':'Reihum alle Antworten einer Kategorie nennen. Wer falsch liegt oder zu lange braucht, verliert ein Leben – der Letzte gewinnt.'} Jede gewählte Liste ist ein Spiel.</p></div>
         ${isTop?`<section><h3>Spielmodus</h3><div class="modes">${Object.entries(PLAYS).map(([k,m])=>`<label class="mc ${k===pl?'on':''}"><input type="radio" name="pl" value="${k}" ${k===pl?'checked':''}><span class="mi">${m.i}</span><b>${m.n}</b><small>${m.d}</small></label>`).join('')}</div></section>`:''}
         <section><h3>Listen</h3><div class="lists">${listChoices(isTop?'t':'l').map(l=>`<label class="li"><input type="checkbox" data-k="${esc(l.key)}" ${sel.has(l.key)?'checked':''}><span>${esc(l.title)}<small>${esc(l.sub)}</small></span>${l.own?`<button class="ghost x" data-del="${esc(l.key)}" title="Liste löschen">✕</button>`:''}</label>`).join('')}</div></section>
@@ -439,21 +498,21 @@ function listGame(kind){const isTop=kind==='top';let cur=null,curKey=null;
         $('mClose').onclick=closeModal;
         $('mStart').onclick=()=>{const order=listChoices(isTop?'t':'l').map(l=>l.key).filter(k=>sel.has(k));if(!order.length){toast('Mindestens eine Liste wählen',1);return}
           keep();const sp=pl==='sprint',lives=sp?null:Math.max(1,Math.min(99,s0.lives||3));
-          const o={...s0,sel:order,play:isTop?pl:'classic',lives:lives||s0.lives,timer:Math.max(0,Math.min(600,s0.timer||0)),sprintT:Math.max(10,Math.min(600,s0.sprintT||60)),mode:isTop?s0.mode:'flat',size:isTop?s0.size:0};store.set('setup-'+kind,o);closeModal();
+          const o={...s0,sel:order,play:isTop?pl:'classic',lives:lives||s0.lives,timer:Math.max(0,Math.min(600,s0.timer||0)),sprintT:Math.max(10,Math.min(600,s0.sprintT||60)),mode:isTop?s0.mode:'flat',size:isTop?s0.size:0};store.set(SK,o);closeModal();
           const st=newState(kind,{sel:order,gi:0,found:{},revealed:false,timer:sp?o.sprintT:o.timer,mode:o.mode,lives:lives,play:o.play,size:o.size,band:null,lad:-1,go:false,sd:0,sc:0},lives);
           startGame(st);if(o.play==='ziel'){newBand();render()}}};draw()},
     title:()=>{const s=g(),L=load();if(!L)return'Liste fehlt';const n=L.items.length;return(isTop&&s.size&&s.size<100?`Top ${n}: `:'')+L.title},
     count:()=>`Spiel ${g().gi+1}/${g().sel.length}`+(isTop&&play()!=='classic'?' · '+PLAYS[play()].n:''),
     src:()=>load()?.source+(isTop?' · Punkte: '+(g().mode==='rank'?'Platzierung':'10 pro Treffer')+(play()==='ziel'?', im Zielbereich doppelt':''):' · 10 Punkte pro Treffer, +50 für den Letzten'),
     stage(){const s=g(),L=load();if(!L)return'<p>Liste nicht gefunden.</p>';const n=L.items.length;
-      if(isTop){const rows=n>50?13:n>25?10:5,p=play();let h=modeBar()+`<div class="board ${p!=='classic'&&!s.revealed?'m-'+p:''}" data-wm="TOP&#10;${n}" style="grid-template-rows:repeat(${rows},minmax(28px,1fr))${modeBar()?';height:clamp(460px,60vh,740px)':''}">`;
+      if(isTop){const rows=n>50?13:n>25?10:5,p=play();let h=modeBar()+`<div class="board ${p!=='classic'&&!s.revealed?'m-'+p:''}" data-wm="${isGeo()?'TOP':esc(TOPICS[tpKey()].n.toUpperCase())}&#10;${n}" style="grid-template-rows:repeat(${rows},minmax(28px,1fr))${modeBar()?';height:clamp(460px,60vh,740px)':''}">`;
         L.items.forEach((it,i)=>{const pi=s.found[i],pl=G.players[pi];let z=inBand(i)&&!s.revealed?' z':'';if(p==='leiter'&&!s.revealed&&i<=s.lad)z+=' dim';if(p==='leiter'&&!s.revealed&&i===s.lad)z+=' lad';
           if(pl)h+=cell(it,i,'f'+z,`style="--tc:${tcol(pl.t)}"`)+`<span class="a">${esc(pl.n.slice(0,1).toUpperCase())}</span></div>`;
           else if(s.revealed)h+=cell(it,i,'r',`style="--i:${i}"`)+'</div>';
           else h+=`<div class="c${z}"><span class="n">${i+1}</span>${z.includes(' z')?'<span class="zx">×2</span>':''}</div>`});return h+'</div>'}
       return`<div class="tiles">${L.items.map((it,i)=>{const pi=s.found[i],p=G.players[pi];
-        if(p)return`<div class="tile f" style="--tc:${tcol(p.t)}"><div class="sq">${it.flag?flag(it.flag):`<span>${esc(it.name)}</span>`}</div>${esc(it.name)}</div>`;
-        if(s.revealed)return`<div class="tile r" style="--i:${i}"><div class="sq">${it.flag?flag(it.flag):`<span>${esc(it.name)}</span>`}</div>${esc(it.name)}</div>`;
+        if(p)return`<div class="tile f" style="--tc:${tcol(p.t)}"><div class="sq">${it.flag?flag(it.flag):it.e?`<span class="emo">${it.e}</span>`:`<span>${esc(it.name)}</span>`}</div>${esc(it.name)}</div>`;
+        if(s.revealed)return`<div class="tile r" style="--i:${i}"><div class="sq">${it.flag?flag(it.flag):it.e?`<span class="emo">${it.e}</span>`:`<span>${esc(it.name)}</span>`}</div>${esc(it.name)}</div>`;
         return`<div class="tile"><div class="sq">?</div>&nbsp;</div>`}).join('')}</div>`},
     acts(){const s=g();if(s.revealed)return`<button class="go" data-act="next">${s.gi+1<s.sel.length?'Nächstes Spiel →':'Endstand'}</button>`;
       if(play()==='sprint')return s.go?`<button class="bad" data-act="stop">Sprint beenden</button><button class="ghost" data-act="reveal">Auflösen</button>`:`<button class="go big2" data-act="go">▶ Sprint starten: ${esc(G.players[s.turn]?.n||'')}</button><button data-act="skip">Überspringen</button><button class="ghost" data-act="reveal">Auflösen</button>`;
@@ -466,7 +525,7 @@ function listGame(kind){const isTop=kind==='top';let cur=null,curKey=null;
         if(p==='leiter'&&hit.idx<=s.lad){snap();wrong(`${hit.name} steht auf Platz ${hit.idx+1} – zu weit oben`);return}
         snap();const pi=s.turn,pt=pts(hit.idx),dbl=inBand(hit.idx);s.found[hit.idx]=pi;award(pi,pt);beep('ok');const it=load().items[hit.idx];
         if(p==='sprint'){s.sc=(s.sc||0)+1;toast(`✓ ${it.name} · #${hit.idx+1} · +${pt}`);render()}
-        else{showPop({tag:(isTop?'#'+(hit.idx+1):'✓')+(dbl?' · ×2':''),name:it.name,fl:it.flag,v:it.v,pi,p:pt});if(p==='leiter'){s.lad=hit.idx;ladderCheck()}nextTurn();turnMoved();render();restartT()}
+        else{showPop({tag:(isTop?'#'+(hit.idx+1):'✓')+(dbl?' · ×2':''),name:it.name,fl:it.flag,e:it.e,v:it.v,pi,p:pt});if(p==='leiter'){s.lad=hit.idx;ladderCheck()}nextTurn();turnMoved();render();restartT()}
         if(Object.keys(s.found).length>=load().items.length){timerStart(0);s.go=false;setTimeout(()=>toast('Alles gefunden! 🎉'),2500)}}
       else if(p==='sprint'){beep('bad');shake();toast(`„${hit?hit.name:raw}“ ist nicht dabei`,1)}
       else{snap();wrong(hit?`${hit.name} ist nicht dabei`:`„${raw}“ ist nicht dabei`)}},
@@ -483,15 +542,21 @@ function listGame(kind){const isTop=kind==='top';let cur=null,curKey=null;
 /* ---------- Flaggen-Quiz mit 4 Hinweisen ---------- */
 const DIFF={leicht:[0,60],mittel:[0,120],schwer:[0,999],exoten:[100,999]};
 const byFame=(r,needO)=>D.countries.filter(c=>c.fame>=r[0]&&c.fame<r[1]&&(!needO||c.o));
-const GAMES_FLAG={name:'Flaggen-Quiz',wm:'Flaggen<small>Quiz</small>',input:true,buzzKeys:true,
-  setup(){const s0=store.get('setup-flag',{n:20,diff:'mittel'});
+const GAMES_FLAG={get name(){return isGeo()?'Flaggen-Quiz':'Wer ist das?'},get wm(){return isGeo()?'Flaggen<small>Quiz</small>':'Wer ist<small>das?</small>'},input:true,buzzKeys:true,
+  pool(){return isGeo()?CAND:P_().whoPool},
+  setup(){if(!isGeo()){const P=P_(),n0=store.get('setup-who',{n:15}).n;
+      modal(`<div class="panel"><div><h2>Wer ist das? einrichten</h2><p class="note">Vier Hinweise nacheinander, vom schweren zum leichten. Hinweis 1 bringt 4 Punkte, Hinweis 4 nur noch 1. Wer es weiß, buzzert – du klickst den Spieler an (oder drückst seine Zahl) und tippst seine Antwort ein. Falsch geraten heißt: für diese Frage gesperrt. ${P.who.length} Rätsel im Thema ${TOPICS[tpKey()].n}.</p></div>
+        <section class="grid2"><label class="f">Anzahl Fragen<select id="sN">${[10,15,20,P.who.length].filter((x,i,a)=>x<=P.who.length&&a.indexOf(x)===i).map(n=>`<option ${n===n0?'selected':''} value="${n}">${n===P.who.length?'Alle ('+n+')':n}</option>`).join('')}</select></label></section>
+        <div class="row"><button class="ghost" id="mClose">Abbrechen</button><button class="go" id="mStart">Spiel starten</button></div></div>`);
+      $('mClose').onclick=closeModal;$('mStart').onclick=()=>{const n=+$('sN').value;store.set('setup-who',{n});closeModal();startGame(newState('flag',{qs:shuffle(P.who.map((w,i)=>i)).slice(0,n),qi:0,hint:1,locked:[],buzz:null,solved:null,turn:-1}))};return}
+    const s0=store.get('setup-flag',{n:20,diff:'mittel'});
     modal(`<div class="panel"><div><h2>Flaggen-Quiz einrichten</h2><p class="note">Vier Hinweise nacheinander: Flaggenfarben (4 Punkte), Kontinent (3), Umriss (2), die Flagge selbst (1). Wer zuerst weiß, welches Land es ist, buzzert – du klickst den Spieler an (oder drückst seine Zahl) und tippst seine Antwort ein. Falsch geraten heißt: für diese Frage gesperrt.</p></div>
       <section class="grid2"><label class="f">Anzahl Fragen<select id="sN">${[10,20,30,48].map(n=>`<option ${n===s0.n?'selected':''}>${n}</option>`).join('')}</select></label><label class="f">Schwierigkeit<select id="sD">${Object.keys(DIFF).map(k=>`<option value="${k}" ${k===s0.diff?'selected':''}>${{leicht:'Leicht (bekannte Länder)',mittel:'Mittel',schwer:'Alle Länder',exoten:'Nur Exoten'}[k]}</option>`).join('')}</select></label></section>
       <div class="row"><button class="ghost" id="mClose">Abbrechen</button><button class="go" id="mStart">Spiel starten</button></div></div>`);
     $('mClose').onclick=closeModal;$('mStart').onclick=()=>{const o={n:+$('sN').value,diff:$('sD').value};store.set('setup-flag',o);closeModal();
       const qs=shuffle(byFame(DIFF[o.diff])).slice(0,o.n).map(c=>c.id);startGame(newState('flag',{qs,qi:0,hint:1,locked:[],buzz:null,solved:null,turn:-1}))}},
-  title:()=>'Welches Land ist das?',count:()=>`${g().qi+1}/${g().qs.length}`,src:()=>'Hinweise: Farben 4 · Kontinent 3 · Umriss 2 · Flagge 1 Punkt',
-  stage(){const s=g(),id=s.qs[s.qi],c=C[id],done=s.solved!==null,on=i=>done||s.hint>=i;
+  title:()=>isGeo()?'Welches Land ist das?':'Wer oder was ist das?',count:()=>`${g().qi+1}/${g().qs.length}`,src:()=>isGeo()?'Hinweise: Farben 4 · Kontinent 3 · Umriss 2 · Flagge 1 Punkt':'Hinweis 1 = 4 Punkte · Hinweis 2 = 3 · Hinweis 3 = 2 · Hinweis 4 = 1',
+  stage(){if(!isGeo())return this.stageWho();const s=g(),id=s.qs[s.qi],c=C[id],done=s.solved!==null,on=i=>done||s.hint>=i;
     const card=(i,lb,body)=>`<div class="hc ${on(i)?'on':''}"><span class="lb">${lb}</span>${on(i)?body:`<span class="big">${5-i}</span>`}</div>`;
     const sv=s.solved>=0&&done?G.players[s.solved]:null;
     return`<div class="fq ${sv?'win':done?'lost':''}"><div class="hints">
@@ -501,15 +566,20 @@ const GAMES_FLAG={name:'Flaggen-Quiz',wm:'Flaggen<small>Quiz</small>',input:true
       ${card(4,'Flagge',flag(id,'fl'))}
       <div class="ans">${done?esc(c.de):''}</div></div>
       <div class="bz">${sv?`<div class="knob lock" style="--tc:${tcol(sv.t)}">✓</div><b>${esc(sv.n)} +${s.won}</b>`:done?'<div class="knob" style="filter:grayscale(1)">–</div><b>Aufgelöst</b>':s.buzz!==null?`<div class="knob lock" style="--tc:${tcol(G.players[s.buzz].t)}">${esc(G.players[s.buzz].n.slice(0,1).toUpperCase())}</div><b>${esc(G.players[s.buzz].n)} antwortet</b><small>Antwort eintippen + Enter</small>`:'<div class="knob">BUZZ</div><b>Buzzer frei</b><small>Wer buzzert? Spieler anklicken oder Zahl 1–9</small>'}</div></div>`},
+
+  stageWho(){const s=g(),w=P_().who[s.qs[s.qi]],done=s.solved!==null,on=i=>done||s.hint>=i,sv=s.solved>=0&&done?G.players[s.solved]:null;
+    const card=i=>`<div class="hc wh ${on(i)?'on':''}"><span class="lb">Hinweis ${i}</span>${on(i)?`<div class="hx">${esc(w.h[i-1])}</div>`:`<span class="big">${5-i}</span>`}</div>`;
+    return`<div class="fq ${sv?'win':done?'lost':''}"><div class="hints">${card(1)}${card(2)}${card(3)}${card(4)}<div class="ans">${done?`${w.e?`<span class="ae">${w.e}</span>`:''}${esc(w.n)}`:''}</div></div>
+      <div class="bz">${sv?`<div class="knob lock" style="--tc:${tcol(sv.t)}">✓</div><b>${esc(sv.n)} +${s.won}</b>`:done?'<div class="knob" style="filter:grayscale(1)">–</div><b>Aufgelöst</b>':s.buzz!==null?`<div class="knob lock" style="--tc:${tcol(G.players[s.buzz].t)}">${esc(G.players[s.buzz].n.slice(0,1).toUpperCase())}</div><b>${esc(G.players[s.buzz].n)} antwortet</b><small>Antwort eintippen + Enter</small>`:'<div class="knob">BUZZ</div><b>Buzzer frei</b><small>Wer buzzert? Spieler anklicken oder Zahl 1–9</small>'}</div></div>`},
   acts(){const s=g(),done=s.solved!==null;return done?`<button class="go" data-act="next">${s.qi+1<s.qs.length?'Nächste Frage →':'Endstand'}</button>`:`<button data-act="hint" ${s.hint>=4?'disabled':''}>Nächster Hinweis</button>${s.buzz!==null?'<button class="bad" data-act="wrong">Falsch</button>':''}<button class="go" data-act="reveal">Auflösen</button>`},
   turnLabel:()=>{const s=g();return s.buzz!==null?G.players[s.buzz].n:'Buzzer frei'},
-  cheat:()=>C[g().qs[g().qi]].de,
+  cheat:()=>isGeo()?C[g().qs[g().qi]].de:P_().who[g().qs[g().qi]].n,
   player(i){const s=g();if(s.solved!==null)return;if(s.locked.includes(i)){toast(`${G.players[i].n} hat bei dieser Frage schon falsch geraten`,1);return}s.buzz=i;beep('buzz');render()},
   guess(hit,raw){const s=g();if(s.solved!==null)return;if(s.buzz===null){toast('Erst den Spieler anklicken, der gebuzzert hat',1);return}
-    snap();const id=s.qs[s.qi];if(hit&&hit.id===id){const pi=s.buzz,p=5-s.hint;s.solved=pi;s.won=p;award(pi,p);beep('ok');s.buzz=null;render()}
+    snap();const id=s.qs[s.qi];if(hit&&(isGeo()?hit.id===id:hit.wi===id)){const pi=s.buzz,p=5-s.hint;s.solved=pi;s.won=p;award(pi,p);beep('ok');s.buzz=null;render()}
     else{beep('bad');shake();toast(`${hit?hit.name:'„'+raw+'“'} ist falsch – ${G.players[s.buzz].n} ist für diese Frage gesperrt`,1);s.locked.push(s.buzz);s.buzz=null;if(s.locked.length>=G.players.length){s.hint<4?s.hint++:0;s.locked=[];toast('Alle lagen falsch – nächster Hinweis, alle dürfen wieder')}render()}},
   act(a){const s=g();if(a==='hint'&&s.hint<4){snap();s.hint++;s.buzz=null;render()}
-    else if(a==='wrong'){this.guess({id:'-',name:'Die Antwort'},'')}
+    else if(a==='wrong'){this.guess({id:'-',wi:-2,name:'Die Antwort'},'')}
     else if(a==='reveal'){snap();s.solved=-1;s.buzz=null;render()}
     else if(a==='next'){if(s.qi+1<s.qs.length){snap();s.qi++;s.hint=1;s.locked=[];s.buzz=null;s.solved=null;render()}else showEnd()}}};
 
@@ -527,7 +597,7 @@ function genDuell(keys){const used=new Set();return keys.map(k=>{const K=CATS[k]
   if(K.duo){const pool=D.countries.filter(c=>c.pop&&c.fame<150);const R=[[4,99],[2.5,4],[1.6,2.5],[1.25,1.6],[1.02,1.25]][ti];for(let t=0;t<400;t++){const a=pick(pool),b=pick(pool);if(a===b)continue;const r=Math.max(a.pop,b.pop)/Math.min(a.pop,b.pop);if(r>=R[0]&&r<R[1]){const w=a.pop>b.pop?a:b;return{v,q:`Wer hat mehr Einwohner: ${a.de} oder ${b.de}?`,m:{duo:[a.id,b.id]},a:w.de,sub:`${a.de}: ${fmt(a.pop)} · ${b.de}: ${fmt(b.pop)}`}}}return{v,q:'Frage ausgefallen',m:null,a:'–'}}
   const pool=shuffle(D.countries.filter(c=>c.fame>=r[0]&&c.fame<r[1]&&!used.has(k+c.id)&&!used.has(c.id)&&(!K.need||K.need(c))));const c=pool[0]||pick(D.countries);used.add(c.id);return{v,...K.mk(c)}})}})}
 const DUELL_TAFEL={
-  title:()=>g().open?'Frage läuft':`${G.players[g().turn].n} wählt eine Frage`,count:()=>{const s=g(),n=s.board.length*5;return`${Object.keys(s.used).length}/${n} Fragen`},src:()=>'Fragen automatisch aus Länderdaten erzeugt (Weltbank, mledoze/countries)',
+  title:()=>g().open?'Frage läuft':`${G.players[g().turn].n} wählt eine Frage`,count:()=>{const s=g(),n=s.board.length*5;return`${Object.keys(s.used).length}/${n} Fragen`},src:()=>isGeo()?'Fragen automatisch aus Länderdaten erzeugt (Weltbank, mledoze/countries)':'Fragen zum Thema '+TOPICS[tpKey()].n,
   stage(){const s=g();let h=`<div class="duell" style="--cols:${s.board.length}">`+s.board.map(c=>`<div class="dh">${esc(c.n)}</div>`).join('');
     for(let r=0;r<5;r++)s.board.forEach((c,ci)=>{const k=ci+'-'+r,u=s.used[k];h+=u!==undefined?`<button class="dt u" disabled data-w="${u>=0?esc(G.players[u].n):'–'}" style="--tc:${u>=0?tcol(G.players[u].t):'#5a6299'}">${c.qs[r].v}</button>`:`<button class="dt" data-q="${k}">${c.qs[r].v}</button>`});
     return s.open?this.qcard():h+'</div>'},
@@ -579,6 +649,7 @@ const ARTF=new Set(['TUR','CHE','SVK','MNG','UKR','DOM','COD','COG','CIV','VAT']
 const art=(c,k)=>{if(k==='v'){const t=art(c,'d');return t.startsWith('dem ')?'vom '+t.slice(4):'von '+t}const n=c.de;if(ARTP.has(c.id))return{n:'die ',d:'den ',a:'die ',z:'zu den '}[k]+((k==='d'||k==='z')&&n.endsWith('e')?n+'n':n);if(ARTF.has(c.id))return{n:'die ',d:'der ',a:'die ',z:'zur '}[k]+n;if(ARTM.has(c.id))return{n:'der ',d:'dem ',a:'den ',z:'zum '}[k]+n;return(k==='z'?'zu ':'')+n};
 const vb=(c,sg,plu)=>ARTP.has(c.id)?plu:sg;const up1=t=>t[0].toUpperCase()+t.slice(1);
 const LANGX=new Set(['BLZ','ISR','AND']);
+const MCX=()=>isGeo()?MCC:P_().MCC;
 const MCC={
   flag:{n:'Flaggen',i:'🏳️',c:'#ef4452',d:'Welches Land hat diese Flagge?',mk(lv,s){const c=pickSub(lv,s);return mkQ({q:'Welches Land hat diese Flagge?',m:{f:c.id},x:`Das ist die Flagge ${art(c,'v')}.`},c,near(c,lvPool(lv),3,lv?flagSim(c):null),x=>({t:x.de,f:x.id}))}},
   umriss:{n:'Umrisse',i:'🗺️',c:'#14b8c4',d:'Welches Land hat diesen Umriss?',mk(lv,s){const c=pickSub(lv,s,x=>x.o);return mkQ({q:'Welches Land hat diesen Umriss?',m:{o:c.id},x:`${up1(art(c,'n'))} (${REGN[c.reg]||c.reg})`},c,near(c,lvPool(lv),3,lv?sameReg(c):null),x=>({t:x.de,f:x.id}))}},
@@ -606,17 +677,17 @@ const MCC={
   sprache:{n:'Sprachen & Euro',i:'🗣️',c:'#a855f7',d:'Amtssprachen und Währung',mk(lv,s){const Ls=D.lms.filter(l=>/Amtssprache|Euro/.test(l.title)),L=pick(Ls),set=new Set(L.ids),eu=/Euro/.test(L.title),lang=L.title.replace(' als Amtssprache','');
     const c=pickSub(lv,s,x=>set.has(x.id)&&!LANGX.has(x.id)),ds=near(c,lvPool(Math.min(lv,1),x=>!set.has(x.id)&&!LANGX.has(x.id)),3,lv?sameReg(c):null);
     return mkQ({q:eu?'Welches Land bezahlt mit dem Euro?':`In welchem Land ist ${lang} eine Amtssprache?`,m:null,x:eu?`${up1(art(c,'n'))} ${vb(c,'hat','haben')} den Euro.`:`In ${art(c,'d')} ist ${lang} Amtssprache.`},c,ds,x=>({t:x.de,f:x.id,fl:1}))}}};
-function genQ(k,lv,s){for(let t=0;t<6;t++){try{const q=MCC[k].mk(lv,s);if(q&&q.opts.length===4&&q.a>=0&&new Set(q.opts.map(o=>o.t)).size===4)return q}catch(e){}}return MCC.flag.mk(lv,s)}
+function genQ(k,lv,s){const M=MCX();for(let t=0;t<6;t++){try{const q=M[k].mk(lv,s);if(q&&q.opts.length===4&&q.a>=0&&new Set(q.opts.map(o=>o.t)).size===4)return q}catch(e){}}const f=Object.values(M)[0];return f.mk(lv,s)}
 const av=(p,cls='')=>`<i class="${cls}" style="--tc:${tcol(p.t)}">${esc((p.n||'?').slice(0,1).toUpperCase())}</i>`;
 const isLocal=p=>!p.uid||(NET.role==='host'&&!NET.conns.has(p.uid))||NET.role==null;
 const DUELL_MC={
-  title(){const s=g();if(s.phase==='pick')return`Runde ${s.round+1} von ${s.rounds} · ${G.players[s.turn].n} wählt`;return`${MCC[s.cat].n} · Frage ${s.qi+1} von ${s.qn}`},
+  title(){const s=g();if(s.phase==='pick')return`Runde ${s.round+1} von ${s.rounds} · ${G.players[s.turn].n} wählt`;return`${MCX()[s.cat].n} · Frage ${s.qi+1} von ${s.qn}`},
   count(){const s=g();return`Runde ${Math.min(s.round+1,s.rounds)}/${s.rounds}`},
-  src(){return'Fragen automatisch aus Länderdaten erzeugt (Weltbank, mledoze/countries) · 100 Punkte pro richtige Antwort'+(g().bonus&&g().time?' + bis zu 50 Tempo-Bonus':'')},
+  src(){return(isGeo()?'Fragen automatisch aus Länderdaten erzeugt (Weltbank, mledoze/countries)':'Thema '+TOPICS[tpKey()].n)+' · 100 Punkte pro richtige Antwort'+(g().bonus&&g().time?' + bis zu 50 Tempo-Bonus':'')},
   turnLabel(){return G.players[g().turn]?.n||''},
   cheat(){const s=g();if(s.phase!=='q')return'';const q=s.qs[s.qi];return'ABCD'[q.a]+': '+q.opts[q.a].t},
   offer(s){const pool=s.cats.filter(k=>!(s.last||[]).includes(k));s.offer=shuffle(pool.length>=3?pool:s.cats.slice()).slice(0,3)},
-  choose(k){const s=g();if(s.phase!=='pick'||!MCC[k])return;snap();s.cat=k;s.last=s.offer.slice();s.lv=s.diff==='auto'?Math.min(2,Math.floor(s.round*3/s.rounds)):+s.diff;s.qs=[];for(let i=0;i<s.qn;i++)s.qs.push(genQ(k,s.lv,s));s.qi=0;this.startQ()},
+  choose(k){const s=g();if(s.phase!=='pick'||!MCX()[k])return;snap();s.cat=k;s.last=s.offer.slice();s.lv=s.diff==='auto'?Math.min(2,Math.floor(s.round*3/s.rounds)):+s.diff;s.qs=[];for(let i=0;i<s.qn;i++)s.qs.push(genQ(k,s.lv,s));s.qi=0;this.startQ()},
   startQ(){const s=g();s.phase='q';s.ans={};s.entry=null;s.gain=null;s.t0=Date.now();beep('buzz');render();timerStart(s.time||0)},
   answer(pi,c,self){const s=g();if(s.phase!=='q'||!G.players[pi]||!(c>=0&&c<4))return;if(self&&s.ans[pi]!=null)return;s.ans[pi]={c,ms:Date.now()-s.t0,self:self?1:0};s.entry=null;render();this.checkAll()},
   checkAll(){const s=g();if(s.phase==='q'&&G.players.every((p,i)=>s.ans[i]!=null)){const q=s.qi,r=s.round;setTimeout(()=>{const t=g();if(t===s&&t.phase==='q'&&t.qi===q&&t.round===r)this.reveal()},700)}},
@@ -642,8 +713,8 @@ const DUELL_MC={
     if(s.phase==='pick'){const ch=P[s.turn],can=NET.role!=='client'||me===s.turn;
       return`<div class="qd"><div class="qd-pick"><div class="qd-rd"><span>Runde</span>${Math.min(s.round+1,s.rounds)}<small>von ${s.rounds}</small></div>
         <h2>${av(ch)}<span><b style="color:${tcol(ch.t)}">${esc(ch.n)}</b> wählt die Kategorie${me===s.turn?' – das bist du!':''}</span></h2>
-        <div class="qd-cards">${(s.offer||[]).map((k,i)=>`<button class="qc" data-cat="${k}" style="--cc:${MCC[k].c};--i:${i}" ${can?'':'disabled'}><span class="ic">${MCC[k].i}</span><b>${MCC[k].n}</b><small>${MCC[k].d}</small></button>`).join('')}</div></div>${this.hist()}</div>`}
-    const q=s.qs[s.qi],K=MCC[s.cat],res=s.phase==='res',mine=me>=0&&s.ans[me]?s.ans[me].c:null;
+        <div class="qd-cards">${(s.offer||[]).map((k,i)=>`<button class="qc" data-cat="${k}" style="--cc:${MCX()[k].c};--i:${i}" ${can?'':'disabled'}><span class="ic">${MCX()[k].i}</span><b>${MCX()[k].n}</b><small>${MCX()[k].d}</small></button>`).join('')}</div></div>${this.hist()}</div>`}
+    const q=s.qs[s.qi],K=MCX()[s.cat],res=s.phase==='res',mine=me>=0&&s.ans[me]?s.ans[me].c:null;
     let h=`<div class="qd ${res?'res':''}"><div class="qd-top"><span class="qd-cat" style="--cc:${K.c}"><i>${K.i}</i>${esc(K.n)}</span><div class="qd-steps">${s.qs.map((_,i)=>`<b class="${i<s.qi||(res&&i===s.qi)?'done':i===s.qi?'on':''}"></b>`).join('')}</div><span class="qd-lv lv${s.lv}">${LVN[s.lv]}</span></div>
       <div class="qd-q"><span class="qd-no">Frage ${s.qi+1}</span><h2>${esc(q.q)}</h2>${q.m?`<div class="qd-media">${media(q.m)}</div>`:''}</div>
       <div class="qd-opts ${q.fo?'fo':''}">${q.opts.map((o,i)=>{const cls=res?(i===q.a?'ok':'no'):mine!=null?(mine===i?'mine':'off'):'';const who=res?P.map((p,pi)=>s.ans[pi]&&s.ans[pi].c===i?av(p):'').join(''):'';
@@ -654,8 +725,8 @@ const DUELL_MC={
       if(loc.length>1||(loc.length===1&&NET.role==='host'&&P.some(p=>p.uid)))h+=`<div class="qd-en"><div class="qd-enh">Antworten eintragen <small>Die Spieler sagen dir ihren Buchstaben – die Wahl bleibt bis zur Auflösung verdeckt.</small></div>${loc.map(i=>{const p=P[i],a=s.ans[i];return`<div class="enr">${av(p)}<span class="enn">${esc(p.n)}</span>${a&&s.entry!==i?`<span class="enok">✓ eingetragen</span><button class="ghost sm" data-chg="${i}">ändern</button>`:[0,1,2,3].map(c=>`<button class="enb" data-en="${i}-${c}" style="--oc:${OPC[c]}">${'ABCD'[c]}</button>`).join('')}</div>`}).join('')}</div>`}
     return h+'</div>'}};
 
-const DUELL_SETUP=()=>{const s0={mode:'mc',rounds:6,time:20,diff:'auto',bonus:true,mcats:Object.keys(MCC),cats:Object.keys(CATS),minus:false,...store.get('setup-duell',{})};
-  if(!Array.isArray(s0.mcats))s0.mcats=Object.keys(MCC);
+const DUELL_SETUP=()=>{const M=MCX(),SK='setup-duell'+(isGeo()?'':'-'+tpKey()),TC=isGeo()?CATS:M;const s0={mode:'mc',rounds:6,time:20,diff:'auto',bonus:true,mcats:Object.keys(M),cats:Object.keys(TC),minus:false,...store.get(SK,{})};
+  if(!Array.isArray(s0.mcats))s0.mcats=Object.keys(M);s0.mcats=s0.mcats.filter(k=>M[k]);if(s0.mcats.length<3)s0.mcats=Object.keys(M);s0.cats=(s0.cats||[]).filter(k=>TC[k]);if(s0.cats.length<2)s0.cats=Object.keys(TC).slice(0,6);
   const keep=()=>{const v=id=>$(id)?$(id).value:null;if($('dR')){s0.rounds=+v('dR');s0.time=+v('dT');s0.diff=v('dD');s0.bonus=$('dB').checked;s0.mcats=[...$('mod').querySelectorAll('[data-mcc]:checked')].map(e=>e.dataset.mcc)}
     if($('sMinus')){s0.minus=$('sMinus').checked;s0.cats=[...$('mod').querySelectorAll('[data-c]:checked')].map(e=>e.dataset.c)}};
   const draw=()=>{const mc=s0.mode==='mc';const opt=(a,cur)=>a.map(([k,n])=>`<option value="${k}" ${String(k)===String(cur)?'selected':''}>${n}</option>`).join('');
@@ -665,26 +736,36 @@ const DUELL_SETUP=()=>{const s0={mode:'mc',rounds:6,time:20,diff:'auto',bonus:tr
         <label class="f">Zeit pro Frage<select id="dT">${opt([[10,'10 Sekunden'],[15,'15 Sekunden'],[20,'20 Sekunden'],[30,'30 Sekunden'],[0,'Ohne Zeitlimit']],s0.time)}</select></label>
         <label class="f">Schwierigkeit<select id="dD">${opt([['auto','Steigend (leicht → schwer)'],['0','Leicht'],['1','Mittel'],['2','Schwer']],s0.diff)}</select></label></section>
         <label class="sw"><span>Tempo-Bonus<small>Schnell richtig = bis zu 50 Extrapunkte. Zählt, wenn jemand selbst tippt (online oder als einziger Spieler am Bildschirm).</small></span><input type="checkbox" id="dB" ${s0.bonus?'checked':''}></label>
-        <section><h3>Kategorien</h3><div class="lists">${Object.entries(MCC).map(([k,c])=>`<label class="li"><input type="checkbox" data-mcc="${k}" ${s0.mcats.includes(k)?'checked':''}><span>${c.i} ${c.n}<small>${c.d}</small></span></label>`).join('')}</div></section>`
-      :`<section><h3>Kategorien</h3><div class="lists">${Object.entries(CATS).map(([k,c])=>`<label class="li"><input type="checkbox" data-c="${k}" ${s0.cats.includes(k)?'checked':''}><span>${c.n}</span></label>`).join('')}</div></section>
+        <section><h3>Kategorien</h3><div class="lists">${Object.entries(M).map(([k,c])=>`<label class="li"><input type="checkbox" data-mcc="${k}" ${s0.mcats.includes(k)?'checked':''}><span>${c.i} ${c.n}<small>${c.d}</small></span></label>`).join('')}</div></section>`
+      :`<section><h3>Kategorien</h3><div class="lists">${Object.entries(TC).map(([k,c])=>`<label class="li"><input type="checkbox" data-c="${k}" ${s0.cats.includes(k)?'checked':''}><span>${c.n}</span></label>`).join('')}</div></section>
         <label class="sw"><span>Falsche Antworten kosten Punkte<small>Wer falsch antwortet, verliert den Wert der Frage</small></span><input type="checkbox" id="sMinus" ${s0.minus?'checked':''}></label>`}
       <div class="row"><button class="ghost" id="mClose">Abbrechen</button><button class="go" id="mStart">Spiel starten</button></div></div>`);
     $('mod').querySelectorAll('[name=dm]').forEach(e=>e.onchange=()=>{keep();s0.mode=e.value;draw()});
     $('mClose').onclick=closeModal;
     $('mStart').onclick=()=>{keep();
-      if(s0.mode==='mc'){if(s0.mcats.length<3){toast('Mindestens 3 Kategorien wählen',1);return}store.set('setup-duell',s0);closeModal();
+      if(s0.mode==='mc'){if(s0.mcats.length<3){toast('Mindestens 3 Kategorien wählen',1);return}store.set(SK,s0);closeModal();
         const st=newState('duell',{mode:'mc',rounds:s0.rounds,qn:3,time:s0.time,diff:s0.diff,bonus:s0.bonus,cats:s0.mcats,round:0,phase:'pick',offer:[],last:[],hist:{},ppts:{},usedIds:[],ans:{},qs:[],qi:0});DUELL_MC.offer(st);startGame(st)}
-      else{if(s0.cats.length<2){toast('Mindestens 2 Kategorien wählen',1);return}store.set('setup-duell',s0);closeModal();startGame(newState('duell',{mode:'tafel',board:genDuell(s0.cats),used:{},open:null,minus:s0.minus}))}}};draw()};
+      else{if(s0.cats.length<2){toast('Mindestens 2 Kategorien wählen',1);return}store.set(SK,s0);closeModal();startGame(newState('duell',{mode:'tafel',board:isGeo()?genDuell(s0.cats):genDuellT(s0.cats),used:{},open:null,minus:s0.minus}))}}};draw()};
+function genDuellT(keys){const M=MCX(),st={usedIds:[]};return keys.slice(0,6).map(k=>({k,n:M[k].n,qs:[0,0,1,1,2].map((lv,r)=>{const q=genQ(k,lv,st);return{v:(r+1)*100,q:q.q,m:q.m,a:q.opts[q.a].t,sub:q.x||''}})}))}
 const GAMES_DUELL={name:'Quiz Duell',wm:'Quiz<small>Duell</small>',input:false,buzzKeys:true,setup:DUELL_SETUP};
 for(const m of ['title','count','src','stage','acts','turnLabel','cheat','player','act','click','timeout','resume','done'])GAMES_DUELL[m]=function(...a){const o=g()&&g().mode==='mc'?DUELL_MC:DUELL_TAFEL;return o[m]?o[m].apply(o,a):undefined};
 
 /* ---------- Higher or Lower ---------- */
 const HCAT={pop:{n:'Einwohner',f:c=>c.pop,u:''},area:{n:'Fläche',f:c=>c.area,u:' km²'},gdp:{n:'Wirtschaftsleistung (BIP)',f:c=>c.gdp,u:' Mrd. $',d:1e9},dens:{n:'Einwohner pro km²',f:c=>c.pop&&c.area?c.pop/c.area:null,u:''}};
-const hval=(k,id)=>HCAT[k].f(C[id]);const hfmt=(k,v)=>fmt(v/(HCAT[k].d||1))+HCAT[k].u;
-function hNext(s,a){const cat=s.cat==='mix'?pick(Object.keys(HCAT)):s.cat;const P=D.countries.filter(c=>c.fame<s.max&&HCAT[cat].f(c));
+const HT=k=>k[0]==='h'&&!HCAT[k]?P_().hol[+k.slice(1)]:null;
+const hval=(k,id)=>{const h=HT(k);return h?h.i[id][1]:HCAT[k].f(C[id])};const hfmt=(k,v)=>{const h=HT(k);return h?hnum(Math.round(v*100)/100)+' '+h.u:fmt(v/(HCAT[k].d||1))+HCAT[k].u};
+const hname=(k,id)=>{const h=HT(k);return h?h.i[id][0]:C[id].de};const hico=(k,id)=>{const h=HT(k);return h?`<div class="hemo">${h.i[id][2]||h.e||TOPICS[tpKey()].e}</div>`:flag(id)};const hcn=k=>{const h=HT(k);return h?h.n:HCAT[k].n};
+function hNext(s,a){if(s.tp&&s.tp!=='geo'){const H=P_().hol,cat=s.cat==='mix'?'h'+(Math.random()*H.length|0):s.cat,I=H[+cat.slice(1)].i;let x=a!=null&&s.cur===cat?a:Math.random()*I.length|0,y;for(let t=0;t<300;t++){y=Math.random()*I.length|0;const r=I[x][1]/I[y][1];if(y!==x&&(r>1.04||r<0.96))break}return{cur:cat,a:x,b:y,shown:false,res:null}}
+  const cat=s.cat==='mix'?pick(Object.keys(HCAT)):s.cat;const P=D.countries.filter(c=>c.fame<s.max&&HCAT[cat].f(c));
   a=a&&hval(cat,a)?a:pick(P).id;let b;for(let t=0;t<300;t++){b=pick(P).id;const r=hval(cat,a)/hval(cat,b);if(b!==a&&(r>1.04||r<0.96))break}return{cur:cat,a,b,shown:false,res:null}}
 const GAMES_HOL={name:'Higher or Lower',wm:'Higher<small>or Lower</small>',input:false,
-  setup(){const s0=store.get('setup-hol',{cat:'mix',lives:3,max:120});
+  setup(){if(!isGeo()){const H=P_().hol,s0=store.get('setup-hol-'+tpKey(),{cat:'mix',lives:3});
+      modal(`<div class="panel"><div><h2>Higher or Lower einrichten</h2><p class="note">Zwei Einträge, ein Wert ist bekannt. Hat der zweite mehr oder weniger? Reihum entscheidet jeweils eine Person: richtig gibt 10 Punkte, falsch kostet ein Leben.</p></div>
+        <section class="grid2"><label class="f">Kategorie<select id="sC">${[['mix','Gemischt'],...H.map((h,i)=>['h'+i,h.n])].map(([k,n])=>`<option value="${k}" ${k===s0.cat?'selected':''}>${esc(n)}</option>`).join('')}</select></label>
+        <label class="f">Leben pro Spieler<input type="number" id="sL" min="1" max="20" value="${s0.lives}"></label></section>
+        <div class="row"><button class="ghost" id="mClose">Abbrechen</button><button class="go" id="mStart">Spiel starten</button></div></div>`);
+      $('mClose').onclick=closeModal;$('mStart').onclick=()=>{const o={cat:$('sC').value,lives:Math.max(1,+$('sL').value||3)};store.set('setup-hol-'+tpKey(),o);closeModal();const s=newState('hol',{cat:o.cat,max:999,round:1,streak:0},o.lives);Object.assign(s,hNext(s));startGame(s)};return}
+    const s0=store.get('setup-hol',{cat:'mix',lives:3,max:120});
     modal(`<div class="panel"><div><h2>Higher or Lower einrichten</h2><p class="note">Zwei Länder, ein Wert ist bekannt. Hat das zweite Land mehr oder weniger? Reihum entscheidet jeweils eine Person: richtig gibt 10 Punkte, falsch kostet ein Leben.</p></div>
       <section class="grid2"><label class="f">Kategorie<select id="sC">${[['mix','Gemischt'],...Object.entries(HCAT).map(([k,v])=>[k,v.n])].map(([k,n])=>`<option value="${k}" ${k===s0.cat?'selected':''}>${n}</option>`).join('')}</select></label>
       <label class="f">Länder<select id="sM">${[[60,'Nur bekannte'],[120,'Mittel'],[999,'Alle']].map(([k,n])=>`<option value="${k}" ${k===s0.max?'selected':''}>${n}</option>`).join('')}</select></label>
@@ -692,10 +773,10 @@ const GAMES_HOL={name:'Higher or Lower',wm:'Higher<small>or Lower</small>',input
       <div class="row"><button class="ghost" id="mClose">Abbrechen</button><button class="go" id="mStart">Spiel starten</button></div></div>`);
     $('mClose').onclick=closeModal;$('mStart').onclick=()=>{const o={cat:$('sC').value,max:+$('sM').value,lives:Math.max(1,+$('sL').value||3)};store.set('setup-hol',o);closeModal();
       const s=newState('hol',{cat:o.cat,max:o.max,round:1,streak:0},o.lives);Object.assign(s,hNext(s));startGame(s)}},
-  title:()=>'Höher oder niedriger: '+HCAT[g().cur].n,count:()=>`Runde ${g().round} · Serie ${g().streak}`,src:()=>'Quelle: Weltbank 2025 (Einwohner, BIP), mledoze/countries (Fläche)',
-  stage(){const s=g(),k=s.cur,A=C[s.a],B=C[s.b];const vb=hval(k,s.b);
-    return`<div class="hol"><div class="hcard">${flag(s.a)}<h3>${esc(A.de)}</h3><div class="val">${hfmt(k,hval(k,s.a))}</div><div class="lbl">${HCAT[k].n}</div></div><div class="vs">VS</div>
-      <div class="hcard ${s.res==null?'':s.res?'ok':'no'}">${flag(s.b)}<h3>${esc(B.de)}</h3><div class="val" id="hv" data-to="${vb}">${s.shown?hfmt(k,vb):'?'}</div><div class="lbl">${s.shown?(s.res?'Richtig!':'Leider falsch'):'mehr oder weniger?'}</div></div></div>`},
+  title:()=>'Höher oder niedriger: '+hcn(g().cur),count:()=>`Runde ${g().round} · Serie ${g().streak}`,src:()=>{const h=HT(g().cur);return h?'Quelle: '+h.s:'Quelle: Weltbank 2025 (Einwohner, BIP), mledoze/countries (Fläche)'},
+  stage(){const s=g(),k=s.cur;const vb=hval(k,s.b);
+    return`<div class="hol"><div class="hcard">${hico(k,s.a)}<h3>${esc(hname(k,s.a))}</h3><div class="val">${hfmt(k,hval(k,s.a))}</div><div class="lbl">${esc(hcn(k))}</div></div><div class="vs">VS</div>
+      <div class="hcard ${s.res==null?'':s.res?'ok':'no'}">${hico(k,s.b)}<h3>${esc(hname(k,s.b))}</h3><div class="val" id="hv" data-to="${vb}">${s.shown?hfmt(k,vb):'?'}</div><div class="lbl">${s.shown?(s.res?'Richtig!':'Leider falsch'):'mehr oder weniger?'}</div></div></div>`},
   acts(){const s=g();if(aliveN()===0)return'<button class="go" data-act="end">Endstand</button>';return s.shown?'<button class="go big2" data-act="next">Weiter →</button>':'<button class="okb big2" data-act="hi">▲ Höher</button><button class="bad big2" data-act="lo">▼ Niedriger</button>'},
   turnLabel:()=>alive(g().turn)?G.players[g().turn].n:'Niemand mehr',cheat:()=>'',
   act(a){const s=g();if(a==='hi'||a==='lo'){if(s.shown||!alive(s.turn))return;snap();const up=hval(s.cur,s.b)>hval(s.cur,s.a);s.res=(a==='hi')===up;s.shown=true;const pi=s.turn;
@@ -714,6 +795,7 @@ function showEnd(){const s=g();timerStart(0);s.over=true;save();const rows=Objec
   $('modOv').style.alignItems='';$('eHome').onclick=()=>{closeModal();G.game=null;render()};$('eAgain').onclick=()=>{const t=s.type;closeModal();G.game=null;render();GAMES[t].setup()}}
 function render(){
   if(NET.role==='client')return renderClient();
+  const need=tpKey();if(need!=='geo'&&!PACKS[need]){loadPack(need).then(()=>render());return}
   if(!G.game){document.body.dataset.g='hub';$('hub').classList.remove('hide');$('game').classList.add('hide');timerStart(0);renderHub();save();return}
   const s=g(),M=GM();document.body.dataset.g=s.type;$('hub').classList.add('hide');$('game').classList.remove('hide');
   $('gwm').innerHTML=M.wm;$('title').textContent=M.title();$('cnt').textContent=M.count();$('stage').innerHTML=M.stage();$('acts').innerHTML=M.acts();
@@ -743,7 +825,7 @@ function bcast(m){if(NET.role!=='host')return;for(const c of NET.conns.values())
 function stateMsg(){const run=G.game,tOn=!TMEL.classList.contains('hide');
   return{t:'state',code:NET.code,online:[...NET.conns.keys()],custom:run&&run.sel?custom.filter(c=>run.sel.includes(c.key)):[],
     T:{on:tOn,dur:T.dur,run:T.run,left:T.run?Math.max(0,(T.end-Date.now())/1000):(T.paused??T.left??0)},
-    G:{players:G.players.map(p=>({n:p.n,t:p.t,uid:p.uid||null})),queue:(G.queue||[]).map(p=>({n:p.n,t:p.t,uid:p.uid})),total:G.total,game:G.game}}}
+    topic:(G.set&&G.set.topic)||'geo',G:{players:G.players.map(p=>({n:p.n,t:p.t,uid:p.uid||null})),queue:(G.queue||[]).map(p=>({n:p.n,t:p.t,uid:p.uid})),total:G.total,game:G.game}}}
 function hostOpen(code,tries=0){if(!canNet())return;code=code||genCode();NET.role='host';NET.status='Raum wird geöffnet …';
   try{NET.peer&&NET.peer.destroy()}catch(e){}
   const peer=new Peer(pidOf(code),peerOpts());NET.peer=peer;
@@ -763,7 +845,7 @@ function hostMsg(conn,d){if(!d||typeof d!=='object')return;
   const pi=G.players.findIndex(p=>p.uid&&p.uid===conn.uid);if(pi<0||!G.game)return;const s=g(),M=GM(),tell=(m,bad)=>{try{conn.send({t:'msg',m,bad})}catch(e){}};
   if(d.t==='answer'){const text=String(d.text||'').trim().slice(0,60);if(!text)return;
     if(s.type==='top'||s.type==='lms'){if(s.revealed)return;if(s.turn!==pi)return tell('Du bist gerade nicht dran',1);const hit=match(text,M.pool());if(!hit)return tell(`„${text}“ nicht erkannt – Schreibweise prüfen`,1);M.guess(hit,text)}
-    else if(s.type==='flag'){if(s.buzz!==pi||s.solved!==null)return tell('Erst buzzern!',1);const hit=match(text,CAND);if(!hit)return tell(`„${text}“ nicht erkannt – Schreibweise prüfen`,1);M.guess(hit,text)}
+    else if(s.type==='flag'){if(s.buzz!==pi||s.solved!==null)return tell('Erst buzzern!',1);const hit=match(text,M.pool());if(!hit)return tell(`„${text}“ nicht erkannt – Schreibweise prüfen`,1);M.guess(hit,text)}
     else if(s.type==='duell'){if(s.open&&s.open.who===pi&&!s.open.show){s.open.said=text;render()}}}
   else if(d.t==='buzz'){if(s.type==='flag'&&s.buzz===null&&s.solved===null)M.player(pi);else if(s.type==='duell'&&s.open&&s.open.who==null&&!s.open.wrong.includes(pi)){s.open.who=pi;s.open.said='';beep('buzz');render()}}
   else if(d.t==='pick'){if(s.type==='duell'&&!s.open&&s.turn===pi&&/^\d-\d$/.test(d.k)&&s.used[d.k]===undefined&&s.board[+d.k[0]]){s.open={k:d.k,who:pi,show:false,wrong:[]};render()}}
@@ -785,7 +867,7 @@ let MY={},rcT=0;
 function send(m){try{if(NET.conn&&NET.conn.open)NET.conn.send(m);else toast('Keine Verbindung zum Host',1,1)}catch(e){}}
 function joinScreen(code){try{NET.peer&&NET.peer.destroy()}catch(e){}NET.role=null;NET.peer=null;document.body.dataset.g='hub';delete document.body.dataset.client;$('game').classList.add('hide');$('hub').classList.remove('hide');closeModal();
   const m=store.get('qs-client',{});
-  $('hub').innerHTML=`<div class="joinbox"><div class="wm">Geo<small>Quizshow</small></div><h2>Mitspielen</h2>
+  $('hub').innerHTML=`<div class="joinbox"><div class="wm">Quiz<small>show</small></div><h2>Mitspielen</h2>
     ${canNet()?`<form id="jForm" class="jf"><label class="f">Raum-Code vom Host<input id="jCode" maxlength="5" autocomplete="off" value="${esc(code||m.code||'')}" placeholder="z. B. K7P2Q" style="text-transform:uppercase;font-size:26px;letter-spacing:.2em;text-align:center" required></label>
     <label class="f">Dein Name<input id="jName" maxlength="20" value="${esc(m.name||'')}" required></label>
     <label class="f">Team<select id="jTeam">${TEAMS.map(t=>`<option value="${t.k}" ${t.k===(m.team||'r')?'selected':''}>${t.n}</option>`).join('')}</select></label>
@@ -808,7 +890,7 @@ function clientConnect(){const p=NET.peer;if(NET.role!=='client'||!p||p.destroye
   c.on('close',()=>{if(NET.conn===c&&NET.role==='client'){NET.status='Verbindung zum Host weg – verbinde neu …';renderClient();reconnectSoon()}});
   c.on('error',()=>{})}
 function clientMsg(d){if(!d||typeof d!=='object')return;
-  if(d.t==='state'&&d.G){const was=G.game;G=d.G;G.set={sugg:false,cheat:false,sound:MY.sound};custom=Array.isArray(d.custom)?d.custom:[];NET.online=Array.isArray(d.online)?d.online:[];
+  if(d.t==='state'&&d.G){const need=d.G.game&&d.G.game.tp;if(need&&need!=='geo'&&!PACKS[need]){loadPack(need).then(()=>clientMsg(d));return}const was=G.game;G=d.G;G.set={sugg:false,cheat:false,sound:MY.sound,topic:d.topic||'geo'};custom=Array.isArray(d.custom)?d.custom:[];NET.online=Array.isArray(d.online)?d.online:[];
     if(d.T)applyT(d.T);renderClient();const s=G.game;if(s&&s.type==='hol'&&s.shown&&!(was&&was.type==='hol'&&was.shown&&was.round===s.round))GAMES.hol.anim()}
   else if(d.t==='toast'||d.t==='msg')toast(String(d.m||''),d.bad,1);
   else if(d.t==='beep'&&typeof d.kind==='string')beep(d.kind);
@@ -833,7 +915,7 @@ function clientCtl(me){const s=g(),P=G.players,nm=i=>esc(P[i]?.n||'?');
   return''}
 function renderClient(){document.body.dataset.client='1';const P=G.players||[],me=P.findIndex(p=>p.uid===MY.uid);
   if(!G.game||!D){document.body.dataset.g='hub';$('game').classList.add('hide');$('hub').classList.remove('hide');const queued=(G.queue||[]).some(p=>p.uid===MY.uid);
-    $('hub').innerHTML=`<div class="joinbox"><div class="wm">Geo<small>Quizshow</small></div><div class="code">${esc(NET.code||'')}</div>
+    $('hub').innerHTML=`<div class="joinbox"><div class="wm">${esc((TOPICS[(G.set&&G.set.topic)||'geo']||TOPICS.geo).n)}<small>Quizshow</small></div><div class="code">${esc(NET.code||'')}</div>
       <p style="margin:0;font-size:18px">${esc(NET.status||'Verbunden! Warte, bis der Host ein Spiel startet.')}</p>
       ${me>=0?`<p style="margin:0">Du spielst als <b style="color:${tcol(P[me].t)}">${esc(P[me].n)}</b> · ${esc(tname(P[me].t))}</p>`:queued?'<p style="margin:0">Du bist ab dem nächsten Spiel dabei.</p>':''}
       <div class="olist">${P.map(p=>`<span class="op ${!p.uid||(NET.online||[]).includes(p.uid)?'on':''}" style="--tc:${tcol(p.t)}">${esc(p.n)}</span>`).join('')}</div>
@@ -850,16 +932,18 @@ $('ctl').addEventListener('submit',e=>{e.preventDefault();const i=$('cq');const 
 $('ctl').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c;if(c==='buzz')send({t:'buzz'});else send({t:'hol',c})});
 
 /* ---------- Startseite ---------- */
-function deco(k){const ids=shuffle(D.countries.filter(c=>c.fame<70).map(c=>c.id)).slice(0,28);
+function deco(k){if(!isGeo()){const P=P_(),em=[...new Set([TOPICS[tpKey()].e,...P.who.map(w=>w.e).filter(Boolean),...P.top.flatMap(l=>l.i.map(x=>x[4])).filter(Boolean)])];return Array.from({length:28},(_,i)=>i%3?'<i></i>':`<i class="de">${em[i%em.length]}</i>`).join('')}
+  const ids=shuffle(D.countries.filter(c=>c.fame<70).map(c=>c.id)).slice(0,28);
   if(k==='top')return ids.map((id,i)=>i%3?'<i></i>':flag(id)).join('');if(k==='lms')return ids.map((id,i)=>i%2?flag(id):'<i style="background:#fff"></i>').join('');
   if(k==='flag')return ids.map(id=>flag(id)).join('');if(k==='duell')return ids.map((id,i)=>i%3?`<i style="background:${['#3e7bfa','#f97316','#e0569b','#9b6bff'][i%4]}66"></i>`:flag(id)).join('');return ids.slice(0,16).map(id=>flag(id)).join('')}
+function gdesc(k,d){if(isGeo())return d;const P=P_(),T=TOPICS[tpKey()].n;return{top:`Geheime Top-Listen wie „${P.top[0].t}“. Reihum Antworten nennen, Treffer leuchten auf.`,lms:`Alle Antworten einer Kategorie nennen, z. B. „${(P.lms[0]||{}).t}“. Wer am längsten durchhält, gewinnt.`,flag:`${P.who.length} Rätsel mit vier Hinweisen von schwer bis leicht. Je früher richtig, desto mehr Punkte.`,duell:`Wie Quizduell: Kategorie wählen, vier Antworten, alle antworten gleichzeitig – ${T}-Fragen.`,hol:`Mehr oder weniger? ${P.hol.map(h=>h.n).join(', ')}. Falsch kostet ein Leben.`}[k]||d}
 let hubDeco={};
-function renderHub(){const run=store.get('quizshow-v2',{}).game||null;
+function renderHub(){if(!isGeo()&&!P_()){loadPack(tpKey()).then(renderHub);return}applyTopic();const run=store.get('quizshow-v2',{}).game||null;
   if(!run&&G.queue&&G.queue.length){for(const q of G.queue)if(G.players.length<12&&!G.players.some(p=>p.uid===q.uid))G.players.push(q);G.queue=[];saveRun(null)}
-  if(!hubDeco.top)for(const[k]of ORDER)hubDeco[k]=deco(k);
+  if(hubDeco.tp!==tpKey()){hubDeco={tp:tpKey()};for(const[k]of ORDER)hubDeco[k]=deco(k)}
   const tot=Object.entries(G.total).filter(([,v])=>v).sort((a,b)=>b[1]-a[1]);
-  $('hub').innerHTML=`<div class="hero"><div><div class="wm">Geo<small>Quizshow</small></div><p>Fünf Spiele für den Spieleabend: zusammen an einem Bildschirm, per Discord-Stream oder online – dann spielt jeder auf seinem eigenen Handy oder PC mit. Du bist der Host und steuerst das Spiel.</p></div>${run?`<button class="go big2" id="hResume">▶ ${esc(GAMES[run.type].name)} fortsetzen</button>`:''}</div>
-  <div class="games">${ORDER.map(([k,c,d])=>`<button class="gc ${run&&run.type===k?'resume':''}" data-g="${k}" style="--ga:${c}"><div class="art"><div class="deco">${hubDeco[k]}</div><div class="wm">${GAMES[k].wm}</div></div><div class="tx"><b>${GAMES[k].name}</b><span>${d}</span></div></button>`).join('')}</div>
+  $('hub').innerHTML=`<div class="hero"><div><button class="wm tsw" id="hTopic" title="Thema wechseln">${esc(TOPICS[tpKey()].n)}<small>Quizshow <span class="tsa">▾ Thema</span></small></button><p>Fünf Spiele für den Spieleabend: zusammen an einem Bildschirm, per Discord-Stream oder online – dann spielt jeder auf seinem eigenen Handy oder PC mit. Du bist der Host und steuerst das Spiel.</p></div>${run?`<button class="go big2" id="hResume">▶ ${esc(GAMES[run.type].name)} fortsetzen</button>`:''}</div>
+  <div class="games">${ORDER.map(([k,c,d])=>`<button class="gc ${run&&run.type===k?'resume':''}" data-g="${k}" style="--ga:${c}"><div class="art"><div class="deco">${hubDeco[k]}</div><div class="wm">${GAMES[k].wm}</div></div><div class="tx"><b>${GAMES[k].name}</b><span>${gdesc(k,d)}</span></div></button>`).join('')}</div>
   ${netPanel()}
   <div class="cols"><div class="box2"><h3>Spieler &amp; Teams</h3><p class="note" style="margin:0">Spieler im selben Team sammeln gemeinsam Punkte. Für „jeder gegen jeden“ jedem ein eigenes Team geben.</p>
     <div id="prows" style="display:grid;gap:8px">${G.players.map((p,i)=>`<div class="prow"><input data-pn="${i}" value="${esc(p.n)}" aria-label="Name Spieler ${i+1}" ${p.uid?`style="border-color:${NET.conns.has(p.uid)?'#22c55e':'#555'}" title="Online-Spieler"`:''}><select data-pt="${i}" aria-label="Team">${TEAMS.map(t=>`<option value="${t.k}" ${t.k===p.t?'selected':''}>${t.n}</option>`).join('')}</select><button class="ghost" data-pr="${i}" aria-label="Spieler entfernen" ${run?'disabled':''}>✕</button></div>`).join('')}</div>
@@ -877,11 +961,11 @@ function renderHub(){const run=store.get('quizshow-v2',{}).game||null;
   if($('hEnd'))$('hEnd').onclick=()=>{G.game=null;save();renderHub()};
   if($('hResume'))$('hResume').onclick=()=>{G.game=run;render();GM().resume?.()};
   if($('hReset'))$('hReset').onclick=()=>{G.total={};saveRun(run);renderHub()};
-  bindNet();
+  bindNet();$('hTopic').onclick=topicPicker;
   $('setSugg').onchange=e=>{G.set.sugg=e.target.checked;saveRun(run)};$('setCheat').onchange=e=>{G.set.cheat=e.target.checked;saveRun(run)};$('setSound').onchange=e=>{G.set.sound=e.target.checked;saveRun(run)}}
 function saveRun(run){G.game=run;save();G.game=null}
 
-window.QS={gen:(k,lv)=>genQ(k,lv,{usedIds:[]}),get G(){return G},set G(v){G=v},render:()=>render(),closePop:()=>closePop()};
+window.QS={gen:(k,lv)=>genQ(k,lv,{usedIds:[]}),mcx:()=>MCX(),whoName:()=>P_().who[g().qs[g().qi]].n,get G(){return G},set G(v){G=v},render:()=>render(),closePop:()=>closePop()};
 fetch('data.json').then(r=>r.json()).then(d=>{D=d;for(const c of d.countries)C[c.id]=c;CAND=d.countries.map(c=>({id:c.id,name:c.de,flag:c.id,keys:keysOf(c.id)}));
   $('modOv').addEventListener('transitionend',()=>{});
   const hc=(location.hash.match(/^#([A-Za-z0-9]{5})$/)||[])[1];
