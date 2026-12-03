@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Geo Quizshow</title>
+<title>Quiz Together</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -108,7 +108,7 @@ input,select,textarea{background:#0b0f2c;border:1px solid var(--line);border-rad
 .hero .wm.tsw{display:block;padding:0;margin:0 0 8px;background:linear-gradient(180deg,#fff 35%,color-mix(in srgb,var(--tacc,var(--acc)) 45%,#fff));-webkit-background-clip:text;background-clip:text;border:0;min-height:0;cursor:pointer;text-align:left;filter:drop-shadow(0 3px 0 var(--tacc,var(--acc))) drop-shadow(0 6px 0 #0008) drop-shadow(0 0 22px color-mix(in srgb,var(--tacc,var(--acc)) 50%,transparent));transition:transform .2s}
 .hero .wm.tsw:hover{transform:rotate(-3deg) scale(1.04)}
 .hero .wm.tsw small{display:flex;align-items:center;gap:12px}
-.tsa{font:700 14px Rubik;letter-spacing:.04em;text-transform:none;-webkit-text-fill-color:#fff;color:#fff;padding:6px 12px;border-radius:999px;background:var(--tacc,var(--acc));filter:none;transform:rotate(3deg);box-shadow:0 3px 0 #0006;white-space:nowrap}
+.tsa{font:700 clamp(15px,1.6vw,19px) Rubik;letter-spacing:.04em;text-transform:none;-webkit-text-fill-color:#fff;color:#fff;padding:6px 12px;border-radius:999px;background:var(--tacc,var(--acc));filter:none;transform:rotate(3deg);box-shadow:0 3px 0 #0006;white-space:nowrap}
 .tpk{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
 .tpc{display:grid;gap:4px;justify-items:start;text-align:left;padding:16px;border-radius:20px;border:2px solid color-mix(in srgb,var(--tc) 55%,transparent);background:radial-gradient(120% 100% at 0% 0%,color-mix(in srgb,var(--tc) 40%,#141a42),#121737);box-shadow:0 6px 0 color-mix(in srgb,var(--tc) 30%,#05071a);transition:transform .15s}
 .tpc:hover{transform:translateY(-4px)}.tpc.on{box-shadow:0 0 0 3px var(--tc),0 6px 0 color-mix(in srgb,var(--tc) 30%,#05071a),0 0 30px color-mix(in srgb,var(--tc) 50%,transparent)}
@@ -867,7 +867,7 @@ let MY={},rcT=0;
 function send(m){try{if(NET.conn&&NET.conn.open)NET.conn.send(m);else toast('Keine Verbindung zum Host',1,1)}catch(e){}}
 function joinScreen(code){try{NET.peer&&NET.peer.destroy()}catch(e){}NET.role=null;NET.peer=null;document.body.dataset.g='hub';delete document.body.dataset.client;$('game').classList.add('hide');$('hub').classList.remove('hide');closeModal();
   const m=store.get('qs-client',{});
-  $('hub').innerHTML=`<div class="joinbox"><div class="wm">Quiz<small>show</small></div><h2>Mitspielen</h2>
+  $('hub').innerHTML=`<div class="joinbox"><div class="wm">Quiz<small>Together</small></div><h2>Mitspielen</h2>
     ${canNet()?`<form id="jForm" class="jf"><label class="f">Raum-Code vom Host<input id="jCode" maxlength="5" autocomplete="off" value="${esc(code||m.code||'')}" placeholder="z. B. K7P2Q" style="text-transform:uppercase;font-size:26px;letter-spacing:.2em;text-align:center" required></label>
     <label class="f">Dein Name<input id="jName" maxlength="20" value="${esc(m.name||'')}" required></label>
     <label class="f">Team<select id="jTeam">${TEAMS.map(t=>`<option value="${t.k}" ${t.k===(m.team||'r')?'selected':''}>${t.n}</option>`).join('')}</select></label>
@@ -915,7 +915,7 @@ function clientCtl(me){const s=g(),P=G.players,nm=i=>esc(P[i]?.n||'?');
   return''}
 function renderClient(){document.body.dataset.client='1';const P=G.players||[],me=P.findIndex(p=>p.uid===MY.uid);
   if(!G.game||!D){document.body.dataset.g='hub';$('game').classList.add('hide');$('hub').classList.remove('hide');const queued=(G.queue||[]).some(p=>p.uid===MY.uid);
-    $('hub').innerHTML=`<div class="joinbox"><div class="wm">${esc((TOPICS[(G.set&&G.set.topic)||'geo']||TOPICS.geo).n)}<small>Quizshow</small></div><div class="code">${esc(NET.code||'')}</div>
+    $('hub').innerHTML=`<div class="joinbox"><div class="wm">Quiz<small>Together</small></div><p style="margin:0;font-weight:700">Thema: ${(TOPICS[(G.set&&G.set.topic)||'geo']||TOPICS.geo).e} ${esc((TOPICS[(G.set&&G.set.topic)||'geo']||TOPICS.geo).n)}</p><div class="code">${esc(NET.code||'')}</div>
       <p style="margin:0;font-size:18px">${esc(NET.status||'Verbunden! Warte, bis der Host ein Spiel startet.')}</p>
       ${me>=0?`<p style="margin:0">Du spielst als <b style="color:${tcol(P[me].t)}">${esc(P[me].n)}</b> · ${esc(tname(P[me].t))}</p>`:queued?'<p style="margin:0">Du bist ab dem nächsten Spiel dabei.</p>':''}
       <div class="olist">${P.map(p=>`<span class="op ${!p.uid||(NET.online||[]).includes(p.uid)?'on':''}" style="--tc:${tcol(p.t)}">${esc(p.n)}</span>`).join('')}</div>
@@ -942,7 +942,7 @@ function renderHub(){if(!isGeo()&&!P_()){loadPack(tpKey()).then(renderHub);retur
   if(!run&&G.queue&&G.queue.length){for(const q of G.queue)if(G.players.length<12&&!G.players.some(p=>p.uid===q.uid))G.players.push(q);G.queue=[];saveRun(null)}
   if(hubDeco.tp!==tpKey()){hubDeco={tp:tpKey()};for(const[k]of ORDER)hubDeco[k]=deco(k)}
   const tot=Object.entries(G.total).filter(([,v])=>v).sort((a,b)=>b[1]-a[1]);
-  $('hub').innerHTML=`<div class="hero"><div><button class="wm tsw" id="hTopic" title="Thema wechseln">${esc(TOPICS[tpKey()].n)}<small>Quizshow <span class="tsa">▾ Thema</span></small></button><p>Fünf Spiele für den Spieleabend: zusammen an einem Bildschirm, per Discord-Stream oder online – dann spielt jeder auf seinem eigenen Handy oder PC mit. Du bist der Host und steuerst das Spiel.</p></div>${run?`<button class="go big2" id="hResume">▶ ${esc(GAMES[run.type].name)} fortsetzen</button>`:''}</div>
+  $('hub').innerHTML=`<div class="hero"><div><button class="wm tsw" id="hTopic" title="Thema wechseln">Quiz<small>Together <span class="tsa">${TOPICS[tpKey()].e} ${esc(TOPICS[tpKey()].n)} ▾</span></small></button><p>Fünf Spiele für den Spieleabend: zusammen an einem Bildschirm, per Discord-Stream oder online – dann spielt jeder auf seinem eigenen Handy oder PC mit. Du bist der Host und steuerst das Spiel.</p></div>${run?`<button class="go big2" id="hResume">▶ ${esc(GAMES[run.type].name)} fortsetzen</button>`:''}</div>
   <div class="games">${ORDER.map(([k,c,d])=>`<button class="gc ${run&&run.type===k?'resume':''}" data-g="${k}" style="--ga:${c}"><div class="art"><div class="deco">${hubDeco[k]}</div><div class="wm">${GAMES[k].wm}</div></div><div class="tx"><b>${GAMES[k].name}</b><span>${gdesc(k,d)}</span></div></button>`).join('')}</div>
   ${netPanel()}
   <div class="cols"><div class="box2"><h3>Spieler &amp; Teams</h3><p class="note" style="margin:0">Spieler im selben Team sammeln gemeinsam Punkte. Für „jeder gegen jeden“ jedem ein eigenes Team geben.</p>
